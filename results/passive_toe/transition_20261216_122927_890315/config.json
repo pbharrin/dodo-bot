@@ -1,0 +1,17 @@
+{
+  "test": "transition",
+  "sweep_test": "all",
+  "duration": 4.0,
+  "trials": 20,
+  "workers": 8,
+  "seed": 42,
+  "push": 12.0,
+  "jitter": 0.002,
+  "stiffness": 0.8,
+  "damping": 0.04,
+  "resistance": 0.1,
+  "kt": 0.106,
+  "efficiency": 0.9,
+  "out": "results/passive_toe/transition_20261216_122927_890315",
+  "all_traces": false
+}
