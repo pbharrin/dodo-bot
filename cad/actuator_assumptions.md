@@ -44,9 +44,14 @@ The phase wires (A, B, C) loop in a half circle around the plate edge from the d
 
 The magnet holder (tested) is a Ø25 × 8 body with a Ø19.6 × 2 recess in its base and a Ø6 × 4 tower that carries the Ø8 × 2.5 magnet. The top face of the magnet is **15.5 mm** from the motor's mounting face (measured).
 
-**To confirm:** with a 10 mm plate, that puts the magnet 5.5 mm past the plate's driver-side face. From the board model, the chip side of the board is about 4.5 mm from that face (1.5 mm heat sink + 3 mm gap). That would leave the magnet about 1 mm *into* the board, which can't be right for a working part. Either the 15.5 mm is measured from a different face, or there is a spacer between the plate and the heat sink.
+**Resolved:** the tested jig had M3 nuts as spacers between the 10 mm plate and the driver, because the magnet touched the encoder. The 10 mm plate was for the test jig only. For the robot, we choose the plate thickness and the driver standoff height, then print a magnet holder to match. A new holder takes minutes to print.
 
-The heat sink touches the plate, so the plate area under the driver should be PETG rather than PLA.
+Rule for the robot plate:
+- The driver sits on standoff bosses printed into the plate, with heat-set inserts.
+- The standoff height is set so the magnet face sits **1.5 mm** from the encoder chip. That's a nominal target inside the AS5047P's working air gap; confirm it on the bench.
+- To adjust the gap, change the magnet tower length, not the plate.
+
+The heat sink faces the plate across the standoff gap. Make the plate under the driver from PETG rather than PLA, and leave the gap open for airflow.
 
 ## Capstan: copy the Aaed Musa reference, no scaling
 
@@ -114,14 +119,15 @@ All the changes below go into **one** model update, followed by one retraining r
 
 The offsets alone can be checked first on a Mac in about 4 minutes with `hip_offset_sweep.py` (current policy, not retrained). The mass and drum changes need **retraining on the GPU**. The current policy was trained for a 6.84 kg robot.
 
-## Output encoder
+## Joint position at startup: homing, no output encoder (decision)
 
-Each motor's AS5047P measures one motor turn, which is about 45° of joint motion at 8:1. After power-up, the controller knows where the motor is within a turn but not which turn, so the joint angle is ambiguous. There are two ways to resolve this:
+Each motor's AS5047P measures one motor turn, which is about 45° of joint motion at 8:1. That alone doesn't give the joint angle at power-up. We follow other robots built on this design and **home at startup**. Each joint drives slowly to the ends of its capstan travel. A rise in phase current at the driver shows that an end has been hit.
 
-- **Output encoder:** a second absolute sensor on each joint's output (big drum). This also detects rope slip.
-- **Homing:** move each joint to a known position (a hard stop or a calibration pose) at startup.
-
-Until this is decided, the CAD reserves space for a small encoder board on the fixed big-drum hub, with a magnet on the drum.
+What this means for the CAD:
+- Each big-drum sector gets **solid hard stops at both ends of travel**. They must survive repeated homing contact at the homing current limit, and their angles relative to the joint datum must be known.
+- There is no second encoder and no reserved space for one.
+- The robot must be free to move at startup, for example hanging from its tether or on a stand. We accept this limitation for now.
+- Homing can't detect rope slip during operation. A slip is only corrected at the next homing.
 
 ## Decided out
 
@@ -129,7 +135,7 @@ Until this is decided, the CAD reserves space for a small encoder board on the f
 
 ## Open items
 
-- Which face the 15.5 mm magnet measurement refers to (see Base plate interface).
-- Output encoder versus homing at startup.
-- Motor continuous and peak joint torque against the heavier robot.
+These don't block drawing the cartridge:
+- Motor continuous and peak joint torque against the heavier robot (about 10 kg).
 - Battery, UNO Q, IMU and power-distribution envelopes.
+- Bench check of the 1.5 mm magnet gap and the homing current threshold.

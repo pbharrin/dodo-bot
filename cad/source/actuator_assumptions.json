@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "units": "mm, g",
-  "status": "Agreed design inputs for the first actuator cartridge, recorded 2026-12-16, updated with measured motor height, magnet position and insert size. No parts drawn yet.",
+  "status": "Agreed design inputs for the first actuator cartridge, recorded 2026-12-16. Complete for drawing the cartridge. No parts drawn yet.",
   "document": "cad/actuator_assumptions.md",
   "confidence_levels": {
     "measured": "Measured by the user on purchased hardware.",
@@ -64,7 +64,7 @@
     "magnet_face_beyond_motor_mount_face": {
       "value": 15.5,
       "confidence": "measured",
-      "note": "User measurement: top face of magnet to the motor's mounting face. Which face is meant is being confirmed, because with a 10 mm plate this places the magnet 5.5 mm past the driver-side face of the plate (see actuator_assumptions.md)."
+      "note": "Measured on the test jig, where M3 nuts spaced the driver off the 10 mm plate because the magnet touched the encoder. The robot uses its own plate thickness and standoffs, and a reprinted holder to match."
     }
   },
   "driver": {
@@ -87,7 +87,7 @@
       "board_gap": 3.0,
       "overall_height_incl_terminals": 26.6,
       "confidence": "reference_cad",
-      "note": "The lower 63 x 58.2 x 1.5 plate is a heat sink with a 10 mm centre hole for the encoder (user). It sits against the printed base plate."
+      "note": "The lower 63 x 58.2 x 1.5 plate is a heat sink with a 10 mm centre hole for the encoder (user). It faces the printed plate across the standoff gap."
     },
     "mount_holes": {
       "diameter": 3.4,
@@ -157,7 +157,7 @@
       "fastening": "M3 through the board; brass heat-set inserts replace the tested nut traps"
     },
     "wire_notch": "notch in the plate edge beside the driver terminals",
-    "thinning_rule": "The plate may be thinner than 10 mm everywhere except around the encoder. Keep the tested magnet-to-chip stack there unless the magnet tower is shortened by the same amount."
+    "thinning_rule": "The 10 mm plate was for the test jig only. The robot plate thickness is free. The driver sits on printed standoff bosses with heat-set inserts. Standoff height gives a nominal 1.5 mm magnet-to-chip gap, tuned by reprinting the magnet tower."
   },
   "capstan": {
     "reference": "aaedmusa/Capstan-Drive at 9c032fe83c1d9f3edaa0a6492fcbc8ce92e62ecf",
@@ -280,10 +280,9 @@
     "Retrain on the GPU after one combined model update"
   ],
   "open_items": [
-    "Which face the 15.5 mm magnet measurement refers to",
-    "Output encoder versus homing at startup",
     "Motor torque and thermal limits at the joint versus the heavier robot",
-    "Battery, UNO Q, IMU and power-distribution envelopes"
+    "Battery, UNO Q, IMU and power-distribution envelopes",
+    "Bench check of the 1.5 mm magnet gap and homing current threshold"
   ],
   "sources": {
     "user_base_plate_sha256": "d8520c669075e98ccc74ca35d8510c8962dc8b3b6d17c1895907c9b19c413dee",
@@ -298,9 +297,16 @@
     "status": "out for now",
     "confidence": "decision"
   },
-  "output_encoder": {
-    "question": "Each motor's AS5047P measures one motor turn, about 45 degrees of joint motion at 8:1, so after power-up the joint angle is ambiguous. Either each joint gets a second absolute encoder on its output, or the robot homes at startup.",
-    "plan": "Reserve space for a small encoder board on the fixed big-drum hub, with a magnet on the drum, while the choice is made.",
-    "confidence": "estimate"
+  "joint_homing": {
+    "decision": "No output encoder. Home each joint at startup by driving to the capstan travel ends; a rise in phase current marks the end.",
+    "confidence": "decision",
+    "cad_requirements": [
+      "Solid hard stops at both ends of each big-drum sector, rated for repeated homing contact",
+      "Hard-stop angles known relative to the joint datum"
+    ],
+    "accepted_limitations": [
+      "Robot must move freely at startup (tether or stand)",
+      "Rope slip is only corrected at the next homing"
+    ]
   }
 }
