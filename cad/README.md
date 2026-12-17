@@ -4,6 +4,7 @@ Status: v6 master skeleton and estimated hardware envelopes are available. Manuf
 
 ## Start here
 
+- [Actuator cartridge design assumptions](actuator_assumptions.md) (agreed inputs before drawing parts; [JSON](source/actuator_assumptions.json))
 - [Master skeleton report and preview](reports/master_skeleton.md)
 - [Combined STEP assembly](assemblies/dodo_v6_master.step)
 - [Skeleton-only STEP](assemblies/dodo_v6_skeleton.step)

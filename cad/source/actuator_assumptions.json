@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "units": "mm, g",
+  "status": "Agreed design inputs for the first actuator cartridge, recorded 2026-12-16. No parts drawn yet.",
+  "document": "cad/actuator_assumptions.md",
+  "confidence_levels": {
+    "measured": "Measured by the user on purchased hardware.",
+    "tested": "From a part the user has printed and run.",
+    "reference_cad": "Read from third-party CAD; not checked against the user's parts.",
+    "decision": "Chosen by the user.",
+    "estimate": "Calculated or assumed by us; replace with a measurement."
+  },
+  "motor": {
+    "part": "Eaglepower LA8308 90 KV",
+    "quantity": 10,
+    "outside_diameter": {"value": 92.53, "confidence": "measured"},
+    "mass_g": {"value": 355, "confidence": "measured"},
+    "body_length_mount_face_to_rotor_top": {"value": 43.45, "confidence": "reference_cad", "source": "Capstan-Drive Test_Stand_Assembly.stp, Eagle_Power_8308_BLDC"},
+    "mount_bolt_circle_diameter": {"value": 40.0, "count": 4, "angles_deg": [45, 135, 225, 315], "fastener": "M4", "confidence": "tested"},
+    "rotor_face_bolt_circle_diameter": {"value": 31.0, "count": 4, "fastener": "M3", "confidence": "reference_cad", "source": "Small_Drum.stp flange holes"}
+  },
+  "magnet_holder": {
+    "file": "user's Motor_Magnet_Holder_4mm.stl (not committed)",
+    "confidence": "tested",
+    "body_diameter": 25.0,
+    "body_length": 8.0,
+    "base_recess_diameter": 19.62,
+    "base_recess_depth": 2.0,
+    "magnet_tower_diameter": 6.0,
+    "magnet_tower_height": 4.0,
+    "magnet": {"diameter": 8.0, "thickness": 2.5, "type": "diametrically magnetized", "confidence": "reference_cad"},
+    "magnet_face_beyond_motor_mount_face": {"value": 8.05, "confidence": "estimate", "note": "Derived from the reference motor model plus this holder and magnet. Verify by measurement."}
+  },
+  "driver": {
+    "part": "MKS XDrive Mini",
+    "revision": "1.0",
+    "quantity": 10,
+    "mass_g_with_4_M3x20_screws": {"value": 68, "confidence": "measured"},
+    "board_outline": {"x": 63.0, "y": 58.2, "thickness": 1.5, "confidence": "reference_cad", "source": "MKS-XDRIVE-MINI 3Dmodels/mks xdrive mini.step"},
+    "stack": {"boards": 2, "board_gap": 3.0, "overall_height_incl_terminals": 26.6, "confidence": "reference_cad", "note": "The model shows two 63 x 58.2 boards 3 mm apart. The lower board has a 10 mm centre hole."},
+    "mount_holes": {"diameter": 3.4, "xy": [[-28.3, -25.9], [28.3, -25.9], [-28.3, 1.8], [28.3, 1.8], [-28.3, 25.9], [28.3, 25.9]], "corner_holes_used": 4, "confidence": "tested", "note": "Matches the board model and the user's base plate exactly."},
+    "encoder": {"chip": "AS5047P", "location": "board centre, on the motor axis, in the 27 mm plate hole", "confidence": "tested"},
+    "power_terminals": {"type": "MKDS5 screw terminals", "edge": "+Y edge of board model, y 16.5 to 29.0", "height_above_board": 22.1, "wire_direction": "away from the board", "confidence": "reference_cad"},
+    "phase_wires": "A, B and C phase wires loop in a half circle around the plate edge from the driver to the motor on the other side of the plate (user)."
+  },
+  "base_plate_interface": {
+    "file": "user's Base_Plate.stp (FreeCAD edit of the reference base plate; not committed)",
+    "confidence": "tested",
+    "layout": "Motor on one face of the plate, driver on the other face; encoder chip faces the rotor magnet through the centre hole.",
+    "centre_hole_diameter": 27.0,
+    "tested_plate_thickness": 10.0,
+    "motor_holes": {"as_drawn_diameter": 5.5, "as_drawn_counterbore": [9.0, 5.3], "actual_fastener": "M4", "planned_clearance_diameter": 4.5, "planned_counterbore_diameter": 8.0, "counterbore_side": "driver side"},
+    "driver_holes": {"pattern": "see driver.mount_holes", "fastening": "M3 through the board; brass heat-set inserts replace the tested nut traps"},
+    "wire_notch": "notch in the plate edge beside the driver terminals",
+    "thinning_rule": "The plate may be thinner than 10 mm everywhere except around the encoder. Keep the tested magnet-to-chip stack there unless the magnet tower is shortened by the same amount."
+  },
+  "capstan": {
+    "reference": "aaedmusa/Capstan-Drive at 9c032fe83c1d9f3edaa0a6492fcbc8ce92e62ecf",
+    "decision": "Copy the reference drum geometry without scaling.",
+    "confidence": "reference_cad",
+    "rope": {"type": "Dyneema DM20", "diameter": 2.0, "confidence": "decision"},
+    "motor_to_output_axis": 77.125,
+    "small_drum": {
+      "groove_crest_radius": 8.5,
+      "groove_root_radius": 7.0,
+      "groove_pitch": 3.5,
+      "groove_span_along_axis": [2.0, 35.0],
+      "internal_screws": {"count": 4, "size": "M3", "hole_diameter": 3.0, "circle_radius": 5.0, "hole_outer_edge_radius": 6.5},
+      "wall_between_screw_hole_and_groove_root": 0.5,
+      "rotor_flange": {"diameter": 40.0, "screws": "4x M3 on 31 mm circle"},
+      "far_end_journal_diameter": 15.15,
+      "far_end_bearing": "15x28x7 in the brace",
+      "file_used": "Capstan-Drive-main/STEP Files/Small_Drum.stp (the user's modified small drums are for a different motor and are ignored)"
+    },
+    "big_drum": {
+      "rope_surface_radius": 62.0,
+      "flange_radius": 68.0,
+      "width": 32.2,
+      "bearings": "2x 40x50x6 on a fixed 40 mm hub, seats 6 mm deep on each face",
+      "reference_travel_deg": 120
+    },
+    "ratio": {"stated_by_reference": 8.55, "rope_centreline_estimate": 7.88, "note": "(62 + 1) / (7 + 1). Measure the real ratio on the bench."},
+    "tension": "Lead-screw sliders as in the reference.",
+    "per_joint_travel": "Trim the big-drum sector to each joint's needed travel, set from walking simulation and hardware calibration (user)."
+  },
+  "fasteners": {
+    "inserts": "brass heat-set, M3 (and M4 where needed)",
+    "insert_dimensions": {"value": null, "confidence": "estimate", "note": "Needed before drawing insert holes: outer diameter, length and the vendor's recommended hole."}
+  },
+  "printing": {
+    "printer": "Bambu Lab P2S",
+    "nozzle": {"diameter": 0.4, "hardened": false, "note": "The user will buy a hardened nozzle for PLA-CF."},
+    "materials_on_hand": ["PLA", "PETG", "TPU"],
+    "material_plan": {
+      "fit_prototypes": "PLA",
+      "parts_near_motor_or_driver_heat": "PETG",
+      "soles_and_bumpers": "TPU",
+      "later_structural_option": "PLA-CF after the hardened nozzle"
+    },
+    "confidence": "decision"
+  },
+  "actuator_mass_g": {
+    "simulation_v6_allowance": 450,
+    "motor": 355,
+    "driver_with_screws": 68,
+    "bearings_estimate": 65,
+    "fasteners_inserts_rope_magnet_estimate": 35,
+    "printed_parts_estimate": 230,
+    "output_encoder_estimate": 10,
+    "total_estimate": 763,
+    "confidence": "estimate",
+    "note": "Motor and driver alone weigh 423 g, 94% of the simulation allowance. The reference test stand weighs 852 g with its stand foot and ODrive S1."
+  },
+  "hip_axis_offsets_proposal": {
+    "status": "proposal; to be checked in simulation",
+    "roll_relative_to_yaw": [0, 0, -40],
+    "pitch_relative_to_roll": [0, 0, -40],
+    "basis": "Each 40 mm vertical offset was tested on its own in the 2026-11-04 hip sweep and cost at most 0.3 Nm at hip roll. The reference big drum is 32.2 mm wide, so stacked hip stages need about this much height. The combination has not been tested.",
+    "constraints_kept": ["roll axes at y = +/-100", "pitch centres 200 mm apart", "no fore/aft offset"]
+  },
+  "simulation_changes_pending": [
+    "Module mass 450 g -> measured/estimated cartridge mass (about 760 g)",
+    "Knee and ankle motor-to-joint spacing 48 mm -> 77.125 mm",
+    "Drum radii 40 / 5 mm -> 62 / 7 mm (rope surface)",
+    "Motor envelope 90 x 44 -> 92.53 x 43.45",
+    "Hip roll and pitch vertical offsets above",
+    "Retrain on the GPU after one combined model update"
+  ],
+  "open_items": [
+    "Heat-set insert dimensions and hole size",
+    "Output absolute encoder part",
+    "Measured motor height and magnet face position (verifies reference_cad values)",
+    "Whether the installed MKS unit uses the lower 63 x 58.2 board shown in the model",
+    "Motor torque and thermal limits at the joint versus the heavier robot",
+    "Passive toe (dodo_v6_passive_toe.xml) in or out of the frame",
+    "Battery, UNO Q, IMU and power-distribution envelopes"
+  ],
+  "sources": {
+    "user_base_plate_sha256": "d8520c669075e98ccc74ca35d8510c8962dc8b3b6d17c1895907c9b19c413dee",
+    "user_magnet_holder_stl_sha256": "f95ad5c6143748357b17805ec364b8c7c09c1d36a2ba011c1aad966b684d7e28",
+    "mks_xdrive_mini_step_sha256": "970d94eebc0b2ebd59b7137a78fb1260b1098712f3e289a8149b6225ebe100d9",
+    "reference_small_drum_sha256": "171c2c51b056cf17e6980229a3b61b28c12db465a57e0b556d23494a4e295b55",
+    "reference_big_drum_sha256": "4720c2b7205c0d7cffa37c5a84978d9a14db26d5c6fa4335f259913cbe799538",
+    "reference_test_stand_zip_sha256": "d56a03ca873649d969d0907e91ee2902ccca0c69c1a10318cdb516563d517e14",
+    "licensing": "Neither upstream repository has a licence file, so their STEP/STL files and the user's derived files stay out of this public repo. Only measured dimensions and hashes are recorded."
+  }
+}
