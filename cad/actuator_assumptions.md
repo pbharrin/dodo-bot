@@ -1,6 +1,6 @@
 # Actuator cartridge: design assumptions
 
-Status: agreed inputs, recorded 2026-12-16. **No parts drawn yet.** The machine-readable copy is [`source/actuator_assumptions.json`](source/actuator_assumptions.json). Dimensions are in mm.
+Status: agreed inputs, recorded 2026-12-16 and updated the same day with measured motor height, magnet position and insert size. **No parts drawn yet.** The machine-readable copy is [`source/actuator_assumptions.json`](source/actuator_assumptions.json). Dimensions are in mm.
 
 "Cartridge" means one complete joint actuator: motor, MKS driver, base plate, small and big capstan drums, bearings, tensioner and brace. The same design is reused at all ten joints. Only each joint's big-drum sector (its travel) changes.
 
@@ -17,7 +17,7 @@ Confidence labels:
 | --- | --- | --- |
 | Outside diameter | 92.53 | measured |
 | Mass | 355 g | measured |
-| Mounting face to rotor top | 43.45 | reference CAD |
+| Mounting face to rotor top | 28.5 (reference CAD said 43.45) | measured |
 | Mounting holes | 4× M4 on a 40 mm circle, at 45° | tested |
 | Rotor face holes (small drum) | 4× M3 on a 31 mm circle | reference CAD |
 
@@ -28,7 +28,8 @@ Confidence labels:
 | Mass with 4× M3×20 screws | 68 g | measured |
 | Board outline | 63.0 × 58.2 × 1.5 | reference CAD |
 | Mounting holes | 6× Ø3.4 at x = ±28.3, y = −25.9 / +1.8 / +25.9; four corner holes used | tested |
-| Height with screw terminals | 26.6 (two boards, 3 mm apart) | reference CAD |
+| Height with screw terminals | 26.6 | reference CAD |
+| Lower plate | 63 × 58.2 × 1.5 heat sink, 3 mm below the board, with a Ø10 hole for the encoder; it sits against the printed plate | user / reference CAD |
 | Encoder | AS5047P at the board centre, on the motor axis | tested |
 | Power terminals | MKDS5 on one edge, 22.1 high, wires leave away from the board | reference CAD |
 
@@ -41,7 +42,11 @@ The phase wires (A, B, C) loop in a half circle around the plate edge from the d
 - **Brass heat-set inserts** replace the tested M3 nut traps for the driver.
 - **Plate thickness:** the tested plate is 10 mm. It can be thinner everywhere except around the encoder, where the magnet-to-chip distance must stay as tested. To thin that area as well, shorten the magnet tower by the same amount.
 
-The magnet holder (tested) is a Ø25 × 8 body with a Ø19.6 × 2 recess in its base and a Ø6 × 4 tower that carries the Ø8 × 2.5 magnet. Using the reference motor model, we estimate the magnet face sits about 8 mm beyond the motor mounting face. This needs measuring.
+The magnet holder (tested) is a Ø25 × 8 body with a Ø19.6 × 2 recess in its base and a Ø6 × 4 tower that carries the Ø8 × 2.5 magnet. The top face of the magnet is **15.5 mm** from the motor's mounting face (measured).
+
+**To confirm:** with a 10 mm plate, that puts the magnet 5.5 mm past the plate's driver-side face. From the board model, the chip side of the board is about 4.5 mm from that face (1.5 mm heat sink + 3 mm gap). That would leave the magnet about 1 mm *into* the board, which can't be right for a working part. Either the 15.5 mm is measured from a different face, or there is a spacer between the plate and the heat sink.
+
+The heat sink touches the plate, so the plate area under the driver should be PETG rather than PLA.
 
 ## Capstan: copy the Aaed Musa reference, no scaling
 
@@ -72,7 +77,7 @@ Reference: [aaedmusa/Capstan-Drive @ 9c032fe](https://github.com/aaedmusa/Capsta
   - PETG for parts near motor or driver heat
   - TPU for soles and bumpers
   - PLA-CF as a later structural option
-- Fasteners: brass heat-set inserts (M3, plus M4 where needed). **Insert size is still needed** before drawing their holes.
+- Fasteners: brass heat-set inserts. M3 inserts are Ø4.6 × 5.7 long, set in a Ø4.0 hole 6.7 deep (vendor's recommendation). Bosses around inserts are at least Ø8.
 - Copyright: dodo-bot is public, and neither the Capstan-Drive repo nor the MKS repo has a licence file. Their STEP/STL files and the user's derived files are **not** committed here. Only measured dimensions and SHA-256 hashes are recorded (see the JSON).
 
 ## Mass: the biggest change from the simulation
@@ -104,17 +109,27 @@ All the changes below go into **one** model update, followed by one retraining r
 1. Cartridge mass: 450 → measured/estimated (about 760 g).
 2. Knee and ankle motor-to-joint spacing: 48 → 77.125.
 3. Drum radii: 40 / 5 → 62 / 7.
-4. Motor envelope: 90 × 44 → 92.53 × 43.45.
+4. Motor envelope: 90 × 44 → Ø92.53 × 28.5 above the mounting face, plus the magnet holder below it.
 5. Hip offsets above.
 
 The offsets alone can be checked first on a Mac in about 4 minutes with `hip_offset_sweep.py` (current policy, not retrained). The mass and drum changes need **retraining on the GPU**. The current policy was trained for a 6.84 kg robot.
 
+## Output encoder
+
+Each motor's AS5047P measures one motor turn, which is about 45° of joint motion at 8:1. After power-up, the controller knows where the motor is within a turn but not which turn, so the joint angle is ambiguous. There are two ways to resolve this:
+
+- **Output encoder:** a second absolute sensor on each joint's output (big drum). This also detects rope slip.
+- **Homing:** move each joint to a known position (a hard stop or a calibration pose) at startup.
+
+Until this is decided, the CAD reserves space for a small encoder board on the fixed big-drum hub, with a magnet on the drum.
+
+## Decided out
+
+- Passive toe (`simulation/models/dodo_v6_passive_toe.xml`): out for now.
+
 ## Open items
 
-- Heat-set insert dimensions and hole size.
-- Output absolute encoder part.
-- Measured motor height and magnet face position (to check the reference-CAD values).
-- Whether the installed MKS unit uses the lower board shown in the model.
+- Which face the 15.5 mm magnet measurement refers to (see Base plate interface).
+- Output encoder versus homing at startup.
 - Motor continuous and peak joint torque against the heavier robot.
-- Passive toe (`simulation/models/dodo_v6_passive_toe.xml`, untracked): in or out of the frame.
 - Battery, UNO Q, IMU and power-distribution envelopes.
