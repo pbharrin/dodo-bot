@@ -1,0 +1,17 @@
+{
+  "test": "standing",
+  "sweep_test": "all",
+  "duration": 30.0,
+  "trials": 1,
+  "workers": 1,
+  "seed": 42,
+  "push": 12.0,
+  "jitter": 0.002,
+  "stiffness": 0.8,
+  "damping": 0.04,
+  "resistance": 0.1,
+  "kt": 0.106,
+  "efficiency": 0.9,
+  "out": "results/passive_toe/standing_20261216_122745_524701",
+  "all_traces": false
+}
