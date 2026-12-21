@@ -16,7 +16,8 @@ Date: 2026-10-26. Status: proposed baseline; dimensions and ratings below are no
 | Structure | Printed links and housings, metal load-bearing hardware | Proposed implementation |
 | CAD exchange | STEP, with editable source retained | Proposed workflow |
 | Initial gait | Slow walking on a flat indoor surface, initially tethered | Proposed scope |
-| Mass, speed, runtime, payload | Not yet fixed | Must close before detailed design |
+| Mass and runtime | Target ~8.5 kg optimized, 30 minutes continuous walking, 750–900 g battery | [Mass and energy budget](../cad/reports/robot_mass.md); verify battery-side power including compute |
+| Speed, payload | Slow indoor walking, no payload assumed | Confirm before detailed design |
 
 The 24.6-second reference video shows a compact biped with folded legs, broad feet, and an elevated head. Frames were inspected across the clip. The video does not establish exact joint centers, actuator specifications, hidden linkage topology, dimensions, or controller design. We should reproduce the visible character and movement goals without treating unobservable mechanics as known.
 

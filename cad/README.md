@@ -1,9 +1,24 @@
 # CAD conventions
 
-Status: v6 master skeleton and estimated hardware envelopes are available. Manufacturing parts are not released.
+Status: v6 master skeleton, estimated hardware envelopes and a first knee cartridge study are available. Manufacturing parts are not released.
 
 ## Start here
 
+- [Robot mass budget — P2S slice estimates](reports/robot_mass.md) · [Recalculate](source/robot_mass.py)
+- [DB-BOT-001 A — two legs and preliminary torso](reports/DB-BOT-001_A.md) · [SolidCraft](source/DB-BOT-001_A.sc) · [STEP](assemblies/DB-BOT-001_A.step) · [Walking replay](reports/DB-BOT-001_A.gif)
+- [DB-LEG-001 D — travel and assembly access](reports/DB-LEG-001_D.md) · [SolidCraft](source/DB-LEG-001_D.sc) · [STEP](assemblies/DB-LEG-001_D.step)
+- [DB-LEG-001 C — motion and walking clearances](reports/DB-LEG-001_C.md) · [SolidCraft](source/DB-LEG-001_C.sc) · [Forward replay](reports/DB-LEG-001_C.gif)
+- [DB-LEG-001 B — integrated left leg](reports/DB-LEG-001_B.md) · [SolidCraft](source/DB-LEG-001_B.sc) · [STEP](assemblies/DB-LEG-001_B.step)
+- [DB-LEG-001 A — modular baseline](reports/DB-LEG-001_A.md) · [SolidCraft](source/DB-LEG-001_A.sc) · [STEP](assemblies/DB-LEG-001_A.step)
+- [Rev F assembled stiffness: first radial-load study](reports/knee_assembly.md) · [NGSolve script](source/knee_assembly.py)
+- [DB-JIG-001 B: measured caliper targets and radial load saddle](reports/DB-JIG-001_B.md) · [print all three](print/DB-JIG-001_B.stl) · [SolidCraft](source/DB-JIG-001_B.sc)
+- [DB-KNE-001 F confirmed motor and brace hardware](reports/DB-KNE-001_F.md) · [SolidCraft](source/DB-KNE-001_F.sc) · [assembly STEP](assemblies/DB-KNE-001_F.step)
+- [DB-KNE-001 E structural fasteners and bench confirmations](reports/DB-KNE-001_E.md) · [SolidCraft](source/DB-KNE-001_E.sc) · [assembly STEP](assemblies/DB-KNE-001_E.step)
+- [DB-KNE-001 D knee-to-thigh interface and TopOpt supports](reports/DB-KNE-001_D.md) · [SolidCraft](source/DB-KNE-001_D.sc) · [assembly STEP](assemblies/DB-KNE-001_D.step)
+- [Rev D and Rev F static chassis stiffness baselines and bench procedure](reports/knee_baseline.md)
+- [T01 radial load study: results, limitations and reproduction](reports/knee_radial_screen.md)
+- [DB-KNE-001 C pocketed chassis preview](reports/DB-KNE-001_C_pockets.png) · [SolidCraft](source/DB-KNE-001_C.sc) · [assembly STEP](assemblies/DB-KNE-001_C.step)
+- [DB-KNE-001 B knee cartridge: tapered chassis](reports/DB-KNE-001_B.md) · [SolidCraft](source/DB-KNE-001_B.sc) · [assembly STEP](assemblies/DB-KNE-001_B.step)
 - [Actuator cartridge design assumptions](actuator_assumptions.md) (agreed inputs before drawing parts; [JSON](source/actuator_assumptions.json))
 - [Master skeleton report and preview](reports/master_skeleton.md)
 - [Combined STEP assembly](assemblies/dodo_v6_master.step)
@@ -12,6 +27,12 @@ Status: v6 master skeleton and estimated hardware envelopes are available. Manuf
 - [Editable Python source](source/master_skeleton.py)
 - [Envelope parameters and unresolved measurements](source/envelopes_v6.json)
 - [Joint frames and mass manifest](assemblies/dodo_v6_manifest.json)
+
+Rev C isolates the chassis for review. Teal marks six driver-side pocket floors.
+At 1.27 g/cm³ solid PETG the chassis is 170.2 g, down 12.3 g from B.
+The pockets leave a 3.5 mm floor and a 6 mm central rib. The full assembly
+STEP has 18 valid solids. Check stiffness and slicing with the pockets facing
+down in the proposed spindle-up orientation before printing.
 
 The source reads `simulation/models/build_model_v6.py` directly. V6's nominal hip offsets remain zero; this first study preserves them exactly. Hip pitch and yaw are independent drives. The 90 × 44 mm cylinders are aggregate simulation allowances, not measured Eaglepower motor or complete capstan housings. The distal drum planes are explicitly marked CAD assumptions.
 

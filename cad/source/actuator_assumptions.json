@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "units": "mm, g",
-  "status": "Agreed design inputs for the first actuator cartridge, recorded 2026-12-16. Complete for drawing the cartridge. No parts drawn yet.",
+  "status": "Agreed design inputs for the first actuator cartridge, recorded 2026-12-16. See ../reports/DB-KNE-001_A.md for the first packaging study.",
   "document": "cad/actuator_assumptions.md",
   "confidence_levels": {
     "measured": "Measured by the user on purchased hardware.",
@@ -36,6 +36,10 @@
         315
       ],
       "fastener": "M4",
+      "length": 12,
+      "washer_thickness": 1,
+      "mount_lug_thickness_approx": 7,
+      "bench_observation": "M4x20 seated directly against the motor face cleared the stator windings and rotor. This is clearance, not thread engagement.",
       "confidence": "tested"
     },
     "rotor_face_bolt_circle_diameter": {
@@ -149,7 +153,10 @@
       ],
       "actual_fastener": "M4",
       "planned_clearance_diameter": 4.5,
-      "planned_counterbore_diameter": 8.0,
+      "planned_counterbore_diameter": 9.5,
+      "planned_counterbore_depth": 4.4,
+      "washer_od_assumed": 9.0,
+      "washer_id_assumed": 4.3,
       "counterbore_side": "driver side"
     },
     "driver_holes": {
@@ -180,6 +187,8 @@
       "internal_screws": {
         "count": 4,
         "size": "M3",
+        "length": 45,
+        "engagement": "Bench confirmed: snug, screws tap directly into printed plastic, no inserts.",
         "hole_diameter": 3.0,
         "circle_radius": 5.0,
         "hole_outer_edge_radius": 6.5
@@ -187,7 +196,7 @@
       "wall_between_screw_hole_and_groove_root": 0.5,
       "rotor_flange": {
         "diameter": 40.0,
-        "screws": "4x M3 on 31 mm circle"
+        "screws": "4x M3x10 countersunk on 31 mm circle, flange directly against rotor"
       },
       "far_end_journal_diameter": 15.15,
       "far_end_bearing": "15x28x7 in the brace",
@@ -209,7 +218,14 @@
     "per_joint_travel": "Trim the big-drum sector to each joint's needed travel, set from walking simulation and hardware calibration (user)."
   },
   "fasteners": {
-    "inserts": "brass heat-set, M3 (and M4 where needed)",
+    "inserts": "Brass M3 heat-set inserts for driver bosses only. Select fastening separately for other joints.",
+    "brace": {
+      "count": 4,
+      "size": "M4",
+      "length": 70,
+      "bolt_circle_diameter": 30.2,
+      "note": "Bench confirmed: heads recessed inside spindle, locknuts on outside of brace."
+    },
     "insert_dimensions": {
       "size": "M3",
       "outside_diameter": 4.6,
@@ -239,6 +255,17 @@
       "later_structural_option": "PLA-CF after the hardened nozzle"
     },
     "confidence": "decision"
+  },
+  "bench_mass_g": {
+    "confidence": "measured",
+    "bearing_40x50x6": 23,
+    "bearing_15x28x7": 15,
+    "four_bearings_3x10x4": 6,
+    "four_m4x12_with_washers": 9,
+    "four_m4x70_with_locknuts": 26,
+    "four_m3x45": 12,
+    "small_drum_with_four_m3x45": 23,
+    "four_rotor_screws": 2
   },
   "actuator_mass_g": {
     "simulation_v6_allowance": 450,

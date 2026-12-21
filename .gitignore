@@ -1,3 +1,9 @@
 
 # Python virtual environments
 .venv/
+
+# SolidCraft open-document locks
+.~*.sc.lock
+
+# TopOpt solver results
+cad/topopt-results/

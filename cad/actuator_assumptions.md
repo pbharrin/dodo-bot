@@ -1,6 +1,6 @@
 # Actuator cartridge: design assumptions
 
-Status: agreed inputs, recorded 2026-12-16 and updated the same day with measured motor height, magnet position and insert size. **No parts drawn yet.** The machine-readable copy is [`source/actuator_assumptions.json`](source/actuator_assumptions.json). Dimensions are in mm.
+Status: agreed inputs, recorded 2026-12-16 and updated the same day with measured motor height, magnet position and insert size. See the [first knee cartridge study](reports/DB-KNE-001_A.md) for provisional geometry. The machine-readable copy is [`source/actuator_assumptions.json`](source/actuator_assumptions.json). Dimensions are in mm.
 
 "Cartridge" means one complete joint actuator: motor, MKS driver, base plate, small and big capstan drums, bearings, tensioner and brace. The same design is reused at all ten joints. Only each joint's big-drum sector (its travel) changes.
 
@@ -18,8 +18,8 @@ Confidence labels:
 | Outside diameter | 92.53 | measured |
 | Mass | 355 g | measured |
 | Mounting face to rotor top | 28.5 (reference CAD said 43.45) | measured |
-| Mounting holes | 4× M4 on a 40 mm circle, at 45° | tested |
-| Rotor face holes (small drum) | 4× M3 on a 31 mm circle | reference CAD |
+| Mounting holes | 4× M4×12 with 1 mm washers on a 40 mm circle, at 45° | tested / decision |
+| Rotor face holes (small drum) | Flange directly against rotor, 4× M3×10 countersunk on a 31 mm circle | bench confirmed; circle from reference CAD |
 
 ## Driver: MKS XDrive Mini v1.0 (×10)
 
@@ -38,7 +38,8 @@ The phase wires (A, B, C) loop in a half circle around the plate edge from the d
 ## Base plate interface (from the user's tested plate)
 
 - The motor is on one face of the plate and the driver on the other. The magnet sits in a Ø27 centre hole, facing the encoder chip.
-- The motor holes are drawn 5.5 mm (M5), but the motor actually uses **M4**. New parts get M4 clearance holes (Ø4.5) with Ø8 counterbores on the driver side, so the board sits flat.
+- The jig drawing uses Ø5.5 holes, but the motor takes **M4×12 with 1 mm washers**. This leaves 11 mm beyond the washer, before subtracting the plate seat. Rev F uses Ø4.5 clearance and Ø9.5 × 4.4 driver-side counterbores for assumed Ø9 washers, leaving 7.4 mm screw reach into the motor.
+- The motor mounting lugs are about 7 mm thick. On the bench an M4×20 seated directly against the motor face cleared the windings and rotor. Free space past the lug is not additional thread engagement.
 - **Brass heat-set inserts** replace the tested M3 nut traps for the driver.
 - **Plate thickness:** the tested plate is 10 mm. It can be thinner everywhere except around the encoder, where the magnet-to-chip distance must stay as tested. To thin that area as well, shorten the magnet tower by the same amount.
 
@@ -61,7 +62,8 @@ Reference: [aaedmusa/Capstan-Drive @ 9c032fe](https://github.com/aaedmusa/Capsta
 | --- | --- |
 | Motor axis to output axis | 77.125 |
 | Small drum groove crest / root radius | 8.5 / 7.0, pitch 3.5 |
-| Small drum internal screws | 4× M3 (Ø3.0 holes) on a 10 mm circle |
+| Small drum internal screws | 4× M3×45, snug and cutting threads directly in plastic; nominal Ø3.0 holes on a 10 mm circle |
+| Brace to spindle | 4× M4×70, heads recessed in spindle, locknuts on outer brace face (bench confirmed) |
 | Wall between screw hole and groove root | **0.5** |
 | Small drum far end | Ø15.15 journal in a 15×28×7 bearing held by the brace |
 | Big drum rope surface / flange radius | 62 / 68 |
@@ -82,16 +84,22 @@ Reference: [aaedmusa/Capstan-Drive @ 9c032fe](https://github.com/aaedmusa/Capsta
   - PETG for parts near motor or driver heat
   - TPU for soles and bumpers
   - PLA-CF as a later structural option
-- Fasteners: brass heat-set inserts. M3 inserts are Ø4.6 × 5.7 long, set in a Ø4.0 hole 6.7 deep (vendor's recommendation). Bosses around inserts are at least Ø8.
+- Driver mounting only: brass M3 heat-set inserts Ø4.6 × 5.7 long, set in a Ø4.0 hole 6.7 deep (vendor's recommendation). Bosses around inserts are at least Ø8. Choose fasteners by joint; the small-drum reinforcement and brace do not use these inserts. See [Rev E](reports/DB-KNE-001_E.md).
 - Copyright: dodo-bot is public, and neither the Capstan-Drive repo nor the MKS repo has a licence file. Their STEP/STL files and the user's derived files are **not** committed here. Only measured dimensions and SHA-256 hashes are recorded (see the JSON).
 
-## Mass: the biggest change from the simulation
+## Original cartridge estimate
+
+For the integrated robot use the [updated mass budget](reports/robot_mass.md).
+The three main bearings weigh 61 g together and the four slider bearings
+weigh 6 g, for 67 g per drive. Brace fasteners, drum screws and motor
+screws with washers weigh 26 + 14 + 9 = 49 g per standard drive,
+exceeding the original 35 g miscellaneous estimate below.
 
 | Item | g | Confidence |
 | --- | ---: | --- |
 | Motor | 355 | measured |
 | Driver with screws | 68 | measured |
-| Bearings (2× 40×50×6, 15×28×7, 4× 3×10×4) | 65 | estimate |
+| Bearings (2× 40×50×6, 15×28×7, 4× 3×10×4) | 65 | original estimate; now measured at 67 |
 | Inserts, screws, rope, magnet | 35 | estimate |
 | Printed drums, plate, brace, sliders | 230 | estimate |
 | Output encoder | 10 | estimate |
