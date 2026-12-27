@@ -1,0 +1,257 @@
+<mujoco model="dodo_v7">
+  <compiler angle="degree" autolimits="true" meshdir="meshes/v7" />
+  <option timestep="0.004" iterations="2" ls_iterations="8">
+    <flag eulerdamp="disable" />
+  </option>
+  <default>
+    <joint type="hinge" armature="0.018509765624999997" damping="0.05" frictionloss="0.05" />
+    <position kp="30.0" kv="1.0" forcerange="-10.0 10.0" inheritrange="1" />
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="foot">
+      <geom contype="2" conaffinity="1" condim="3" friction="1.0 0.02 0.01" />
+    </default>
+  </default>
+  <visual>
+    <global offwidth="1280" offheight="720" />
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" />
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.82 0.84 0.88" rgb2="0.74 0.76 0.80" width="300" height="300" />
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.05" />
+    <mesh name="torso_structure" file="torso_structure.stl" />
+    <mesh name="torso_drive" file="torso_drive.stl" />
+    <mesh name="torso_electronics" file="torso_electronics.stl" />
+    <mesh name="torso_cover" file="torso_cover.stl" />
+    <mesh name="torso_metal" file="torso_metal.stl" />
+    <mesh name="left_hip_yaw_accent" file="left_hip_yaw_accent.stl" />
+    <mesh name="left_hip_yaw_structure" file="left_hip_yaw_structure.stl" />
+    <mesh name="left_hip_yaw_metal" file="left_hip_yaw_metal.stl" />
+    <mesh name="left_hip_yaw_drive" file="left_hip_yaw_drive.stl" />
+    <mesh name="left_hip_yaw_electronics" file="left_hip_yaw_electronics.stl" />
+    <mesh name="left_hip_roll_drive" file="left_hip_roll_drive.stl" />
+    <mesh name="left_hip_roll_structure" file="left_hip_roll_structure.stl" />
+    <mesh name="left_hip_roll_metal" file="left_hip_roll_metal.stl" />
+    <mesh name="left_hip_roll_electronics" file="left_hip_roll_electronics.stl" />
+    <mesh name="left_hip_roll_accent" file="left_hip_roll_accent.stl" />
+    <mesh name="left_thigh_drive" file="left_thigh_drive.stl" />
+    <mesh name="left_thigh_structure" file="left_thigh_structure.stl" />
+    <mesh name="left_thigh_metal" file="left_thigh_metal.stl" />
+    <mesh name="left_thigh_electronics" file="left_thigh_electronics.stl" />
+    <mesh name="left_thigh_accent" file="left_thigh_accent.stl" />
+    <mesh name="left_shank_accent" file="left_shank_accent.stl" />
+    <mesh name="left_shank_structure" file="left_shank_structure.stl" />
+    <mesh name="left_shank_metal" file="left_shank_metal.stl" />
+    <mesh name="left_shank_drive" file="left_shank_drive.stl" />
+    <mesh name="left_shank_electronics" file="left_shank_electronics.stl" />
+    <mesh name="left_foot_accent" file="left_foot_accent.stl" />
+    <mesh name="left_foot_structure" file="left_foot_structure.stl" />
+    <mesh name="left_foot_metal" file="left_foot_metal.stl" />
+    <mesh name="left_toe_structure" file="left_toe_structure.stl" />
+    <mesh name="right_hip_yaw_accent" file="right_hip_yaw_accent.stl" />
+    <mesh name="right_hip_yaw_structure" file="right_hip_yaw_structure.stl" />
+    <mesh name="right_hip_yaw_metal" file="right_hip_yaw_metal.stl" />
+    <mesh name="right_hip_yaw_drive" file="right_hip_yaw_drive.stl" />
+    <mesh name="right_hip_yaw_electronics" file="right_hip_yaw_electronics.stl" />
+    <mesh name="right_hip_roll_drive" file="right_hip_roll_drive.stl" />
+    <mesh name="right_hip_roll_structure" file="right_hip_roll_structure.stl" />
+    <mesh name="right_hip_roll_metal" file="right_hip_roll_metal.stl" />
+    <mesh name="right_hip_roll_electronics" file="right_hip_roll_electronics.stl" />
+    <mesh name="right_hip_roll_accent" file="right_hip_roll_accent.stl" />
+    <mesh name="right_thigh_drive" file="right_thigh_drive.stl" />
+    <mesh name="right_thigh_structure" file="right_thigh_structure.stl" />
+    <mesh name="right_thigh_metal" file="right_thigh_metal.stl" />
+    <mesh name="right_thigh_electronics" file="right_thigh_electronics.stl" />
+    <mesh name="right_thigh_accent" file="right_thigh_accent.stl" />
+    <mesh name="right_shank_accent" file="right_shank_accent.stl" />
+    <mesh name="right_shank_structure" file="right_shank_structure.stl" />
+    <mesh name="right_shank_metal" file="right_shank_metal.stl" />
+    <mesh name="right_shank_drive" file="right_shank_drive.stl" />
+    <mesh name="right_shank_electronics" file="right_shank_electronics.stl" />
+    <mesh name="right_foot_accent" file="right_foot_accent.stl" />
+    <mesh name="right_foot_structure" file="right_foot_structure.stl" />
+    <mesh name="right_foot_metal" file="right_foot_metal.stl" />
+    <mesh name="right_toe_structure" file="right_toe_structure.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0 -1 3" dir="0 0.3 -1" directional="true" />
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid" contype="1" conaffinity="1" condim="3" />
+    <body name="torso" pos="0 0 0.4589185462">
+      <inertial mass="2.843131159668489" pos="-0.019730631755 1.9027103377e-09 0.073181167613" fullinertia="0.036191815579 0.012135921885 0.03444836034 -7.3216852192e-08 -0.0030682079188 -8.9439904838e-09" />
+      <freejoint name="floating_base" />
+      <camera name="track" pos="0.9 -0.9 0.2" xyaxes="0.707 0.707 0 -0.2 0.2 0.96" mode="trackcom" />
+      <site name="imu" pos="0 0 0" size="0.01" />
+      <body name="left_hip_yaw" pos="0 0.1 0">
+        <inertial mass="0.7075992154761134" pos="0.057477238879 0.056338035001 -0.02479916936" fullinertia="0.0018163184547 0.0016191407135 0.0018648919424 2.0442080408e-05 0.00041209258272 0.00021812027733" />
+        <joint name="left_hip_yaw" axis="0 0 1" range="-30 30" />
+        <body name="left_hip_roll" pos="0 0 -0.04">
+          <inertial mass="0.7134043511907727" pos="-0.043767119599 -0.021114828847 -0.027965597035" fullinertia="0.00097666999177 0.0029329531842 0.0031387014726 -0.00065810790931 -0.00018175418051 -8.3863857992e-05" />
+          <joint name="left_hip_roll" axis="1 0 0" range="-25 25" />
+          <body name="left_thigh" pos="0 0 -0.04">
+            <inertial mass="0.7046704983588079" pos="-0.019566992902 -0.022100100865 -0.10194539123" fullinertia="0.0017908096904 0.0019824984776 0.0011832430779 0.00017452262763 -0.00028744098546 -5.0476524371e-05" />
+            <joint name="left_hip_pitch" axis="0 1 0" range="-50 35" />
+            <body name="left_shank" pos="-0.069732013187 0 -0.14954078486">
+              <inertial mass="0.70278775164054" pos="0.0061833955627 -0.022154484585 -0.098802151815" fullinertia="0.0020270810727 0.0020484517329 0.0010090092733 -0.00019702351679 0.00020348829046 -5.7408778169e-05" />
+              <joint name="left_knee_pitch" axis="0 1 0" range="-60 60" />
+              <body name="left_foot" pos="0.042705142442 0 -0.15937776134">
+                <inertial mass="0.14978910238269666" pos="0.00044364547899 0.0032797138651 -0.034740589216" fullinertia="0.0003243571947 0.00042289522092 0.00020574950324 5.5752269727e-06 5.3749327183e-05 -2.2207034768e-05" />
+                <joint name="left_ankle_pitch" axis="0 1 0" range="-60 60" />
+                <body name="left_toe" pos="0.06 0 -0.064">
+                  <inertial mass="0.03361827310287119" pos="0.026757304082 -5.5965477062e-08 -0.0020078805014" fullinertia="1.75062633e-05 6.4575723972e-06 2.3167193319e-05 -7.4043051708e-11 8.3910068682e-08 -5.8754332265e-12" />
+                  <joint name="left_toe_pitch" axis="0 1 0" range="-35 0" armature="0" damping=".025" stiffness=".35" frictionloss="0" />
+                  <geom name="left_toe" type="box" size="0.022 0.04 0.006" pos="0.028 0 -1.1368683772e-16" friction="1 .02 .01" margin="1e-7" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+                  <site name="left_toe" size=".003" pos="0.028 0 -0.006" />
+                  <geom class="visual" type="mesh" mesh="left_toe_structure" rgba=".18 .46 .60 1" />
+                </body>
+                <geom type="cylinder" size=".068 .0161" pos="0 0.0081 0" zaxis="0 1 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+                <geom name="left_foot" type="box" size="0.052 0.04 0.006" pos="0.002 0 -0.064" friction="1 .02 .01" margin="1e-7" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+                <site name="left_foot" size=".003" pos="0.002 0 -0.07" />
+                <geom class="visual" type="mesh" mesh="left_foot_accent" rgba=".94 .52 .14 1" />
+                <geom class="visual" type="mesh" mesh="left_foot_structure" rgba=".18 .46 .60 1" />
+                <geom class="visual" type="mesh" mesh="left_foot_metal" rgba=".61 .66 .69 1" />
+              </body>
+              <geom type="cylinder" size=".068 .0161" pos="0 0.0081 0" zaxis="0 1 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+              <geom type="cylinder" size="0.046265 0.01575" pos="-0.0026256949463 -0.03025 -0.096980845285" zaxis="0 1 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+              <geom type="box" size="0.017399846513 0.01105 0.020663014709" pos="-0.021032931763 -0.07405 -0.11035444014" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+              <geom class="visual" type="mesh" mesh="left_shank_accent" rgba=".94 .52 .14 1" />
+              <geom class="visual" type="mesh" mesh="left_shank_structure" rgba=".18 .46 .60 1" />
+              <geom class="visual" type="mesh" mesh="left_shank_metal" rgba=".61 .66 .69 1" />
+              <geom class="visual" type="mesh" mesh="left_shank_drive" rgba=".16 .19 .22 1" />
+              <geom class="visual" type="mesh" mesh="left_shank_electronics" rgba=".16 .35 .24 1" />
+            </body>
+            <geom type="cylinder" size="0.046265 0.01575" pos="-0.0065549117714 -0.03025 -0.10530364483" zaxis="0 1 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+            <geom type="box" size="0.020787045657 0.01105 0.01716480544" pos="-0.019603775698 -0.07405 -0.0866679932" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+            <geom type="cylinder" size=".068 .0161" pos="0 0.0081 0" zaxis="0 1 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+            <geom class="visual" type="mesh" mesh="left_thigh_drive" rgba=".16 .19 .22 1" />
+            <geom class="visual" type="mesh" mesh="left_thigh_structure" rgba=".18 .46 .60 1" />
+            <geom class="visual" type="mesh" mesh="left_thigh_metal" rgba=".61 .66 .69 1" />
+            <geom class="visual" type="mesh" mesh="left_thigh_electronics" rgba=".16 .35 .24 1" />
+            <geom class="visual" type="mesh" mesh="left_thigh_accent" rgba=".94 .52 .14 1" />
+          </body>
+          <geom type="cylinder" size="0.046265 0.01575" pos="-0.075953297951 -0.03025 -0.026607393373" zaxis="0 1 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+          <geom type="box" size="0.021766263924 0.01105 0.0098016601873" pos="-0.079903793993 -0.07405 -0.049011760678" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+          <geom type="cylinder" size=".068 .0161" pos="0.0981 0 0" zaxis="1 0 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+          <geom class="visual" type="mesh" mesh="left_hip_roll_drive" rgba=".16 .19 .22 1" />
+          <geom class="visual" type="mesh" mesh="left_hip_roll_structure" rgba=".18 .46 .60 1" />
+          <geom class="visual" type="mesh" mesh="left_hip_roll_metal" rgba=".61 .66 .69 1" />
+          <geom class="visual" type="mesh" mesh="left_hip_roll_electronics" rgba=".16 .35 .24 1" />
+          <geom class="visual" type="mesh" mesh="left_hip_roll_accent" rgba=".94 .52 .14 1" />
+        </body>
+        <geom type="cylinder" size=".068 .0161" pos="0 0 0.0571" zaxis="0 0 1" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+        <geom type="cylinder" size="0.046265 0.01575" pos="0.05975 0.076554391698 -0.030604447155" zaxis="1 0 0" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+        <geom type="box" size="0.01105 0.021605152581 0.0087626696593" pos="0.01595 0.079322649508 -0.05318125184" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
+        <geom class="visual" type="mesh" mesh="left_hip_yaw_accent" rgba=".94 .52 .14 1" />
+        <geom class="visual" type="mesh" mesh="left_hip_yaw_structure" rgba=".18 .46 .60 1" />
+        <geom class="visual" type="mesh" mesh="left_hip_yaw_metal" rgba=".61 .66 .69 1" />
+        <geom class="visual" type="mesh" mesh="left_hip_yaw_drive" rgba=".16 .19 .22 1" />
+        <geom class="visual" type="mesh" mesh="left_hip_yaw_electronics" rgba=".16 .35 .24 1" />
+      </body>
+      <body name="right_hip_yaw" pos="0 -0.1 0">
+        <inertial mass="0.7075992154761135" pos="0.057476797425 -0.056338299495 -0.024799516802" fullinertia="0.0018163065647 0.0016190863624 0.0018648606967 -2.0442146162e-05 0.00041208158982 -0.00021811275489" />
+        <joint name="right_hip_yaw" axis="0 0 1" range="-30 30" />
+        <body name="right_hip_roll" pos="0 0 -0.04">
+          <inertial mass="0.7134043511907728" pos="-0.043767250282 0.021114397292 -0.027965759993" fullinertia="0.00097668307318 0.0029329550761 0.0031387250985 0.00065813666449 -0.00018175730741 8.3862935146e-05" />
+          <joint name="right_hip_roll" axis="1 0 0" range="-25 25" />
+          <body name="right_thigh" pos="0 0 -0.04">
+            <inertial mass="0.7046704983588079" pos="-0.019567255994 0.022099961445 -0.10194517954" fullinertia="0.0017907864605 0.0019824838064 0.0011832528444 -0.00017453838771 -0.00028744804942 5.0462104229e-05" />
+            <joint name="right_hip_pitch" axis="0 1 0" range="-50 35" />
+            <body name="right_shank" pos="-0.069732013187 0 -0.14954078486">
+              <inertial mass="0.70278775164054" pos="0.0080298584929 0.022154807732 -0.09746052635" fullinertia="0.0020292654234 0.0020253865734 0.00098373729025 0.00012967275845 0.0002111659124 8.482162673e-06" />
+              <joint name="right_knee_pitch" axis="0 1 0" range="-60 60" />
+              <body name="right_foot" pos="0.042705142442 0 -0.15937776134">
+                <inertial mass="0.1497891023826966" pos="0.00044427021677 -0.003279931694 -0.034740864321" fullinertia="0.00032436330888 0.00042289522087 0.00020574521086 -5.5762035947e-06 5.3743514867e-05 2.2210588501e-05" />
+                <joint name="right_ankle_pitch" axis="0 1 0" range="-60 60" />
+                <body name="right_toe" pos="0.06 0 -0.064">
+                  <inertial mass="0.03361827310287119" pos="0.026757246826 2.4970571241e-07 -0.0020078644046" fullinertia="1.750613649e-05 6.4575908634e-06 2.3167082072e-05 -2.5633674659e-11 8.3903357668e-08 8.5087946746e-12" />
+                  <joint name="right_toe_pitch" axis="0 1 0" range="-35 0" armature="0" damping=".025" stiffness=".35" frictionloss="0" />
+                  <geom name="right_toe" type="box" size="0.022 0.04 0.006" pos="0.028 0 -1.1368683772e-16" friction="1 .02 .01" margin="1e-7" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+                  <site name="right_toe" size=".003" pos="0.028 0 -0.006" />
+                  <geom class="visual" type="mesh" mesh="right_toe_structure" rgba=".18 .46 .60 1" />
+                </body>
+                <geom type="cylinder" size=".068 .0161" pos="0 -0.0081 0" zaxis="0 1 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+                <geom name="right_foot" type="box" size="0.052 0.04 0.006" pos="0.002 0 -0.064" friction="1 .02 .01" margin="1e-7" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+                <site name="right_foot" size=".003" pos="0.002 0 -0.07" />
+                <geom class="visual" type="mesh" mesh="right_foot_accent" rgba=".94 .52 .14 1" />
+                <geom class="visual" type="mesh" mesh="right_foot_structure" rgba=".18 .46 .60 1" />
+                <geom class="visual" type="mesh" mesh="right_foot_metal" rgba=".61 .66 .69 1" />
+              </body>
+              <geom type="cylinder" size=".068 .0161" pos="0 -0.0081 0" zaxis="0 1 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+              <geom type="cylinder" size="0.046265 0.01575" pos="-0.0026256949463 0.03025 -0.096980845285" zaxis="0 1 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+              <geom type="box" size="0.017399846513 0.01105 0.020663014709" pos="0.015777341481 0.07405 -0.083610211157" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+              <geom class="visual" type="mesh" mesh="right_shank_accent" rgba=".94 .52 .14 1" />
+              <geom class="visual" type="mesh" mesh="right_shank_structure" rgba=".18 .46 .60 1" />
+              <geom class="visual" type="mesh" mesh="right_shank_metal" rgba=".61 .66 .69 1" />
+              <geom class="visual" type="mesh" mesh="right_shank_drive" rgba=".16 .19 .22 1" />
+              <geom class="visual" type="mesh" mesh="right_shank_electronics" rgba=".16 .35 .24 1" />
+            </body>
+            <geom type="cylinder" size="0.046265 0.01575" pos="-0.0065549117714 0.03025 -0.10530364483" zaxis="0 1 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+            <geom type="box" size="0.020787045657 0.01105 0.01716480544" pos="-0.019603775698 0.07405 -0.0866679932" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+            <geom type="cylinder" size=".068 .0161" pos="0 -0.0081 0" zaxis="0 1 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+            <geom class="visual" type="mesh" mesh="right_thigh_drive" rgba=".16 .19 .22 1" />
+            <geom class="visual" type="mesh" mesh="right_thigh_structure" rgba=".18 .46 .60 1" />
+            <geom class="visual" type="mesh" mesh="right_thigh_metal" rgba=".61 .66 .69 1" />
+            <geom class="visual" type="mesh" mesh="right_thigh_electronics" rgba=".16 .35 .24 1" />
+            <geom class="visual" type="mesh" mesh="right_thigh_accent" rgba=".94 .52 .14 1" />
+          </body>
+          <geom type="cylinder" size="0.046265 0.01575" pos="-0.075953297951 0.03025 -0.026607393373" zaxis="0 1 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+          <geom type="box" size="0.021766263924 0.01105 0.0098016601873" pos="-0.079903793993 0.07405 -0.049011760678" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+          <geom type="cylinder" size=".068 .0161" pos="0.0981 0 0" zaxis="1 0 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+          <geom class="visual" type="mesh" mesh="right_hip_roll_drive" rgba=".16 .19 .22 1" />
+          <geom class="visual" type="mesh" mesh="right_hip_roll_structure" rgba=".18 .46 .60 1" />
+          <geom class="visual" type="mesh" mesh="right_hip_roll_metal" rgba=".61 .66 .69 1" />
+          <geom class="visual" type="mesh" mesh="right_hip_roll_electronics" rgba=".16 .35 .24 1" />
+          <geom class="visual" type="mesh" mesh="right_hip_roll_accent" rgba=".94 .52 .14 1" />
+        </body>
+        <geom type="cylinder" size=".068 .0161" pos="0 0 0.0571" zaxis="0 0 1" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+        <geom type="cylinder" size="0.046265 0.01575" pos="0.05975 -0.076554391698 -0.030604447155" zaxis="1 0 0" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+        <geom type="box" size="0.01105 0.021605152581 0.0087626696593" pos="0.01595 -0.079322649508 -0.05318125184" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
+        <geom class="visual" type="mesh" mesh="right_hip_yaw_accent" rgba=".94 .52 .14 1" />
+        <geom class="visual" type="mesh" mesh="right_hip_yaw_structure" rgba=".18 .46 .60 1" />
+        <geom class="visual" type="mesh" mesh="right_hip_yaw_metal" rgba=".61 .66 .69 1" />
+        <geom class="visual" type="mesh" mesh="right_hip_yaw_drive" rgba=".16 .19 .22 1" />
+        <geom class="visual" type="mesh" mesh="right_hip_yaw_electronics" rgba=".16 .35 .24 1" />
+      </body>
+      <geom type="box" size="0.092 0.124 0.0085" pos="0 0 0.0932" contype="8" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom type="box" size="0.092 0.09 0.031" pos="-2.842170943e-17 0 0.1257" contype="8" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom type="cylinder" size="0.046265 0.01575" pos="-0.056405142379 0.15258570975 0.01875" zaxis="0 0 1" contype="8" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom type="box" size="0.019620917484 0.018892926196 0.01105" pos="-0.040890191546 0.16923742023 -0.02505" contype="8" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom type="cylinder" size="0.046265 0.01575" pos="-0.056405142379 -0.15258570975 0.01875" zaxis="0 0 1" contype="8" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom type="box" size="0.019620917484 0.018892926196 0.01105" pos="-0.040890191546 -0.16923742023 -0.02505" contype="8" conaffinity="1" group="3" rgba="0 0 0 0" />
+      <geom class="visual" type="mesh" mesh="torso_structure" rgba=".18 .46 .60 1" />
+      <geom class="visual" type="mesh" mesh="torso_drive" rgba=".16 .19 .22 1" />
+      <geom class="visual" type="mesh" mesh="torso_electronics" rgba=".16 .35 .24 1" />
+      <geom class="visual" type="mesh" mesh="torso_cover" rgba=".78 .86 .9 .52" />
+      <geom class="visual" type="mesh" mesh="torso_metal" rgba=".61 .66 .69 1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="left_hip_yaw" joint="left_hip_yaw" />
+    <position name="left_hip_roll" joint="left_hip_roll" />
+    <position name="left_hip_pitch" joint="left_hip_pitch" />
+    <position name="left_knee_pitch" joint="left_knee_pitch" />
+    <position name="left_ankle_pitch" joint="left_ankle_pitch" />
+    <position name="right_hip_yaw" joint="right_hip_yaw" />
+    <position name="right_hip_roll" joint="right_hip_roll" />
+    <position name="right_hip_pitch" joint="right_hip_pitch" />
+    <position name="right_knee_pitch" joint="right_knee_pitch" />
+    <position name="right_ankle_pitch" joint="right_ankle_pitch" />
+  </actuator>
+  <sensor>
+    <gyro name="gyro" site="imu" />
+    <accelerometer name="accelerometer" site="imu" />
+    <velocimeter name="local_linvel" site="imu" />
+    <framezaxis name="upvector" objtype="site" objname="imu" />
+    <framelinvel name="global_linvel" objtype="site" objname="imu" />
+    <frameangvel name="global_angvel" objtype="site" objname="imu" />
+    <framelinvel name="left_foot_global_linvel" objtype="site" objname="left_foot" />
+    <framelinvel name="right_foot_global_linvel" objtype="site" objname="right_foot" />
+    <contact name="left_foot_floor_found" geom1="left_foot" geom2="floor" num="1" reduce="mindist" data="found" />
+    <contact name="right_foot_floor_found" geom1="right_foot" geom2="floor" num="1" reduce="mindist" data="found" />
+    <contact name="left_toe_floor_found" geom1="left_toe" geom2="floor" num="1" reduce="mindist" data="found" />
+    <contact name="right_toe_floor_found" geom1="right_toe" geom2="floor" num="1" reduce="mindist" data="found" />
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 0 0.4589185462 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0 0 0" />
+  </keyframe>
+</mujoco>

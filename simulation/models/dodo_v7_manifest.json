@@ -1,0 +1,860 @@
+{
+  "source": "DB-BOT-001_A.sc",
+  "profile": "target",
+  "battery_g": 825,
+  "links": {
+    "torso": {
+      "mass_kg": 2.843131159668489,
+      "com_local_m": [
+        -0.01973063175483275,
+        1.9027103377311505e-09,
+        0.07318116761279979
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.036191815578551494,
+          -7.32168521920995e-08,
+          -0.003068207918758948
+        ],
+        [
+          -7.32168521920995e-08,
+          0.012135921885013999,
+          -8.943990483767815e-09
+        ],
+        [
+          -0.003068207918758948,
+          -8.943990483767815e-09,
+          0.0344483603398991
+        ]
+      ],
+      "components_g": {
+        "Pelvis deck": 160.66105,
+        "Battery envelope": 825.0,
+        "Pack band -39": 125.0,
+        "Pack band 39": 125.0,
+        "Controller": 90.0,
+        "Power distribution": 90.0,
+        "Vented cowl": 144.44851,
+        "Lid M3x12 -25 -182": 1.22537,
+        "Lid M3x12 -25 -18": 1.22537,
+        "Lid M3x12 25 -182": 1.22537,
+        "Lid M3x12 25 -18": 1.22537,
+        "Chassis": 67.77888,
+        "LA8308": 355.0,
+        "Holder": 2.40573,
+        "Magnet": 6.0,
+        "Sink": 16.14027,
+        "XDrive": 16.48908,
+        "AS5047P": 0.11395,
+        "MKDS5": 35.2567,
+        "Input": 10.12499,
+        "Input bearing": 15.0,
+        "Inboard": 23.0,
+        "Outboard": 23.0,
+        "Brace": 15.80461,
+        "Brace M4x70 1": 6.44646,
+        "Locknut 1": 1.04,
+        "Drum M3x45 1": 3.0,
+        "Brace M4x70 2": 6.44646,
+        "Locknut 2": 1.04,
+        "Drum M3x45 2": 3.0,
+        "Brace M4x70 3": 6.44646,
+        "Locknut 3": 1.04,
+        "Drum M3x45 3": 3.0,
+        "Brace M4x70 4": 6.44646,
+        "Locknut 4": 1.04,
+        "Drum M3x45 4": 3.0,
+        "Rotor CS M3x10 1": 0.5,
+        "Rotor CS M3x10 2": 0.5,
+        "Rotor CS M3x10 3": 0.5,
+        "Rotor CS M3x10 4": 0.5,
+        "Stator M4 study 1": 1.935,
+        "Stator M4 study 2": 1.935,
+        "Stator M4 study 3": 1.935,
+        "Stator M4 study 4": 1.935,
+        "Stator washer 1": 0.315,
+        "Stator washer 2": 0.315,
+        "Stator washer 3": 0.315,
+        "Stator washer 4": 0.315,
+        "Chassis (2)": 67.77888,
+        "LA8308 (2)": 355.0,
+        "Holder (2)": 2.40573,
+        "Magnet (2)": 6.0,
+        "Sink (2)": 16.14027,
+        "XDrive (2)": 16.48908,
+        "AS5047P (2)": 0.11395,
+        "MKDS5 (2)": 35.2567,
+        "Input (2)": 10.12499,
+        "Input bearing (2)": 15.0,
+        "Inboard (2)": 23.0,
+        "Outboard (2)": 23.0,
+        "Brace (2)": 15.80461,
+        "Brace M4x70 1 (2)": 6.44646,
+        "Locknut 1 (2)": 1.04,
+        "Drum M3x45 1 (2)": 3.0,
+        "Brace M4x70 2 (2)": 6.44646,
+        "Locknut 2 (2)": 1.04,
+        "Drum M3x45 2 (2)": 3.0,
+        "Brace M4x70 3 (2)": 6.44646,
+        "Locknut 3 (2)": 1.04,
+        "Drum M3x45 3 (2)": 3.0,
+        "Brace M4x70 4 (2)": 6.44646,
+        "Locknut 4 (2)": 1.04,
+        "Drum M3x45 4 (2)": 3.0,
+        "Rotor CS M3x10 1 (2)": 0.5,
+        "Rotor CS M3x10 2 (2)": 0.5,
+        "Rotor CS M3x10 3 (2)": 0.5,
+        "Rotor CS M3x10 4 (2)": 0.5,
+        "Stator M4 study 1 (2)": 1.935,
+        "Stator M4 study 2 (2)": 1.935,
+        "Stator M4 study 3 (2)": 1.935,
+        "Stator M4 study 4 (2)": 1.935,
+        "Stator washer 1 (2)": 0.315,
+        "Stator washer 2 (2)": 0.315,
+        "Stator washer 3 (2)": 0.315,
+        "Stator washer 4 (2)": 0.315
+      },
+      "cad_origin_mm": [
+        0.0,
+        -100.0,
+        80.0
+      ]
+    },
+    "left_hip_yaw": {
+      "mass_kg": 0.7075992154761134,
+      "com_local_m": [
+        0.05747723887862307,
+        0.05633803500077278,
+        -0.02479916935987161
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0018163184546595018,
+          2.044208040825478e-05,
+          0.00041209258272480154
+        ],
+        [
+          2.044208040825478e-05,
+          0.0016191407134998389,
+          0.00021812027732561422
+        ],
+        [
+          0.00041209258272480154,
+          0.00021812027732561422,
+          0.0018648919424269117
+        ]
+      ],
+      "components_g": {
+        "Output": 126.03943,
+        "Slider A": 5.44757,
+        "Screw A": 1.66465,
+        "Slider B": 5.44757,
+        "Screw B": 1.66465,
+        "Roll LA8308": 355.0,
+        "Roll Holder": 2.40573,
+        "Roll Magnet": 6.0,
+        "Roll Sink": 16.14027,
+        "Roll XDrive": 16.48908,
+        "Roll AS5047P": 0.11395,
+        "Roll MKDS5": 35.2567,
+        "Roll Input": 10.12499,
+        "Roll Input bearing": 15.0,
+        "Roll Inboard": 23.0,
+        "Roll Outboard": 23.0,
+        "Roll Brace": 15.80461,
+        "Roll Brace M4x70 1": 5.46,
+        "Roll Locknut 1": 1.04,
+        "Roll Drum M3x45 1": 3.0,
+        "Roll Brace M4x70 2": 5.46,
+        "Roll Locknut 2": 1.04,
+        "Roll Drum M3x45 2": 3.0,
+        "Roll Brace M4x70 3": 5.46,
+        "Roll Locknut 3": 1.04,
+        "Roll Drum M3x45 3": 3.0,
+        "Roll Brace M4x70 4": 5.46,
+        "Roll Locknut 4": 1.04,
+        "Roll Drum M3x45 4": 3.0,
+        "Roll Rotor CS M3x10 1": 0.5,
+        "Roll Rotor CS M3x10 2": 0.5,
+        "Roll Rotor CS M3x10 3": 0.5,
+        "Roll Rotor CS M3x10 4": 0.5,
+        "Roll Stator M4 study 1": 1.935,
+        "Roll Stator M4 study 2": 1.935,
+        "Roll Stator M4 study 3": 1.935,
+        "Roll Stator M4 study 4": 1.935,
+        "Roll Stator washer 1": 0.315,
+        "Roll Stator washer 2": 0.315,
+        "Roll Stator washer 3": 0.315,
+        "Roll Stator washer 4": 0.315
+      },
+      "cad_origin_mm": [
+        0.0,
+        0.0,
+        80.0
+      ]
+    },
+    "left_hip_roll": {
+      "mass_kg": 0.7134043511907727,
+      "com_local_m": [
+        -0.04376711959863046,
+        -0.021114828847288644,
+        -0.027965597035379496
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0009766699917696357,
+          -0.0006581079093125742,
+          -0.00018175418051069592
+        ],
+        [
+          -0.0006581079093125742,
+          0.0029329531842484783,
+          -8.386385799209026e-05
+        ],
+        [
+          -0.00018175418051069592,
+          -8.386385799209026e-05,
+          0.003138701472552162
+        ]
+      ],
+      "components_g": {
+        "Pitch LA8308": 355.0,
+        "Pitch Holder": 2.40573,
+        "Pitch Magnet": 6.0,
+        "Pitch Sink": 16.14027,
+        "Pitch XDrive": 16.48908,
+        "Pitch AS5047P": 0.11395,
+        "Pitch MKDS5": 35.2567,
+        "Pitch Input": 10.12499,
+        "Pitch Input bearing": 15.0,
+        "Pitch Inboard": 23.0,
+        "Pitch Outboard": 23.0,
+        "Pitch Brace": 15.80461,
+        "Pitch Brace M4x70 1": 5.46,
+        "Pitch Locknut 1": 1.04,
+        "Pitch Drum M3x45 1": 3.0,
+        "Pitch Brace M4x70 2": 5.46,
+        "Pitch Locknut 2": 1.04,
+        "Pitch Drum M3x45 2": 3.0,
+        "Pitch Brace M4x70 3": 5.46,
+        "Pitch Locknut 3": 1.04,
+        "Pitch Drum M3x45 3": 3.0,
+        "Pitch Brace M4x70 4": 5.46,
+        "Pitch Locknut 4": 1.04,
+        "Pitch Drum M3x45 4": 3.0,
+        "Pitch Rotor CS M3x10 1": 0.5,
+        "Pitch Rotor CS M3x10 2": 0.5,
+        "Pitch Rotor CS M3x10 3": 0.5,
+        "Pitch Rotor CS M3x10 4": 0.5,
+        "Pitch Stator M4 study 1": 1.935,
+        "Pitch Stator M4 study 2": 1.935,
+        "Pitch Stator M4 study 3": 1.935,
+        "Pitch Stator M4 study 4": 1.935,
+        "Pitch Stator washer 1": 0.315,
+        "Pitch Stator washer 2": 0.315,
+        "Pitch Stator washer 3": 0.315,
+        "Pitch Stator washer 4": 0.315,
+        "Roll Output": 131.84457,
+        "Roll Slider A": 5.44757,
+        "Roll Screw A": 1.66465,
+        "Roll Slider B": 5.44757,
+        "Roll Screw B": 1.66465
+      },
+      "cad_origin_mm": [
+        0.0,
+        0.0,
+        40.0
+      ]
+    },
+    "left_thigh": {
+      "mass_kg": 0.7046704983588079,
+      "com_local_m": [
+        -0.019566992901853215,
+        -0.022100100864734497,
+        -0.10194539123023827
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0017908096904282612,
+          0.00017452262763239878,
+          -0.00028744098545945945
+        ],
+        [
+          0.00017452262763239878,
+          0.0019824984775574945,
+          -5.047652437089374e-05
+        ],
+        [
+          -0.00028744098545945945,
+          -5.047652437089374e-05,
+          0.0011832430779138013
+        ]
+      ],
+      "components_g": {
+        "Knee LA8308": 355.0,
+        "Knee Holder": 2.40573,
+        "Knee Magnet": 6.0,
+        "Knee Sink": 16.14027,
+        "Knee XDrive": 16.48908,
+        "Knee AS5047P": 0.11395,
+        "Knee MKDS5": 35.2567,
+        "Knee Input": 10.12499,
+        "Knee Input bearing": 15.0,
+        "Knee Inboard": 23.0,
+        "Knee Outboard": 23.0,
+        "Knee Brace": 15.80461,
+        "Knee Brace M4x70 1": 5.46,
+        "Knee Locknut 1": 1.04,
+        "Knee Drum M3x45 1": 3.0,
+        "Knee Brace M4x70 2": 5.46,
+        "Knee Locknut 2": 1.04,
+        "Knee Drum M3x45 2": 3.0,
+        "Knee Brace M4x70 3": 5.46,
+        "Knee Locknut 3": 1.04,
+        "Knee Drum M3x45 3": 3.0,
+        "Knee Brace M4x70 4": 5.46,
+        "Knee Locknut 4": 1.04,
+        "Knee Drum M3x45 4": 3.0,
+        "Knee Rotor CS M3x10 1": 0.5,
+        "Knee Rotor CS M3x10 2": 0.5,
+        "Knee Rotor CS M3x10 3": 0.5,
+        "Knee Rotor CS M3x10 4": 0.5,
+        "Knee Stator M4 study 1": 1.935,
+        "Knee Stator M4 study 2": 1.935,
+        "Knee Stator M4 study 3": 1.935,
+        "Knee Stator M4 study 4": 1.935,
+        "Knee Stator washer 1": 0.315,
+        "Knee Stator washer 2": 0.315,
+        "Knee Stator washer 3": 0.315,
+        "Knee Stator washer 4": 0.315,
+        "Pitch Output": 123.11072,
+        "Pitch Slider A": 5.44757,
+        "Pitch Screw A": 1.66465,
+        "Pitch Slider B": 5.44757,
+        "Pitch Screw B": 1.66465
+      },
+      "cad_origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "left_shank": {
+      "mass_kg": 0.70278775164054,
+      "com_local_m": [
+        0.006183395562664451,
+        -0.0221544845845078,
+        -0.09880215181512031
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0020270810727125834,
+          -0.00019702351678692939,
+          0.0002034882904598231
+        ],
+        [
+          -0.00019702351678692939,
+          0.0020484517329487596,
+          -5.740877816938232e-05
+        ],
+        [
+          0.0002034882904598231,
+          -5.740877816938232e-05,
+          0.0010090092732546077
+        ]
+      ],
+      "components_g": {
+        "Knee Output": 121.22797,
+        "Knee Slider A": 5.44757,
+        "Knee Screw A": 1.66465,
+        "Knee Slider B": 5.44757,
+        "Knee Screw B": 1.66465,
+        "Ankle LA8308": 355.0,
+        "Ankle Holder": 2.40573,
+        "Ankle Magnet": 6.0,
+        "Ankle Sink": 16.14027,
+        "Ankle XDrive": 16.48908,
+        "Ankle AS5047P": 0.11395,
+        "Ankle MKDS5": 35.2567,
+        "Ankle Input": 10.12499,
+        "Ankle Input bearing": 15.0,
+        "Ankle Inboard": 23.0,
+        "Ankle Outboard": 23.0,
+        "Ankle Brace": 15.80461,
+        "Ankle Brace M4x70 1": 5.46,
+        "Ankle Locknut 1": 1.04,
+        "Ankle Drum M3x45 1": 3.0,
+        "Ankle Brace M4x70 2": 5.46,
+        "Ankle Locknut 2": 1.04,
+        "Ankle Drum M3x45 2": 3.0,
+        "Ankle Brace M4x70 3": 5.46,
+        "Ankle Locknut 3": 1.04,
+        "Ankle Drum M3x45 3": 3.0,
+        "Ankle Brace M4x70 4": 5.46,
+        "Ankle Locknut 4": 1.04,
+        "Ankle Drum M3x45 4": 3.0,
+        "Ankle Rotor CS M3x10 1": 0.5,
+        "Ankle Rotor CS M3x10 2": 0.5,
+        "Ankle Rotor CS M3x10 3": 0.5,
+        "Ankle Rotor CS M3x10 4": 0.5,
+        "Ankle Stator M4 study 1": 1.935,
+        "Ankle Stator M4 study 2": 1.935,
+        "Ankle Stator M4 study 3": 1.935,
+        "Ankle Stator M4 study 4": 1.935,
+        "Ankle Stator washer 1": 0.315,
+        "Ankle Stator washer 2": 0.315,
+        "Ankle Stator washer 3": 0.315,
+        "Ankle Stator washer 4": 0.315
+      },
+      "cad_origin_mm": [
+        -69.7320131872154,
+        0.0,
+        -149.54078486104726
+      ]
+    },
+    "left_foot": {
+      "mass_kg": 0.14978910238269666,
+      "com_local_m": [
+        0.00044364547899101227,
+        0.0032797138651194484,
+        -0.03474058921577887
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0003243571947047717,
+          5.575226972736245e-06,
+          5.374932718340007e-05
+        ],
+        [
+          5.575226972736245e-06,
+          0.0004228952209248016,
+          -2.2207034768425327e-05
+        ],
+        [
+          5.374932718340007e-05,
+          -2.2207034768425327e-05,
+          0.00020574950324103684
+        ]
+      ],
+      "components_g": {
+        "Ankle Output": 92.67298,
+        "Ankle Slider A": 5.44757,
+        "Ankle Screw A": 1.66465,
+        "Ankle Slider B": 5.44757,
+        "Ankle Screw B": 1.66465,
+        "Toe pin": 7.89168,
+        "Sole allowance": 35
+      },
+      "cad_origin_mm": [
+        -27.026870745299476,
+        0.0,
+        -308.91854619874346
+      ]
+    },
+    "left_toe": {
+      "mass_kg": 0.03361827310287119,
+      "com_local_m": [
+        0.026757304082083253,
+        -5.596547706166257e-08,
+        -0.002007880501358045
+      ],
+      "inertia_com_kg_m2": [
+        [
+          1.7506263300331365e-05,
+          -7.40430517084822e-11,
+          8.39100686815896e-08
+        ],
+        [
+          -7.40430517084822e-11,
+          6.457572397179804e-06,
+          -5.87543322649632e-12
+        ],
+        [
+          8.39100686815896e-08,
+          -5.87543322649632e-12,
+          2.3167193318939738e-05
+        ]
+      ],
+      "components_g": {
+        "Passive toe": 18.61827,
+        "Sole allowance": 15
+      },
+      "cad_origin_mm": [
+        32.973129254700524,
+        0.0,
+        -372.91854619874346
+      ]
+    },
+    "right_hip_yaw": {
+      "mass_kg": 0.7075992154761135,
+      "com_local_m": [
+        0.057476797425062655,
+        -0.056338299495315144,
+        -0.024799516802139307
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0018163065646906752,
+          -2.044214616226704e-05,
+          0.0004120815898200539
+        ],
+        [
+          -2.044214616226704e-05,
+          0.0016190863623851304,
+          -0.00021811275488796997
+        ],
+        [
+          0.0004120815898200539,
+          -0.00021811275488796997,
+          0.001864860696693273
+        ]
+      ],
+      "components_g": {
+        "Output (2)": 126.03943,
+        "Slider A (2)": 5.44757,
+        "Screw A (2)": 1.66465,
+        "Slider B (2)": 5.44757,
+        "Screw B (2)": 1.66465,
+        "Roll LA8308 (2)": 355.0,
+        "Roll Holder (2)": 2.40573,
+        "Roll Magnet (2)": 6.0,
+        "Roll Sink (2)": 16.14027,
+        "Roll XDrive (2)": 16.48908,
+        "Roll AS5047P (2)": 0.11395,
+        "Roll MKDS5 (2)": 35.2567,
+        "Roll Input (2)": 10.12499,
+        "Roll Input bearing (2)": 15.0,
+        "Roll Inboard (2)": 23.0,
+        "Roll Outboard (2)": 23.0,
+        "Roll Brace (2)": 15.80461,
+        "Roll Brace M4x70 1 (2)": 5.46,
+        "Roll Locknut 1 (2)": 1.04,
+        "Roll Drum M3x45 1 (2)": 3.0,
+        "Roll Brace M4x70 2 (2)": 5.46,
+        "Roll Locknut 2 (2)": 1.04,
+        "Roll Drum M3x45 2 (2)": 3.0,
+        "Roll Brace M4x70 3 (2)": 5.46,
+        "Roll Locknut 3 (2)": 1.04,
+        "Roll Drum M3x45 3 (2)": 3.0,
+        "Roll Brace M4x70 4 (2)": 5.46,
+        "Roll Locknut 4 (2)": 1.04,
+        "Roll Drum M3x45 4 (2)": 3.0,
+        "Roll Rotor CS M3x10 1 (2)": 0.5,
+        "Roll Rotor CS M3x10 2 (2)": 0.5,
+        "Roll Rotor CS M3x10 3 (2)": 0.5,
+        "Roll Rotor CS M3x10 4 (2)": 0.5,
+        "Roll Stator M4 study 1 (2)": 1.935,
+        "Roll Stator M4 study 2 (2)": 1.935,
+        "Roll Stator M4 study 3 (2)": 1.935,
+        "Roll Stator M4 study 4 (2)": 1.935,
+        "Roll Stator washer 1 (2)": 0.315,
+        "Roll Stator washer 2 (2)": 0.315,
+        "Roll Stator washer 3 (2)": 0.315,
+        "Roll Stator washer 4 (2)": 0.315
+      },
+      "cad_origin_mm": [
+        0.0,
+        -200.0,
+        80.0
+      ]
+    },
+    "right_hip_roll": {
+      "mass_kg": 0.7134043511907728,
+      "com_local_m": [
+        -0.04376725028212165,
+        0.02111439729225546,
+        -0.02796575999339643
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0009766830731814042,
+          0.000658136664491085,
+          -0.00018175730741364839
+        ],
+        [
+          0.000658136664491085,
+          0.002932955076088303,
+          8.386293514566371e-05
+        ],
+        [
+          -0.00018175730741364839,
+          8.386293514566371e-05,
+          0.003138725098459447
+        ]
+      ],
+      "components_g": {
+        "Pitch LA8308 (2)": 355.0,
+        "Pitch Holder (2)": 2.40573,
+        "Pitch Magnet (2)": 6.0,
+        "Pitch Sink (2)": 16.14027,
+        "Pitch XDrive (2)": 16.48908,
+        "Pitch AS5047P (2)": 0.11395,
+        "Pitch MKDS5 (2)": 35.2567,
+        "Pitch Input (2)": 10.12499,
+        "Pitch Input bearing (2)": 15.0,
+        "Pitch Inboard (2)": 23.0,
+        "Pitch Outboard (2)": 23.0,
+        "Pitch Brace (2)": 15.80461,
+        "Pitch Brace M4x70 1 (2)": 5.46,
+        "Pitch Locknut 1 (2)": 1.04,
+        "Pitch Drum M3x45 1 (2)": 3.0,
+        "Pitch Brace M4x70 2 (2)": 5.46,
+        "Pitch Locknut 2 (2)": 1.04,
+        "Pitch Drum M3x45 2 (2)": 3.0,
+        "Pitch Brace M4x70 3 (2)": 5.46,
+        "Pitch Locknut 3 (2)": 1.04,
+        "Pitch Drum M3x45 3 (2)": 3.0,
+        "Pitch Brace M4x70 4 (2)": 5.46,
+        "Pitch Locknut 4 (2)": 1.04,
+        "Pitch Drum M3x45 4 (2)": 3.0,
+        "Pitch Rotor CS M3x10 1 (2)": 0.5,
+        "Pitch Rotor CS M3x10 2 (2)": 0.5,
+        "Pitch Rotor CS M3x10 3 (2)": 0.5,
+        "Pitch Rotor CS M3x10 4 (2)": 0.5,
+        "Pitch Stator M4 study 1 (2)": 1.935,
+        "Pitch Stator M4 study 2 (2)": 1.935,
+        "Pitch Stator M4 study 3 (2)": 1.935,
+        "Pitch Stator M4 study 4 (2)": 1.935,
+        "Pitch Stator washer 1 (2)": 0.315,
+        "Pitch Stator washer 2 (2)": 0.315,
+        "Pitch Stator washer 3 (2)": 0.315,
+        "Pitch Stator washer 4 (2)": 0.315,
+        "Roll Output (2)": 131.84457,
+        "Roll Slider A (2)": 5.44757,
+        "Roll Screw A (2)": 1.66465,
+        "Roll Slider B (2)": 5.44757,
+        "Roll Screw B (2)": 1.66465
+      },
+      "cad_origin_mm": [
+        0.0,
+        -200.0,
+        40.0
+      ]
+    },
+    "right_thigh": {
+      "mass_kg": 0.7046704983588079,
+      "com_local_m": [
+        -0.019567255994018172,
+        0.022099961444720206,
+        -0.10194517954297967
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.001790786460504837,
+          -0.00017453838770882613,
+          -0.0002874480494226774
+        ],
+        [
+          -0.00017453838770882613,
+          0.0019824838064161437,
+          5.0462104228782505e-05
+        ],
+        [
+          -0.0002874480494226774,
+          5.0462104228782505e-05,
+          0.0011832528444052186
+        ]
+      ],
+      "components_g": {
+        "Knee LA8308 (2)": 355.0,
+        "Knee Holder (2)": 2.40573,
+        "Knee Magnet (2)": 6.0,
+        "Knee Sink (2)": 16.14027,
+        "Knee XDrive (2)": 16.48908,
+        "Knee AS5047P (2)": 0.11395,
+        "Knee MKDS5 (2)": 35.2567,
+        "Knee Input (2)": 10.12499,
+        "Knee Input bearing (2)": 15.0,
+        "Knee Inboard (2)": 23.0,
+        "Knee Outboard (2)": 23.0,
+        "Knee Brace (2)": 15.80461,
+        "Knee Brace M4x70 1 (2)": 5.46,
+        "Knee Locknut 1 (2)": 1.04,
+        "Knee Drum M3x45 1 (2)": 3.0,
+        "Knee Brace M4x70 2 (2)": 5.46,
+        "Knee Locknut 2 (2)": 1.04,
+        "Knee Drum M3x45 2 (2)": 3.0,
+        "Knee Brace M4x70 3 (2)": 5.46,
+        "Knee Locknut 3 (2)": 1.04,
+        "Knee Drum M3x45 3 (2)": 3.0,
+        "Knee Brace M4x70 4 (2)": 5.46,
+        "Knee Locknut 4 (2)": 1.04,
+        "Knee Drum M3x45 4 (2)": 3.0,
+        "Knee Rotor CS M3x10 1 (2)": 0.5,
+        "Knee Rotor CS M3x10 2 (2)": 0.5,
+        "Knee Rotor CS M3x10 3 (2)": 0.5,
+        "Knee Rotor CS M3x10 4 (2)": 0.5,
+        "Knee Stator M4 study 1 (2)": 1.935,
+        "Knee Stator M4 study 2 (2)": 1.935,
+        "Knee Stator M4 study 3 (2)": 1.935,
+        "Knee Stator M4 study 4 (2)": 1.935,
+        "Knee Stator washer 1 (2)": 0.315,
+        "Knee Stator washer 2 (2)": 0.315,
+        "Knee Stator washer 3 (2)": 0.315,
+        "Knee Stator washer 4 (2)": 0.315,
+        "Pitch Output (2)": 123.11072,
+        "Pitch Slider A (2)": 5.44757,
+        "Pitch Screw A (2)": 1.66465,
+        "Pitch Slider B (2)": 5.44757,
+        "Pitch Screw B (2)": 1.66465
+      },
+      "cad_origin_mm": [
+        0.0,
+        -200.0,
+        0.0
+      ]
+    },
+    "right_shank": {
+      "mass_kg": 0.70278775164054,
+      "com_local_m": [
+        0.008029858492906605,
+        0.02215480773197987,
+        -0.0974605263498309
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.0020292654233890037,
+          0.00012967275845131003,
+          0.00021116591240282444
+        ],
+        [
+          0.00012967275845131003,
+          0.0020253865734303827,
+          8.482162672986585e-06
+        ],
+        [
+          0.00021116591240282444,
+          8.482162672986585e-06,
+          0.0009837372902471535
+        ]
+      ],
+      "components_g": {
+        "Knee Output (2)": 121.22797,
+        "Knee Slider A (2)": 5.44757,
+        "Knee Screw A (2)": 1.66465,
+        "Knee Slider B (2)": 5.44757,
+        "Knee Screw B (2)": 1.66465,
+        "Ankle LA8308 (2)": 355.0,
+        "Ankle Holder (2)": 2.40573,
+        "Ankle Magnet (2)": 6.0,
+        "Ankle Sink (2)": 16.14027,
+        "Ankle XDrive (2)": 16.48908,
+        "Ankle AS5047P (2)": 0.11395,
+        "Ankle MKDS5 (2)": 35.2567,
+        "Ankle Input (2)": 10.12499,
+        "Ankle Input bearing (2)": 15.0,
+        "Ankle Inboard (2)": 23.0,
+        "Ankle Outboard (2)": 23.0,
+        "Ankle Brace (2)": 15.80461,
+        "Ankle Brace M4x70 1 (2)": 5.46,
+        "Ankle Locknut 1 (2)": 1.04,
+        "Ankle Drum M3x45 1 (2)": 3.0,
+        "Ankle Brace M4x70 2 (2)": 5.46,
+        "Ankle Locknut 2 (2)": 1.04,
+        "Ankle Drum M3x45 2 (2)": 3.0,
+        "Ankle Brace M4x70 3 (2)": 5.46,
+        "Ankle Locknut 3 (2)": 1.04,
+        "Ankle Drum M3x45 3 (2)": 3.0,
+        "Ankle Brace M4x70 4 (2)": 5.46,
+        "Ankle Locknut 4 (2)": 1.04,
+        "Ankle Drum M3x45 4 (2)": 3.0,
+        "Ankle Rotor CS M3x10 1 (2)": 0.5,
+        "Ankle Rotor CS M3x10 2 (2)": 0.5,
+        "Ankle Rotor CS M3x10 3 (2)": 0.5,
+        "Ankle Rotor CS M3x10 4 (2)": 0.5,
+        "Ankle Stator M4 study 1 (2)": 1.935,
+        "Ankle Stator M4 study 2 (2)": 1.935,
+        "Ankle Stator M4 study 3 (2)": 1.935,
+        "Ankle Stator M4 study 4 (2)": 1.935,
+        "Ankle Stator washer 1 (2)": 0.315,
+        "Ankle Stator washer 2 (2)": 0.315,
+        "Ankle Stator washer 3 (2)": 0.315,
+        "Ankle Stator washer 4 (2)": 0.315
+      },
+      "cad_origin_mm": [
+        -69.7320131872154,
+        -200.0,
+        -149.54078486104726
+      ]
+    },
+    "right_foot": {
+      "mass_kg": 0.1497891023826966,
+      "com_local_m": [
+        0.00044427021677228494,
+        -0.0032799316939885444,
+        -0.034740864320935656
+      ],
+      "inertia_com_kg_m2": [
+        [
+          0.00032436330887593225,
+          -5.576203594711984e-06,
+          5.374351486747697e-05
+        ],
+        [
+          -5.576203594711984e-06,
+          0.0004228952208673135,
+          2.221058850133895e-05
+        ],
+        [
+          5.374351486747697e-05,
+          2.221058850133895e-05,
+          0.00020574521085911998
+        ]
+      ],
+      "components_g": {
+        "Ankle Output (2)": 92.67298,
+        "Ankle Slider A (2)": 5.44757,
+        "Ankle Screw A (2)": 1.66465,
+        "Ankle Slider B (2)": 5.44757,
+        "Ankle Screw B (2)": 1.66465,
+        "Toe pin (2)": 7.89168,
+        "Sole allowance": 35
+      },
+      "cad_origin_mm": [
+        -27.026870745299476,
+        -200.0,
+        -308.91854619874346
+      ]
+    },
+    "right_toe": {
+      "mass_kg": 0.03361827310287119,
+      "com_local_m": [
+        0.026757246825880963,
+        2.4970571240601205e-07,
+        -0.002007864404563975
+      ],
+      "inertia_com_kg_m2": [
+        [
+          1.7506136490353733e-05,
+          -2.5633674659169442e-11,
+          8.390335766766052e-08
+        ],
+        [
+          -2.5633674659169442e-11,
+          6.457590863382865e-06,
+          8.508794674596662e-12
+        ],
+        [
+          8.390335766766052e-08,
+          8.508794674596662e-12,
+          2.3167082072221923e-05
+        ]
+      ],
+      "components_g": {
+        "Passive toe (2)": 18.61827,
+        "Sole allowance": 15
+      },
+      "cad_origin_mm": [
+        32.973129254700524,
+        -200.0,
+        -372.91854619874346
+      ]
+    }
+  },
+  "total_kg": 8.866869543972092,
+  "home_com_m": [
+    -0.01767837478164485,
+    -4.363162165501707e-08,
+    0.3688637667704735
+  ]
+}

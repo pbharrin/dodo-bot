@@ -21,6 +21,28 @@ Confidence labels:
 | Mounting holes | 4× M4×12 with 1 mm washers on a 40 mm circle, at 45° | tested / decision |
 | Rotor face holes (small drum) | Flange directly against rotor, 4× M3×10 countersunk on a 31 mm circle | bench confirmed; circle from reference CAD |
 
+### v7 motor dynamics
+
+User-supplied motor data summary, pending bench verification. Bare rotor
+inertia is 0.00026 kg·m² (sweep 0.00023–0.00029). For a rigid capstan,
+use `armature = Jr × ratio²` on the ten powered hinges only. At 8.4375:1
+this gives 0.01851 kg·m² per joint before input drum hardware. Do not
+also reflect the rotor if its spin is modeled explicitly.
+
+Use 0.0919 N·m/A for the ODrive-style q-axis estimate (8.27/90).
+The ideal SI conversion 60/(2π × 90) gives 0.1061 N·m/A. Confirm the
+Mini's current convention before comparing them; the difference is not
+a measured loss. Reported shaft figures are 2.0–2.3 N·m at 22 A
+continuous and 3.7–4.8 N·m at 40–45 A burst. Cooling, burst duration
+and installed drive limits remain unverified.
+
+**Provisional winding resistance:** 160 mΩ line-to-line (A–B only,
+temperature unrecorded) on the damaged motor. Use 80 mΩ per phase in
+an equivalent wye model. For balanced sinusoidal currents with zero
+d-axis current and peak-amplitude Iq, copper loss is 0.12 × Iq² W.
+Check all three pairs on both replacement motors at a recorded cold
+temperature before adopting a nominal value.
+
 ## Driver: MKS XDrive Mini v1.0 (×10)
 
 | Item | Value | Confidence |
@@ -41,6 +63,11 @@ The phase wires (A, B, C) loop in a half circle around the plate edge from the d
 - The jig drawing uses Ø5.5 holes, but the motor takes **M4×12 with 1 mm washers**. This leaves 11 mm beyond the washer, before subtracting the plate seat. Rev F uses Ø4.5 clearance and Ø9.5 × 4.4 driver-side counterbores for assumed Ø9 washers, leaving 7.4 mm screw reach into the motor.
 - The motor mounting lugs are about 7 mm thick. On the bench an M4×20 seated directly against the motor face cleared the windings and rotor. Free space past the lug is not additional thread engagement.
 - **Brass heat-set inserts** replace the tested M3 nut traps for the driver.
+- **Driver screw reach:** An oversized M3 driver screw damaged a stator
+  tooth, not an M4 motor screw. M3×20 describes the weighing setup only.
+  Before fitting a motor, check all four screws with the board and actual
+  spacers installed. Verify thread engagement and clearance to the blind
+  hole bottom; no tip may protrude through the motor-side face.
 - **Plate thickness:** the tested plate is 10 mm. It can be thinner everywhere except around the encoder, where the magnet-to-chip distance must stay as tested. To thin that area as well, shorten the magnet tower by the same amount.
 
 The magnet holder (tested) is a Ø25 × 8 body with a Ø19.6 × 2 recess in its base and a Ø6 × 4 tower that carries the Ø8 × 2.5 magnet. The top face of the magnet is **15.5 mm** from the motor's mounting face (measured).
@@ -66,13 +93,13 @@ Reference: [aaedmusa/Capstan-Drive @ 9c032fe](https://github.com/aaedmusa/Capsta
 | Brace to spindle | 4× M4×70, heads recessed in spindle, locknuts on outer brace face (bench confirmed) |
 | Wall between screw hole and groove root | **0.5** |
 | Small drum far end | Ø15.15 journal in a 15×28×7 bearing held by the brace |
-| Big drum rope surface / flange radius | 62 / 68 |
+| Big drum inside wall / groove root / flange radius | 62 / 66.5 / 68 |
 | Big drum width | 32.2 |
 | Big drum bearings | 2× 40×50×6 on a fixed Ø40 hub |
 | Tensioner | Lead-screw sliders, as in the reference |
 | Ratio | 8.55 stated by the reference; 7.88 from rope centrelines; measure on the bench |
 
-**Why we don't scale:** the small drum is already at its minimum size. Its groove root is only 0.5 mm outside the internal M3 screw holes. The simulation's 5 mm input drum can't be built with M3 screws. At about 8:1, that fixes the big drum's rope radius at about 62. The only ways to make the cartridge smaller are a lower ratio (less torque) or a different way of fixing the small drum. Neither is planned.
+**Why we don't scale:** the small drum groove root is only 0.5 mm outside the internal M3 screw holes. The v6 simulation's 5 mm input drum can't be built with M3 screws. With Ø2 mm cord, the estimated ratio is 67.5 / 8 = 8.4375:1. Confirm by measuring motor and output rotation under tension.
 
 **Per-joint travel:** the reference gives 120°. We trim each joint's big-drum sector to the travel that walking simulation and hardware calibration show it needs.
 

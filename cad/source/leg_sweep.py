@@ -8,7 +8,6 @@ import sys
 import subprocess
 from itertools import combinations
 
-import coal
 import numpy as np
 
 
@@ -38,6 +37,8 @@ def transforms(q):
 
 
 def mesh(b):
+    import coal
+
     m = coal.BVHModelOBBRSS()
     vertices = coal.StdVec_Vec3s()
     triangles = coal.StdVec_Triangle()
@@ -53,6 +54,8 @@ def mesh(b):
 
 
 def run(snapshot, path):
+    import coal
+
     with open(snapshot) as f:
         bodies = json.load(f)["bodies"]
     names = [b["name"] for b in bodies]

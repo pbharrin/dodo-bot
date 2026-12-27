@@ -12,6 +12,24 @@
   },
   "motor": {
     "part": "Eaglepower LA8308 90 KV",
+    "v7_dynamics": {
+      "winding_resistance": {
+        "line_to_line_ohm": 0.160,
+        "confidence": "measured",
+        "phase_pair": "A-B",
+        "temperature_C": null,
+        "provisional": true,
+        "note": "User bench measurement on a motor with stator damage, now set aside. Verify all three pairs on both replacement motors before treating as nominal."
+      },
+      "source": "User-supplied motor data summary; not independently verified or bench-qualified.",
+      "bare_rotor_inertia_kg_m2": 0.00026,
+      "bare_rotor_inertia_range_kg_m2": [0.00023, 0.00029],
+      "kt_odrive_q_axis_Nm_per_A": 0.0919,
+      "kt_ideal_si_Nm_per_A": 0.1061,
+      "reported_continuous": {"current_A": 22, "shaft_torque_Nm": [2.0, 2.3]},
+      "reported_burst": {"current_A": [40, 45], "shaft_torque_Nm": [3.7, 4.8]},
+      "note": "Confirm current convention, cooling and burst duration. Not controller limits. For rigid transmission reflect bare rotor inertia by ratio squared at powered joints only."
+    },
     "quantity": 10,
     "outside_diameter": {
       "value": 92.53,
@@ -77,7 +95,8 @@
     "quantity": 10,
     "mass_g_with_4_M3x20_screws": {
       "value": 68,
-      "confidence": "measured"
+      "confidence": "measured",
+      "note": "Weighing configuration only. An oversized M3 driver mounting screw damaged a stator. Verify installed tip depth before assembly; offending screw length unknown."
     },
     "board_outline": {
       "x": 63.0,
@@ -203,7 +222,8 @@
       "file_used": "Capstan-Drive-main/STEP Files/Small_Drum.stp (the user's modified small drums are for a different motor and are ignored)"
     },
     "big_drum": {
-      "rope_surface_radius": 62.0,
+      "inside_wall_radius": 62.0,
+      "groove_root_radius": 66.5,
       "flange_radius": 68.0,
       "width": 32.2,
       "bearings": "2x 40x50x6 on a fixed 40 mm hub, seats 6 mm deep on each face",
@@ -211,8 +231,8 @@
     },
     "ratio": {
       "stated_by_reference": 8.55,
-      "rope_centreline_estimate": 7.88,
-      "note": "(62 + 1) / (7 + 1). Measure the real ratio on the bench."
+      "rope_centreline_estimate": 8.4375,
+      "note": "(66.5 + 1) / (7 + 1) for 2 mm cord. Measure the real ratio on the bench."
     },
     "tension": "Lead-screw sliders as in the reference.",
     "per_joint_travel": "Trim the big-drum sector to each joint's needed travel, set from walking simulation and hardware calibration (user)."
