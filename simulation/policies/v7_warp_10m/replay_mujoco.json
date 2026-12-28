@@ -1,0 +1,64 @@
+{
+  "episodes": 24,
+  "seed": 0,
+  "env_override": [],
+  "results": {
+    "as_trained": {
+      "episodes": 24,
+      "survival_rate": 1.0,
+      "falls": 0,
+      "mean_time_alive_s": 20.0,
+      "stepping_contact_match": 0.8367083333333334,
+      "moving_lin_vel_error_mps": 0.06765858710057368,
+      "moving_yaw_rate_error_radps": 0.053790241492181756,
+      "peak_torque_Nm": 10.0,
+      "torque_p99_Nm": 9.346107663985341,
+      "saturated_frac": 0.00036666666666666667,
+      "condition": {
+        "solver_iterations": 50,
+        "ls_iterations": 20,
+        "sim_dt": 0.002,
+        "latency_ms": 0,
+        "torque_limit_Nm": 10.0
+      }
+    },
+    "full_solver_dt2ms": {
+      "episodes": 24,
+      "survival_rate": 1.0,
+      "falls": 0,
+      "mean_time_alive_s": 20.0,
+      "stepping_contact_match": 0.8367083333333334,
+      "moving_lin_vel_error_mps": 0.06765858710057368,
+      "moving_yaw_rate_error_radps": 0.053790241492181756,
+      "peak_torque_Nm": 10.0,
+      "torque_p99_Nm": 9.346107663985341,
+      "saturated_frac": 0.00036666666666666667,
+      "condition": {
+        "solver_iterations": 100,
+        "ls_iterations": 50,
+        "sim_dt": 0.002,
+        "latency_ms": 0,
+        "torque_limit_Nm": 10.0
+      }
+    },
+    "realistic": {
+      "episodes": 24,
+      "survival_rate": 1.0,
+      "falls": 0,
+      "mean_time_alive_s": 20.0,
+      "stepping_contact_match": 0.8228958333333334,
+      "moving_lin_vel_error_mps": 0.06711950589548808,
+      "moving_yaw_rate_error_radps": 0.05564742077950708,
+      "peak_torque_Nm": 8.0,
+      "torque_p99_Nm": 8.0,
+      "saturated_frac": 0.010066666666666666,
+      "condition": {
+        "solver_iterations": 100,
+        "ls_iterations": 50,
+        "sim_dt": 0.002,
+        "latency_ms": 10,
+        "torque_limit_Nm": 8.0
+      }
+    }
+  }
+}

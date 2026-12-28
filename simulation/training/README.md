@@ -1,5 +1,7 @@
 # Learned stand / step-in-place policy (stage 1)
 
+For the CAD robot with passive toes, see [v7 training preflight](#v7-training-preflight).
+
 Trains a 50 Hz joint-position policy for the Dodo robot model ([v6](../models/build_model_v6.py) by default; stages 1–2b were trained on [v5](../models/build_model_v5.py); see [models](../models/README.md)) with MuJoCo Playground, Brax PPO and MJX-Warp. Each episode is either **stand** (25%) or **step in place** following a two-foot gait clock (75%). The base-velocity command is zero, so a good policy marches on the spot without drifting and recovers from pushes.
 
 Stage 1 is meant to replace the quasi-static two-foot-to-one-foot work. Stepping in place includes weight transfer and single support, but done dynamically.
@@ -483,13 +485,13 @@ So, as expected, the policy learned to stand and absorb pushes first. Stepping h
 
 Use a **g6e.xlarge** (1 × NVIDIA L40S 48 GB, 4 vCPU, 32 GiB RAM) from 2026-11-04. Every policy through `stage2_com` was trained on a **g5.xlarge** (1 × A10G 24 GB, 4 vCPU, 16 GiB RAM), Python 3.14. The setup below is the same for both: same AMI, driver and `jax[cuda12]`. The L40S (Ada) is supported by the 580 driver and CUDA 12. 4 vCPUs are enough because the simulation runs on the GPU.
 
-| | g5.xlarge (measured) | g6e.xlarge (not yet measured) |
+| | g5.xlarge (earlier model) | g6e.xlarge (v7) |
 | --- | --- | --- |
 | GPU | A10G, 24 GB | L40S, 48 GB |
-| 10M-step trial | 283 s + 46 s JIT (about 35k steps/s, warm-up included) | |
-| 150M-step run, 8192 envs | about 41 min (about 62k steps/s) | |
+| 10M-step trial | 283 s + 46 s JIT (about 35k steps/s, warm-up included) | 10,485,760 steps in 122 s + 42 s JIT/first eval (86k steps/s excluding JIT) |
+| 150M-step run, 8192 envs | about 41 min (about 62k steps/s) | 151,388,160 steps in 624 s + 43 s JIT/first eval (243k steps/s excluding JIT) |
 
-On the first g6e run, record the trial's throughput and the full run's wall time here. Keep `--num-envs 8192` (the default) even though the L40S has the memory for more. The archived policies were trained with it, and the number of envs changes the PPO batch, so changing it is a hyperparameter change, not just a speed-up. If a GPU runs out of memory, use `--num-envs 4096`.
+These runs use different models and are not a controlled GPU comparison. Keep `--num-envs 8192` (the default) even though the L40S has the memory for more. The archived policies were trained with it, and the number of envs changes the PPO batch, so changing it is a hyperparameter change, not just a speed-up. If a GPU runs out of memory, use `--num-envs 4096`.
 
 On a new instance, check that you got the L40S and that JAX sees it:
 
@@ -505,7 +507,7 @@ This AMI ships the NVIDIA driver, so `nvidia-smi` works on first boot. [uv](http
 nvidia-smi                                   # GPU visible
 curl -LsSf https://astral.sh/uv/install.sh | sh && source $HOME/.local/bin/env
 git clone https://github.com/pbharrin/dodo-bot.git && cd dodo-bot
-git checkout v5-policy-training
+git checkout cad/astra-solidcraft
 uv venv --python 3.14 .venv && source .venv/bin/activate
 uv pip install -r simulation/training/requirements.txt "jax[cuda12]==0.9.2"
 python -c "import jax; print(jax.devices())"   # expect [CudaDevice(id=0)]
@@ -605,3 +607,85 @@ Probe specific conditions with `--env-override` (e.g. `push_config.enable=false`
 1. Stage 1 (this): stand and step in place, robust to pushes.
 2. Stage 2 (set up, see above): walk forward slowly, sidestep and turn, warm-started from stage 1.
 3. Before hardware: the C MuJoCo replay is done (above). Target smoothing is done (stage 2b, `stage2_smooth`). Next: measure the real UNO Q → CAN → XDrive latency (target ≤ 20 ms; see stage 2b), add measured actuator and rope models once bench data exists and replay again, then export the actor network for UNO Q inference. Keep joint ordering, units, gains, normalization statistics and action scaling identical.
+## v7 training preflight
+
+Select `--model v7` explicitly; the default remains v6 for existing commands.
+From the repo root with the training environment activated:
+
+```bash
+python -m unittest discover -s simulation/training -p test_dodo_env.py
+python simulation/training/train_ppo.py --model v7 --task walk_smooth \
+  --warm-start simulation/policies/stage2_com --impl jax --smoke \
+  --num-timesteps 2560 --no-video --run-name v7_cpu_preflight
+python simulation/training/replay_mujoco.py simulation/results/local/train/v7_cpu_preflight \
+  --conditions as_trained realistic --episodes 4
+```
+
+On the GPU host sync `simulation/models` including the v7 manifest, drive
+module and meshes, `simulation/training` and `simulation/policies/stage2_com`.
+Check CUDA and run a short Warp trial before committing to a long run:
+
+```bash
+python -c "import jax; print(jax.devices()); assert jax.default_backend() == 'gpu'"
+DODO_TEST_IMPL=warp python -m unittest discover -s simulation/training -p test_dodo_env.py
+python simulation/training/train_ppo.py --model v7 --task walk_smooth \
+  --warm-start simulation/policies/stage2_com --impl warp --smoke \
+  --no-video --run-name v7_warp_preflight
+```
+
+Inspect contact/constraint overflow warnings and finite rewards first.
+Start longer runs from the archived policy, not smoke checkpoints.
+The v7 model uses a 2 ms implicitfast step, ten per action. The 46 actor
+and 77 critic inputs stay compatible with the archived networks. Motor
+indexing follows the actuators, skipping the two passive hinges. Contact
+includes toes and clearance uses the lowest corner of either sole box.
+The slip and flatness terms still use the main foot frame. Voltage, speed
+and current bound the servo at every substep. Randomized mechanical caps
+remain separate. See [drive assumptions](../reports/v7_drive.md).
+
+MJX omits render meshes. Warp and native replay use the original collision
+primitives. MJX-JAX 3.17 lacks cylinder/box collision, so local JAX uses
+enclosing boxes and keeps the 32 closest contact points. Do not compare
+local rollout performance directly with Warp. Native replay loads the
+original XML even for a CPU-trained checkpoint.
+
+Local preflight (2026-12-27): 17 tests passed. The 64-world, 2,560-step
+warm start saved parameters and completed evaluation (4/8 upright at 2 s).
+Native replay completed but none of four 20 s episodes survived in either
+condition. This is a pipeline check, not a trained v7 gait.
+
+GPU preflight: all 17 tests passed on a g6e.xlarge (L40S, driver
+595.112.13, AWS PyTorch 2.14 Ubuntu 26.04 image, separate Python 3.14
+venv with the pinned CUDA 12 stack, `LD_LIBRARY_PATH` unset). The Warp
+smoke run completed 40,960 steps across 64 worlds, 32 s JIT/first eval
+and 52 s training. Reward 6.08 → 8.29; final 2 s evaluation 5/8 upright.
+The downloaded policy completed 1/4 native 20 s episodes in each of
+`as_trained` and `realistic`.
+
+### v7 full-batch trial
+
+```bash
+python simulation/training/train_ppo.py --model v7 --task walk_smooth \
+  --warm-start simulation/policies/stage2_com --impl warp --num-envs 8192 \
+  --num-timesteps 10000000 --num-evals 5 --no-video --run-name v7_warp_10m
+```
+
+Reward rose from 41.21 to 100.02. Warp reported a line-search limit of
+20 during training. Native replay with 50 line-search iterations gave the
+same survival and rounded velocity errors as the training solver. Check
+the Warp limit again on longer runs. See [archived results](../policies/README.md#v7_warp_10m).
+
+### v7 150M continuation
+
+```bash
+python simulation/training/train_ppo.py --model v7 --task walk_smooth \
+  --warm-start simulation/policies/v7_warp_10m --impl warp --num-envs 8192 \
+  --num-timesteps 150000000 --num-evals 15 --env-override ls_iterations=50 \
+  --no-video --run-name v7_warp_150m
+```
+
+The original run used the identical 10M weights in `simulation/results/local/train/`.
+No line-search limit warning at 50. After saving `params.pkl`, the in-process
+evaluation ran out of GPU memory. The [archived evaluation](../policies/README.md#v7_warp_150m)
+used a fresh process with `XLA_PYTHON_CLIENT_PREALLOCATE=false` and
+`evaluate.evaluate(..., seed=1)` to match the trainer's 64-episode evaluation.

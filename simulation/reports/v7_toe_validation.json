@@ -1,0 +1,6774 @@
+{
+  "policy": "v7_warp_150m",
+  "commands": {
+    "stand": [
+      0,
+      0,
+      0
+    ],
+    "march": [
+      0,
+      0,
+      0
+    ],
+    "forward": [
+      0.3,
+      0,
+      0
+    ],
+    "reverse": [
+      -0.1,
+      0,
+      0
+    ],
+    "side": [
+      0,
+      0.1,
+      0
+    ],
+    "turn": [
+      0,
+      0,
+      0.5
+    ],
+    "slow": [
+      0.1,
+      0,
+      0
+    ]
+  },
+  "forward": [
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "valid": 16,
+      "total": 16,
+      "contacts": 2,
+      "flex": 38.79322133761138,
+      "speed": 0.2876849927661004,
+      "error": 0.013051531675958114,
+      "watts": 38.08925111483504,
+      "Wh_km": 36.777544181808864,
+      "clearance": 40.90046457000183,
+      "sat": 0.0098125
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "valid": 16,
+      "total": 16,
+      "contacts": 2,
+      "flex": 38.31012390951289,
+      "speed": 0.28730228260558,
+      "error": 0.013327963890210522,
+      "watts": 38.06646414560953,
+      "Wh_km": 36.80450333470306,
+      "clearance": 40.99128717924164,
+      "sat": 0.01
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "valid": 16,
+      "total": 16,
+      "contacts": 2,
+      "flex": 38.829657051947876,
+      "speed": 0.2866655180305981,
+      "error": 0.013809397111647796,
+      "watts": 38.03360325997626,
+      "Wh_km": 36.854414395630855,
+      "clearance": 41.08989356071607,
+      "sat": 0.010125
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "valid": 16,
+      "total": 16,
+      "contacts": 2,
+      "flex": 30.16018888693933,
+      "speed": 0.28557645456117586,
+      "error": 0.014650290103848242,
+      "watts": 37.98542023457675,
+      "Wh_km": 36.94809376679698,
+      "clearance": 41.294464226181134,
+      "sat": 0.0095625
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "valid": 16,
+      "total": 16,
+      "contacts": 2,
+      "flex": 29.57646752309428,
+      "speed": 0.28478798543375256,
+      "error": 0.015300340455814278,
+      "watts": 37.9668805979115,
+      "Wh_km": 37.03230564863622,
+      "clearance": 41.35109601542982,
+      "sat": 0.0095625
+    }
+  ],
+  "episodes": [
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 20,
+      "pushes": false,
+      "flex_deg": 17.803952165147884,
+      "watts": 37.0628684208932,
+      "peak_W": 116.44884594309156,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.52778757306463,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.27940415377248473,
+        -0.014329741667191717,
+        0.009369441232637388
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.2788888888888889
+      ],
+      "peak_clearance_mm": [
+        37.772055761089156,
+        35.79056686427929
+      ],
+      "fraction_above_5mm": [
+        0.2511111111111111,
+        0.2288888888888889
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 20,
+      "pushes": true,
+      "flex_deg": 29.57646752309428,
+      "watts": 38.693733452482505,
+      "peak_W": 123.38579418575898,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 1,
+      "saturation_pct": 0.018000000000000002,
+      "overspeed": false,
+      "velocity": [
+        0.2888351268565258,
+        -0.01773440292918147,
+        -0.0015301295747772354
+      ],
+      "swing_fraction": [
+        0.29,
+        0.27666666666666667
+      ],
+      "peak_clearance_mm": [
+        37.772055761089156,
+        36.075799339742446
+      ],
+      "fraction_above_5mm": [
+        0.24444444444444444,
+        0.22555555555555556
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 21,
+      "pushes": false,
+      "flex_deg": 11.721603369439999,
+      "watts": 37.42740495571508,
+      "peak_W": 105.3627655956163,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.28557791993178927,
+        -0.014117914151436187,
+        -0.0016568878531501758
+      ],
+      "swing_fraction": [
+        0.3433333333333333,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.22180633944305,
+        35.35228026234416
+      ],
+      "fraction_above_5mm": [
+        0.29,
+        0.2722222222222222
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 21,
+      "pushes": true,
+      "flex_deg": 11.828843325507558,
+      "watts": 37.44319522791682,
+      "peak_W": 104.45220425107594,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.27830137315298614,
+        -0.012666668587850712,
+        0.00021367288091153933
+      ],
+      "swing_fraction": [
+        0.34444444444444444,
+        0.32
+      ],
+      "peak_clearance_mm": [
+        39.26119588880164,
+        35.38689334011275
+      ],
+      "fraction_above_5mm": [
+        0.28888888888888886,
+        0.2733333333333333
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 22,
+      "pushes": false,
+      "flex_deg": 15.863529881841577,
+      "watts": 37.998450205184014,
+      "peak_W": 123.8566091498071,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.001,
+      "overspeed": false,
+      "velocity": [
+        0.28576859182875547,
+        -0.012096402229928948,
+        0.004586877292324444
+      ],
+      "swing_fraction": [
+        0.31555555555555553,
+        0.3055555555555556
+      ],
+      "peak_clearance_mm": [
+        47.01632468766176,
+        46.90680160481785
+      ],
+      "fraction_above_5mm": [
+        0.2833333333333333,
+        0.2722222222222222
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 22,
+      "pushes": true,
+      "flex_deg": 20.564631522736335,
+      "watts": 38.38118972258278,
+      "peak_W": 123.86863969354897,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.003,
+      "overspeed": false,
+      "velocity": [
+        0.2887131515113421,
+        -0.014400852517950782,
+        0.004170371885240911
+      ],
+      "swing_fraction": [
+        0.31666666666666665,
+        0.30444444444444446
+      ],
+      "peak_clearance_mm": [
+        47.01632468766176,
+        47.37046194159661
+      ],
+      "fraction_above_5mm": [
+        0.28444444444444444,
+        0.2688888888888889
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 23,
+      "pushes": false,
+      "flex_deg": 14.887872809638003,
+      "watts": 38.875874617595294,
+      "peak_W": 116.21301283939988,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.526861489577547,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2996047691362241,
+        -0.005290378085563822,
+        -0.01552980577371378
+      ],
+      "swing_fraction": [
+        0.3277777777777778,
+        0.31333333333333335
+      ],
+      "peak_clearance_mm": [
+        44.49257976224814,
+        42.69537666616732
+      ],
+      "fraction_above_5mm": [
+        0.2911111111111111,
+        0.27
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 23,
+      "pushes": true,
+      "flex_deg": 15.359610491169741,
+      "watts": 39.02119188441506,
+      "peak_W": 116.16212885443142,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.525669828447603,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.30070660711653463,
+        -0.0077153389989743455,
+        -0.01472356578486803
+      ],
+      "swing_fraction": [
+        0.3288888888888889,
+        0.31222222222222223
+      ],
+      "peak_clearance_mm": [
+        45.303649880443736,
+        42.41889167729705
+      ],
+      "fraction_above_5mm": [
+        0.2911111111111111,
+        0.27
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 24,
+      "pushes": false,
+      "flex_deg": 16.428670684596497,
+      "watts": 37.28451275064487,
+      "peak_W": 119.24300961074161,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2774587703527407,
+        -0.013354579326681758,
+        0.005042615412148251
+      ],
+      "swing_fraction": [
+        0.2866666666666667,
+        0.2922222222222222
+      ],
+      "peak_clearance_mm": [
+        39.46212815583758,
+        35.98770500231069
+      ],
+      "fraction_above_5mm": [
+        0.24666666666666667,
+        0.24222222222222223
+      ],
+      "liftoffs": [
+        21,
+        22
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 24,
+      "pushes": true,
+      "flex_deg": 16.759858029727845,
+      "watts": 37.45519191628003,
+      "peak_W": 118.22238866424195,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2733170126195593,
+        -0.017439638646254623,
+        0.0033670226571223907
+      ],
+      "swing_fraction": [
+        0.2866666666666667,
+        0.28888888888888886
+      ],
+      "peak_clearance_mm": [
+        39.46212815583758,
+        36.03403847050991
+      ],
+      "fraction_above_5mm": [
+        0.2477777777777778,
+        0.2411111111111111
+      ],
+      "liftoffs": [
+        21,
+        22
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 25,
+      "pushes": false,
+      "flex_deg": 17.29912679362591,
+      "watts": 37.40416312089859,
+      "peak_W": 120.96075783038805,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.951241960955565,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2794082908940284,
+        -0.008947983411484981,
+        0.01041689815074149
+      ],
+      "swing_fraction": [
+        0.3,
+        0.2811111111111111
+      ],
+      "peak_clearance_mm": [
+        42.40944573031606,
+        40.14824938113704
+      ],
+      "fraction_above_5mm": [
+        0.26555555555555554,
+        0.23444444444444446
+      ],
+      "liftoffs": [
+        20,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 25,
+      "pushes": true,
+      "flex_deg": 18.23860896907364,
+      "watts": 37.87612108355166,
+      "peak_W": 136.05659464384772,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.951241960955565,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.27818700658141415,
+        -0.011172800034604757,
+        0.007648729684343936
+      ],
+      "swing_fraction": [
+        0.3,
+        0.27555555555555555
+      ],
+      "peak_clearance_mm": [
+        42.08859110810277,
+        40.5694423591851
+      ],
+      "fraction_above_5mm": [
+        0.26222222222222225,
+        0.23
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 26,
+      "pushes": false,
+      "flex_deg": 16.426118451294005,
+      "watts": 38.78343160028242,
+      "peak_W": 116.1290092621592,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.28395846814598136,
+        0.0010650607098704288,
+        -0.019410408500879297
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        47.42973858847231,
+        47.37314903849375
+      ],
+      "fraction_above_5mm": [
+        0.2733333333333333,
+        0.2633333333333333
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 26,
+      "pushes": true,
+      "flex_deg": 16.424366002207517,
+      "watts": 38.74635048897466,
+      "peak_W": 117.11649061565862,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.27785081906425035,
+        0.0014442298867011012,
+        -0.0154837403428812
+      ],
+      "swing_fraction": [
+        0.31333333333333335,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        47.436880020809035,
+        47.59089710172579
+      ],
+      "fraction_above_5mm": [
+        0.2733333333333333,
+        0.26222222222222225
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 27,
+      "pushes": false,
+      "flex_deg": 12.637896902626023,
+      "watts": 37.41550086777511,
+      "peak_W": 112.58047586624733,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.290962215572123,
+        -0.016231113123669875,
+        0.005166558297853125
+      ],
+      "swing_fraction": [
+        0.33444444444444443,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.91289371477089,
+        38.46102500861296
+      ],
+      "fraction_above_5mm": [
+        0.28888888888888886,
+        0.27555555555555555
+      ],
+      "liftoffs": [
+        25,
+        25
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "forward",
+      "seed": 27,
+      "pushes": true,
+      "flex_deg": 16.97232161844938,
+      "watts": 37.60090925139191,
+      "peak_W": 118.52412352507854,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 4,
+      "saturation_pct": 0.022000000000000002,
+      "overspeed": false,
+      "velocity": [
+        0.2885534904033012,
+        -0.01686786241365726,
+        -0.0012385880253122927
+      ],
+      "swing_fraction": [
+        0.33666666666666667,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        40.007363576462666,
+        39.008332616374226
+      ],
+      "fraction_above_5mm": [
+        0.2911111111111111,
+        0.27555555555555555
+      ],
+      "liftoffs": [
+        25,
+        25
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 20,
+      "pushes": false,
+      "flex_deg": 28.700648204642608,
+      "watts": 37.15363896412988,
+      "peak_W": 116.82543910849385,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.458711331075904,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.28235557801414696,
+        -0.014711493141534061,
+        0.0100113519985681
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.28
+      ],
+      "peak_clearance_mm": [
+        36.99725215949296,
+        35.49633235255012
+      ],
+      "fraction_above_5mm": [
+        0.23,
+        0.2222222222222222
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 20,
+      "pushes": true,
+      "flex_deg": 38.31012390951289,
+      "watts": 39.04838589871953,
+      "peak_W": 130.00581983959304,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 3,
+      "saturation_pct": 0.023,
+      "overspeed": false,
+      "velocity": [
+        0.2926790818960513,
+        -0.01813461972201942,
+        0.0005675672838491143
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.2777777777777778
+      ],
+      "peak_clearance_mm": [
+        36.99725215949296,
+        35.54078008081723
+      ],
+      "fraction_above_5mm": [
+        0.22666666666666666,
+        0.2222222222222222
+      ],
+      "liftoffs": [
+        22,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 21,
+      "pushes": false,
+      "flex_deg": 18.48111039424917,
+      "watts": 37.44739464386328,
+      "peak_W": 104.95760107056635,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.2874371890516334,
+        -0.01441650237450079,
+        -0.0014326278784764224
+      ],
+      "swing_fraction": [
+        0.3466666666666667,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.10713051855441,
+        35.20076077041434
+      ],
+      "fraction_above_5mm": [
+        0.2688888888888889,
+        0.25222222222222224
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 21,
+      "pushes": true,
+      "flex_deg": 18.482092493693035,
+      "watts": 37.50012307151364,
+      "peak_W": 105.1625558648036,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.2800063026295995,
+        -0.012977589076018512,
+        0.00028585108437609
+      ],
+      "swing_fraction": [
+        0.3466666666666667,
+        0.3211111111111111
+      ],
+      "peak_clearance_mm": [
+        39.164283482343144,
+        35.32121767504895
+      ],
+      "fraction_above_5mm": [
+        0.27111111111111114,
+        0.25333333333333335
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 22,
+      "pushes": false,
+      "flex_deg": 25.548836730923963,
+      "watts": 38.06670429678921,
+      "peak_W": 123.11510374149927,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.001,
+      "overspeed": false,
+      "velocity": [
+        0.28784734708531984,
+        -0.012490001623932273,
+        0.004688224034899941
+      ],
+      "swing_fraction": [
+        0.31555555555555553,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        46.53656458033441,
+        46.319078306086
+      ],
+      "fraction_above_5mm": [
+        0.26666666666666666,
+        0.2511111111111111
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 22,
+      "pushes": true,
+      "flex_deg": 34.81582558787519,
+      "watts": 38.499972205692565,
+      "peak_W": 123.11878783276681,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.291606009234273,
+        -0.014620760692190102,
+        0.0057864101273145735
+      ],
+      "swing_fraction": [
+        0.31444444444444447,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        46.53656458033441,
+        47.3347456704059
+      ],
+      "fraction_above_5mm": [
+        0.26666666666666666,
+        0.2511111111111111
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 23,
+      "pushes": false,
+      "flex_deg": 23.430910438896,
+      "watts": 38.936173137565795,
+      "peak_W": 115.02983953944177,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.577685061995748,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.30195524047094036,
+        -0.005675739526502025,
+        -0.015880665318934974
+      ],
+      "swing_fraction": [
+        0.3288888888888889,
+        0.31222222222222223
+      ],
+      "peak_clearance_mm": [
+        44.04762280110064,
+        42.58487217351155
+      ],
+      "fraction_above_5mm": [
+        0.2688888888888889,
+        0.25666666666666665
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 23,
+      "pushes": true,
+      "flex_deg": 25.094962856008856,
+      "watts": 39.096069520134165,
+      "peak_W": 115.11605340659787,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.562681573439072,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.30308673149538407,
+        -0.008038923788587038,
+        -0.014568591240601225
+      ],
+      "swing_fraction": [
+        0.33111111111111113,
+        0.3111111111111111
+      ],
+      "peak_clearance_mm": [
+        45.07888410440318,
+        42.07499471574276
+      ],
+      "fraction_above_5mm": [
+        0.2688888888888889,
+        0.25555555555555554
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 24,
+      "pushes": false,
+      "flex_deg": 26.33441566841586,
+      "watts": 37.33568605409827,
+      "peak_W": 118.81220993102075,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.2802190828748929,
+        -0.0135621460225139,
+        0.005146857681895909
+      ],
+      "swing_fraction": [
+        0.2877777777777778,
+        0.2911111111111111
+      ],
+      "peak_clearance_mm": [
+        38.909257906346355,
+        35.45869965777089
+      ],
+      "fraction_above_5mm": [
+        0.2311111111111111,
+        0.23222222222222222
+      ],
+      "liftoffs": [
+        22,
+        22
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 24,
+      "pushes": true,
+      "flex_deg": 26.365692809930234,
+      "watts": 37.49411956334461,
+      "peak_W": 117.47874601403886,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.27603308452366276,
+        -0.01752801900817868,
+        0.0037691248217019352
+      ],
+      "swing_fraction": [
+        0.2877777777777778,
+        0.28888888888888886
+      ],
+      "peak_clearance_mm": [
+        38.909257906346355,
+        35.41980659104094
+      ],
+      "fraction_above_5mm": [
+        0.23,
+        0.2288888888888889
+      ],
+      "liftoffs": [
+        22,
+        22
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 25,
+      "pushes": false,
+      "flex_deg": 27.178549727256545,
+      "watts": 37.53534416898378,
+      "peak_W": 120.34402769833119,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.94931461950238,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2819326636569297,
+        -0.00895164065058094,
+        0.011135885559945664
+      ],
+      "swing_fraction": [
+        0.3022222222222222,
+        0.2811111111111111
+      ],
+      "peak_clearance_mm": [
+        42.156520917353966,
+        39.75493653758423
+      ],
+      "fraction_above_5mm": [
+        0.2544444444444444,
+        0.22
+      ],
+      "liftoffs": [
+        20,
+        22
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 25,
+      "pushes": true,
+      "flex_deg": 28.00279235689659,
+      "watts": 38.02184372088065,
+      "peak_W": 135.2393208085841,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.94931461950238,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2807927549106157,
+        -0.01134253383983633,
+        0.009184212782369952
+      ],
+      "swing_fraction": [
+        0.3011111111111111,
+        0.2777777777777778
+      ],
+      "peak_clearance_mm": [
+        42.02925654836531,
+        40.23185840624439
+      ],
+      "fraction_above_5mm": [
+        0.25,
+        0.21666666666666667
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 26,
+      "pushes": false,
+      "flex_deg": 26.254782625125966,
+      "watts": 38.89925578666256,
+      "peak_W": 114.11927555834501,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2863299378474168,
+        0.0008465346322095499,
+        -0.019554455509462252
+      ],
+      "swing_fraction": [
+        0.31333333333333335,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        46.80349880103901,
+        47.11154700204794
+      ],
+      "fraction_above_5mm": [
+        0.26222222222222225,
+        0.2544444444444444
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 26,
+      "pushes": true,
+      "flex_deg": 26.478807698553776,
+      "watts": 38.84342958297627,
+      "peak_W": 115.66164730605172,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2804973089384941,
+        0.0011677874532551205,
+        -0.01589735393486093
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.3088888888888889
+      ],
+      "peak_clearance_mm": [
+        47.06414893551956,
+        47.30878349731683
+      ],
+      "fraction_above_5mm": [
+        0.2644444444444444,
+        0.25333333333333335
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 27,
+      "pushes": false,
+      "flex_deg": 20.13021365971541,
+      "watts": 37.46770506011615,
+      "peak_W": 112.74705650266716,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2929753824229946,
+        -0.01646079502756819,
+        0.005692021551379588
+      ],
+      "swing_fraction": [
+        0.33444444444444443,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.50234324463228,
+        38.27924006547214
+      ],
+      "fraction_above_5mm": [
+        0.2677777777777778,
+        0.25333333333333335
+      ],
+      "liftoffs": [
+        26,
+        25
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "forward",
+      "seed": 27,
+      "pushes": true,
+      "flex_deg": 27.92681827286064,
+      "watts": 37.71758065428216,
+      "peak_W": 118.16511029376609,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 5,
+      "saturation_pct": 0.022000000000000002,
+      "overspeed": false,
+      "velocity": [
+        0.29108282663692536,
+        -0.01665274881789392,
+        -0.00033036068544202283
+      ],
+      "swing_fraction": [
+        0.33666666666666667,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.5793891585884,
+        38.864308429430814
+      ],
+      "fraction_above_5mm": [
+        0.27111111111111114,
+        0.2544444444444444
+      ],
+      "liftoffs": [
+        26,
+        25
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 20,
+      "pushes": false,
+      "flex_deg": 24.515427839733917,
+      "watts": 37.11990027202944,
+      "peak_W": 116.5742795086737,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.503974787688689,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2815382110171877,
+        -0.014671222255794545,
+        0.009745045173608254
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.2788888888888889
+      ],
+      "peak_clearance_mm": [
+        37.28756924912678,
+        35.67871965092216
+      ],
+      "fraction_above_5mm": [
+        0.26222222222222225,
+        0.24555555555555555
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 20,
+      "pushes": true,
+      "flex_deg": 38.829657051947876,
+      "watts": 38.934495144204995,
+      "peak_W": 129.40232245683399,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 2,
+      "saturation_pct": 0.025,
+      "overspeed": false,
+      "velocity": [
+        0.2918937477266562,
+        -0.017954369101047935,
+        -6.853110432031912e-05
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.2788888888888889
+      ],
+      "peak_clearance_mm": [
+        37.28756924912678,
+        35.13988900313055
+      ],
+      "fraction_above_5mm": [
+        0.2588888888888889,
+        0.24333333333333335
+      ],
+      "liftoffs": [
+        23,
+        22
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 21,
+      "pushes": false,
+      "flex_deg": 15.561565194971982,
+      "watts": 37.43629303811634,
+      "peak_W": 105.79025574921702,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.28692543272264026,
+        -0.014127012283242889,
+        -0.0015888749084220282
+      ],
+      "swing_fraction": [
+        0.3466666666666667,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.090182032438314,
+        35.29261946535618
+      ],
+      "fraction_above_5mm": [
+        0.28888888888888886,
+        0.2733333333333333
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 21,
+      "pushes": true,
+      "flex_deg": 15.612724534770837,
+      "watts": 37.48289695950928,
+      "peak_W": 104.8762694338439,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.2795523639970076,
+        -0.012868644295162502,
+        0.00023264807686987045
+      ],
+      "swing_fraction": [
+        0.3466666666666667,
+        0.3211111111111111
+      ],
+      "peak_clearance_mm": [
+        39.13309013947636,
+        35.324188196012685
+      ],
+      "fraction_above_5mm": [
+        0.28888888888888886,
+        0.27444444444444444
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 22,
+      "pushes": false,
+      "flex_deg": 21.685717644446875,
+      "watts": 38.0378425596741,
+      "peak_W": 123.46992564842796,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.001,
+      "overspeed": false,
+      "velocity": [
+        0.28733218240355846,
+        -0.012245491793154996,
+        0.0045067914867850485
+      ],
+      "swing_fraction": [
+        0.31666666666666665,
+        0.30666666666666664
+      ],
+      "peak_clearance_mm": [
+        46.77944867299697,
+        46.6026878094726
+      ],
+      "fraction_above_5mm": [
+        0.29,
+        0.2733333333333333
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 22,
+      "pushes": true,
+      "flex_deg": 31.146622083203052,
+      "watts": 38.474860420903724,
+      "peak_W": 123.31214624671493,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.2908808723789693,
+        -0.014554334437010494,
+        0.005664547840069349
+      ],
+      "swing_fraction": [
+        0.31666666666666665,
+        0.3055555555555556
+      ],
+      "peak_clearance_mm": [
+        46.77944867299697,
+        47.270611171031206
+      ],
+      "fraction_above_5mm": [
+        0.29,
+        0.2722222222222222
+      ],
+      "liftoffs": [
+        22,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 23,
+      "pushes": false,
+      "flex_deg": 19.933727642148295,
+      "watts": 38.915843128845594,
+      "peak_W": 115.5504161532317,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.558754022205772,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.3013548894803424,
+        -0.005487550910425527,
+        -0.015832616733728253
+      ],
+      "swing_fraction": [
+        0.3288888888888889,
+        0.31444444444444447
+      ],
+      "peak_clearance_mm": [
+        44.238014137225235,
+        42.627381945368526
+      ],
+      "fraction_above_5mm": [
+        0.29333333333333333,
+        0.27111111111111114
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 23,
+      "pushes": true,
+      "flex_deg": 21.954075697783804,
+      "watts": 39.06169401607408,
+      "peak_W": 115.34786586343418,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.540422886679975,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.3024444316576246,
+        -0.008010785415832477,
+        -0.014548530747512365
+      ],
+      "swing_fraction": [
+        0.33,
+        0.31333333333333335
+      ],
+      "peak_clearance_mm": [
+        45.10142113376142,
+        42.1629722083546
+      ],
+      "fraction_above_5mm": [
+        0.29333333333333333,
+        0.27111111111111114
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 24,
+      "pushes": false,
+      "flex_deg": 22.73256360497329,
+      "watts": 37.31409081826344,
+      "peak_W": 119.12152304643377,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.27957459986090477,
+        -0.013525580716521523,
+        0.0051699293306842935
+      ],
+      "swing_fraction": [
+        0.2877777777777778,
+        0.2922222222222222
+      ],
+      "peak_clearance_mm": [
+        39.08299185004917,
+        35.64980085473075
+      ],
+      "fraction_above_5mm": [
+        0.2544444444444444,
+        0.2577777777777778
+      ],
+      "liftoffs": [
+        21,
+        22
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 24,
+      "pushes": true,
+      "flex_deg": 22.64057400781193,
+      "watts": 37.4790415558736,
+      "peak_W": 117.80075756051964,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.27531826447686,
+        -0.0175869752371402,
+        0.0035215459097564703
+      ],
+      "swing_fraction": [
+        0.2877777777777778,
+        0.28888888888888886
+      ],
+      "peak_clearance_mm": [
+        39.08299185004917,
+        35.616078085044435
+      ],
+      "fraction_above_5mm": [
+        0.25222222222222224,
+        0.2544444444444444
+      ],
+      "liftoffs": [
+        22,
+        22
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 25,
+      "pushes": false,
+      "flex_deg": 23.30713692910974,
+      "watts": 37.48873647399345,
+      "peak_W": 120.3868653728386,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.960545079705792,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2812855290573142,
+        -0.009126178673988359,
+        0.010796013422237275
+      ],
+      "swing_fraction": [
+        0.3011111111111111,
+        0.2833333333333333
+      ],
+      "peak_clearance_mm": [
+        42.16572559054049,
+        39.7918703966061
+      ],
+      "fraction_above_5mm": [
+        0.2733333333333333,
+        0.24444444444444444
+      ],
+      "liftoffs": [
+        20,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 25,
+      "pushes": true,
+      "flex_deg": 24.3188236696037,
+      "watts": 37.98404300034248,
+      "peak_W": 135.3425001863336,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.960545079705792,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.28029587453103266,
+        -0.011410726956880786,
+        0.008769639065344151
+      ],
+      "swing_fraction": [
+        0.3011111111111111,
+        0.2777777777777778
+      ],
+      "peak_clearance_mm": [
+        42.10790349829095,
+        40.37759721620662
+      ],
+      "fraction_above_5mm": [
+        0.27111111111111114,
+        0.24
+      ],
+      "liftoffs": [
+        22,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 26,
+      "pushes": false,
+      "flex_deg": 22.4364246038098,
+      "watts": 38.87485694469804,
+      "peak_W": 114.23875067983786,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.28556863850308356,
+        0.0010318508958850412,
+        -0.018768888511812767
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        46.92372399653938,
+        47.185761290651854
+      ],
+      "fraction_above_5mm": [
+        0.2822222222222222,
+        0.2688888888888889
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 26,
+      "pushes": true,
+      "flex_deg": 22.68724704328984,
+      "watts": 38.81682281071566,
+      "peak_W": 115.7527667274657,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2798582145516769,
+        0.0011137066125787199,
+        -0.015614108754134742
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.3088888888888889
+      ],
+      "peak_clearance_mm": [
+        47.137577443081646,
+        47.4225248534927
+      ],
+      "fraction_above_5mm": [
+        0.2833333333333333,
+        0.2688888888888889
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 27,
+      "pushes": false,
+      "flex_deg": 16.886950918196366,
+      "watts": 37.44473741083242,
+      "peak_W": 112.78624247216746,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2923908826171715,
+        -0.01644621084548213,
+        0.005499466889749227
+      ],
+      "swing_fraction": [
+        0.33555555555555555,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.63564793040887,
+        38.25926744136004
+      ],
+      "fraction_above_5mm": [
+        0.29444444444444445,
+        0.27444444444444444
+      ],
+      "liftoffs": [
+        25,
+        25
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "forward",
+      "seed": 27,
+      "pushes": true,
+      "flex_deg": 22.780726352533417,
+      "watts": 37.67149760554363,
+      "peak_W": 118.18668139174804,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 4,
+      "saturation_pct": 0.022000000000000002,
+      "overspeed": false,
+      "velocity": [
+        0.290434153507539,
+        -0.016796309017041974,
+        -0.00018880333217224314
+      ],
+      "swing_fraction": [
+        0.33666666666666667,
+        0.31777777777777777
+      ],
+      "peak_clearance_mm": [
+        39.70377266464131,
+        38.93754624442344
+      ],
+      "fraction_above_5mm": [
+        0.29555555555555557,
+        0.27444444444444444
+      ],
+      "liftoffs": [
+        25,
+        25
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 20,
+      "pushes": false,
+      "flex_deg": 17.63668457637207,
+      "watts": 37.086963379614176,
+      "peak_W": 116.61445821723169,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.498177349527463,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.280214367720692,
+        -0.014220867827254161,
+        0.009859948089650454
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.2788888888888889
+      ],
+      "peak_clearance_mm": [
+        37.68066981343431,
+        35.799489082848
+      ],
+      "fraction_above_5mm": [
+        0.2511111111111111,
+        0.2311111111111111
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 20,
+      "pushes": true,
+      "flex_deg": 30.16018888693933,
+      "watts": 38.85343442123386,
+      "peak_W": 122.98139271912989,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 1,
+      "saturation_pct": 0.017,
+      "overspeed": false,
+      "velocity": [
+        0.2903726129705696,
+        -0.01777176060046412,
+        -0.0013830207978961814
+      ],
+      "swing_fraction": [
+        0.2911111111111111,
+        0.27555555555555555
+      ],
+      "peak_clearance_mm": [
+        37.68066981343431,
+        35.89647720648553
+      ],
+      "fraction_above_5mm": [
+        0.2477777777777778,
+        0.22777777777777777
+      ],
+      "liftoffs": [
+        22,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 21,
+      "pushes": false,
+      "flex_deg": 11.530179462708231,
+      "watts": 37.42949288544584,
+      "peak_W": 105.39991599451815,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.28604840755671157,
+        -0.014092356466227406,
+        -0.0014734948304830292
+      ],
+      "swing_fraction": [
+        0.3433333333333333,
+        0.31666666666666665
+      ],
+      "peak_clearance_mm": [
+        39.1697286094914,
+        35.44477810545478
+      ],
+      "fraction_above_5mm": [
+        0.28888888888888886,
+        0.27
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 21,
+      "pushes": true,
+      "flex_deg": 11.555258655164783,
+      "watts": 37.463157319074526,
+      "peak_W": 104.68329863467906,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.27875532618162896,
+        -0.01265222978417861,
+        0.00034791133803884703
+      ],
+      "swing_fraction": [
+        0.3433333333333333,
+        0.3188888888888889
+      ],
+      "peak_clearance_mm": [
+        39.20081376676266,
+        35.3815146161093
+      ],
+      "fraction_above_5mm": [
+        0.28888888888888886,
+        0.27
+      ],
+      "liftoffs": [
+        27,
+        26
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 22,
+      "pushes": false,
+      "flex_deg": 15.32784341581869,
+      "watts": 37.989569843554264,
+      "peak_W": 123.73820233058242,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.001,
+      "overspeed": false,
+      "velocity": [
+        0.28640992277829486,
+        -0.012209782687799169,
+        0.004696945546112639
+      ],
+      "swing_fraction": [
+        0.31666666666666665,
+        0.3055555555555556
+      ],
+      "peak_clearance_mm": [
+        46.91784385625364,
+        46.87359305657524
+      ],
+      "fraction_above_5mm": [
+        0.28444444444444444,
+        0.27111111111111114
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 22,
+      "pushes": true,
+      "flex_deg": 22.345310981437418,
+      "watts": 38.41518448259856,
+      "peak_W": 123.73880904820345,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.003,
+      "overspeed": false,
+      "velocity": [
+        0.289559360337148,
+        -0.014352035680734981,
+        0.004984386472000409
+      ],
+      "swing_fraction": [
+        0.31555555555555553,
+        0.30333333333333334
+      ],
+      "peak_clearance_mm": [
+        46.91784385625364,
+        47.49932811292155
+      ],
+      "fraction_above_5mm": [
+        0.2866666666666667,
+        0.2688888888888889
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 23,
+      "pushes": false,
+      "flex_deg": 14.976462716853925,
+      "watts": 38.87641638981255,
+      "peak_W": 116.13882911011609,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.534102685781976,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.3003680007181522,
+        -0.0051515263868897355,
+        -0.01571826058715216
+      ],
+      "swing_fraction": [
+        0.3277777777777778,
+        0.31444444444444447
+      ],
+      "peak_clearance_mm": [
+        44.44203483864266,
+        42.75341463071462
+      ],
+      "fraction_above_5mm": [
+        0.2877777777777778,
+        0.2688888888888889
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 23,
+      "pushes": true,
+      "flex_deg": 15.985370424180859,
+      "watts": 39.017406089750686,
+      "peak_W": 116.39272011919158,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.536454110735033,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.30144595660204065,
+        -0.007595057802883403,
+        -0.014735953975470673
+      ],
+      "swing_fraction": [
+        0.3288888888888889,
+        0.31222222222222223
+      ],
+      "peak_clearance_mm": [
+        45.270656766596865,
+        42.29070030615978
+      ],
+      "fraction_above_5mm": [
+        0.2877777777777778,
+        0.2677777777777778
+      ],
+      "liftoffs": [
+        23,
+        24
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 24,
+      "pushes": false,
+      "flex_deg": 16.08326069631728,
+      "watts": 37.283446358942705,
+      "peak_W": 119.05643392271809,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.27836330325553776,
+        -0.013406318858674583,
+        0.0050692792549661475
+      ],
+      "swing_fraction": [
+        0.2866666666666667,
+        0.2922222222222222
+      ],
+      "peak_clearance_mm": [
+        39.28972658119789,
+        35.90990320164676
+      ],
+      "fraction_above_5mm": [
+        0.24666666666666667,
+        0.24222222222222223
+      ],
+      "liftoffs": [
+        21,
+        22
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 24,
+      "pushes": true,
+      "flex_deg": 16.804756572956904,
+      "watts": 37.446897548875434,
+      "peak_W": 118.14771622360368,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.27421966677161363,
+        -0.017437562571311183,
+        0.0035608858345448544
+      ],
+      "swing_fraction": [
+        0.28555555555555556,
+        0.28888888888888886
+      ],
+      "peak_clearance_mm": [
+        39.28972658119789,
+        35.91991684327596
+      ],
+      "fraction_above_5mm": [
+        0.2477777777777778,
+        0.2411111111111111
+      ],
+      "liftoffs": [
+        21,
+        22
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 25,
+      "pushes": false,
+      "flex_deg": 17.396003665088244,
+      "watts": 37.415791280506646,
+      "peak_W": 120.70758114211935,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.967932921413356,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2802346985315454,
+        -0.008911292302310189,
+        0.010510196788963366
+      ],
+      "swing_fraction": [
+        0.3,
+        0.28
+      ],
+      "peak_clearance_mm": [
+        42.33418375583504,
+        40.057072812193965
+      ],
+      "fraction_above_5mm": [
+        0.26666666666666666,
+        0.2388888888888889
+      ],
+      "liftoffs": [
+        20,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 25,
+      "pushes": true,
+      "flex_deg": 17.299321939202173,
+      "watts": 37.87848378158747,
+      "peak_W": 135.71185846784255,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.967932921413356,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.279122208995825,
+        -0.011110384395333742,
+        0.008019370326406748
+      ],
+      "swing_fraction": [
+        0.3,
+        0.27444444444444444
+      ],
+      "peak_clearance_mm": [
+        42.1857725512879,
+        40.50426181334811
+      ],
+      "fraction_above_5mm": [
+        0.2633333333333333,
+        0.23444444444444446
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 26,
+      "pushes": false,
+      "flex_deg": 16.113187564769206,
+      "watts": 38.810828965777404,
+      "peak_W": 115.89297055050066,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.2845930869338801,
+        0.0012578037172744606,
+        -0.019514259125014064
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.30666666666666664
+      ],
+      "peak_clearance_mm": [
+        47.31195054525189,
+        47.357955044660166
+      ],
+      "fraction_above_5mm": [
+        0.27,
+        0.26555555555555554
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 26,
+      "pushes": true,
+      "flex_deg": 16.25003379631029,
+      "watts": 38.78395425247537,
+      "peak_W": 116.92187119548154,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2786307113525187,
+        0.0016453709233975034,
+        -0.015620129484442254
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.30777777777777776
+      ],
+      "peak_clearance_mm": [
+        47.32885976461657,
+        47.54658308546118
+      ],
+      "fraction_above_5mm": [
+        0.2733333333333333,
+        0.2644444444444444
+      ],
+      "liftoffs": [
+        21,
+        21
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 27,
+      "pushes": false,
+      "flex_deg": 12.670390318124452,
+      "watts": 37.41566742732817,
+      "peak_W": 112.6657127369069,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2914798600938396,
+        -0.016234819635494974,
+        0.005152391772257853
+      ],
+      "swing_fraction": [
+        0.3333333333333333,
+        0.31555555555555553
+      ],
+      "peak_clearance_mm": [
+        39.82410923131639,
+        38.42182317555154
+      ],
+      "fraction_above_5mm": [
+        0.2877777777777778,
+        0.27444444444444444
+      ],
+      "liftoffs": [
+        25,
+        25
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "forward",
+      "seed": 27,
+      "pushes": true,
+      "flex_deg": 16.703264368415567,
+      "watts": 37.60002932665041,
+      "peak_W": 118.40834754811002,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 4,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.2894057821788156,
+        -0.01687317179192192,
+        -0.0004846230200893858
+      ],
+      "swing_fraction": [
+        0.33555555555555555,
+        0.31555555555555553
+      ],
+      "peak_clearance_mm": [
+        39.92059214220311,
+        39.00086167061377
+      ],
+      "fraction_above_5mm": [
+        0.29,
+        0.27555555555555555
+      ],
+      "liftoffs": [
+        25,
+        25
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 20,
+      "pushes": false,
+      "flex_deg": 31.670162776216838,
+      "watts": 37.192912302602494,
+      "peak_W": 117.0947932594308,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.468955895632117,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2828124097290094,
+        -0.014448015245954824,
+        0.010441441296024498
+      ],
+      "swing_fraction": [
+        0.2922222222222222,
+        0.28
+      ],
+      "peak_clearance_mm": [
+        37.000577777458645,
+        35.330151116215845
+      ],
+      "fraction_above_5mm": [
+        0.22,
+        0.21
+      ],
+      "liftoffs": [
+        22,
+        22
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 20,
+      "pushes": true,
+      "flex_deg": 38.79322133761138,
+      "watts": 39.04111160129793,
+      "peak_W": 130.62935155126772,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 3,
+      "saturation_pct": 0.022000000000000002,
+      "overspeed": false,
+      "velocity": [
+        0.29271130314263527,
+        -0.01806753229383052,
+        0.00067506564519663
+      ],
+      "swing_fraction": [
+        0.29555555555555557,
+        0.2788888888888889
+      ],
+      "peak_clearance_mm": [
+        37.000577777458645,
+        35.47965832747616
+      ],
+      "fraction_above_5mm": [
+        0.21,
+        0.20444444444444446
+      ],
+      "liftoffs": [
+        23,
+        23
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 21,
+      "pushes": false,
+      "flex_deg": 20.62469071701674,
+      "watts": 37.469375041261685,
+      "peak_W": 104.89776390794373,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.2875290662821124,
+        -0.014317076998762243,
+        -0.0013756512118582556
+      ],
+      "swing_fraction": [
+        0.33666666666666667,
+        0.31555555555555553
+      ],
+      "peak_clearance_mm": [
+        39.06845236930992,
+        35.12377224424455
+      ],
+      "fraction_above_5mm": [
+        0.27,
+        0.25222222222222224
+      ],
+      "liftoffs": [
+        36,
+        29
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 21,
+      "pushes": true,
+      "flex_deg": 20.70869189894594,
+      "watts": 37.51598759295287,
+      "peak_W": 105.29512022863794,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.28021931455158544,
+        -0.01310486827070729,
+        6.421024966591421e-05
+      ],
+      "swing_fraction": [
+        0.33555555555555555,
+        0.31666666666666665
+      ],
+      "peak_clearance_mm": [
+        39.052324808392726,
+        35.29996382256939
+      ],
+      "fraction_above_5mm": [
+        0.2722222222222222,
+        0.25333333333333335
+      ],
+      "liftoffs": [
+        38,
+        30
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 22,
+      "pushes": false,
+      "flex_deg": 27.971282854832236,
+      "watts": 38.10211777174381,
+      "peak_W": 122.43095029668531,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.967475603962415,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2881682216066427,
+        -0.012671453075874623,
+        0.005069873716889766
+      ],
+      "swing_fraction": [
+        0.31666666666666665,
+        0.3055555555555556
+      ],
+      "peak_clearance_mm": [
+        46.33593870201158,
+        46.16415918513268
+      ],
+      "fraction_above_5mm": [
+        0.26,
+        0.25
+      ],
+      "liftoffs": [
+        22,
+        21
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 22,
+      "pushes": true,
+      "flex_deg": 36.91331246423988,
+      "watts": 38.56754395362737,
+      "peak_W": 122.49537518775357,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.003,
+      "overspeed": false,
+      "velocity": [
+        0.2920723581991219,
+        -0.01466244842235199,
+        0.006044856778581391
+      ],
+      "swing_fraction": [
+        0.31777777777777777,
+        0.30444444444444446
+      ],
+      "peak_clearance_mm": [
+        46.33593870201158,
+        47.24103353811859
+      ],
+      "fraction_above_5mm": [
+        0.2611111111111111,
+        0.25
+      ],
+      "liftoffs": [
+        23,
+        21
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 23,
+      "pushes": false,
+      "flex_deg": 25.83270482074844,
+      "watts": 38.94558239580982,
+      "peak_W": 115.16684800712925,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.573264770850859,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.30237005901850017,
+        -0.005720925512462598,
+        -0.016074648926299603
+      ],
+      "swing_fraction": [
+        0.33111111111111113,
+        0.3088888888888889
+      ],
+      "peak_clearance_mm": [
+        43.950346828210805,
+        42.63759969377509
+      ],
+      "fraction_above_5mm": [
+        0.26666666666666666,
+        0.25555555555555554
+      ],
+      "liftoffs": [
+        23,
+        29
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 23,
+      "pushes": true,
+      "flex_deg": 27.79270400871296,
+      "watts": 39.105395974159705,
+      "peak_W": 114.84608774105432,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.592763884206553,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.30352213651796767,
+        -0.008018045406219521,
+        -0.01478773279723332
+      ],
+      "swing_fraction": [
+        0.3333333333333333,
+        0.3088888888888889
+      ],
+      "peak_clearance_mm": [
+        44.95753970695255,
+        41.95214065696677
+      ],
+      "fraction_above_5mm": [
+        0.26666666666666666,
+        0.2544444444444444
+      ],
+      "liftoffs": [
+        23,
+        28
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 24,
+      "pushes": false,
+      "flex_deg": 28.839733880542653,
+      "watts": 37.35093423054861,
+      "peak_W": 118.66476243721226,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.2809172843338037,
+        -0.013702110119803686,
+        0.004982935705336545
+      ],
+      "swing_fraction": [
+        0.28888888888888886,
+        0.29333333333333333
+      ],
+      "peak_clearance_mm": [
+        38.69150198312254,
+        35.41603048854256
+      ],
+      "fraction_above_5mm": [
+        0.22333333333333333,
+        0.21666666666666667
+      ],
+      "liftoffs": [
+        21,
+        22
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 24,
+      "pushes": true,
+      "flex_deg": 28.694145422816742,
+      "watts": 37.53128838625558,
+      "peak_W": 117.52429245566165,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.021,
+      "overspeed": false,
+      "velocity": [
+        0.2766040671542511,
+        -0.017617104343771495,
+        0.0036998489326304416
+      ],
+      "swing_fraction": [
+        0.28888888888888886,
+        0.29
+      ],
+      "peak_clearance_mm": [
+        38.69150198312254,
+        35.381175045126675
+      ],
+      "fraction_above_5mm": [
+        0.22555555555555556,
+        0.21666666666666667
+      ],
+      "liftoffs": [
+        22,
+        23
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 25,
+      "pushes": false,
+      "flex_deg": 29.737660853204822,
+      "watts": 37.556705117702975,
+      "peak_W": 119.4895216404381,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.93705712574809,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2822675067458538,
+        -0.008672479050033733,
+        0.011333931534133375
+      ],
+      "swing_fraction": [
+        0.3011111111111111,
+        0.2811111111111111
+      ],
+      "peak_clearance_mm": [
+        42.02707006686926,
+        39.748227112375496
+      ],
+      "fraction_above_5mm": [
+        0.24555555555555555,
+        0.21444444444444444
+      ],
+      "liftoffs": [
+        20,
+        21
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 25,
+      "pushes": true,
+      "flex_deg": 30.653115106128467,
+      "watts": 38.059506959460776,
+      "peak_W": 134.45555482501675,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 9.93705712574809,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.2811329848774825,
+        -0.01126133109400908,
+        0.010026290398871929
+      ],
+      "swing_fraction": [
+        0.29888888888888887,
+        0.2788888888888889
+      ],
+      "peak_clearance_mm": [
+        41.903336219939725,
+        40.134602484652085
+      ],
+      "fraction_above_5mm": [
+        0.24222222222222223,
+        0.2111111111111111
+      ],
+      "liftoffs": [
+        20,
+        21
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 26,
+      "pushes": false,
+      "flex_deg": 28.783557363928963,
+      "watts": 38.912562555511045,
+      "peak_W": 114.01764145796807,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.28681087331633304,
+        0.0009704771016770769,
+        -0.01950830851735596
+      ],
+      "swing_fraction": [
+        0.31333333333333335,
+        0.3
+      ],
+      "peak_clearance_mm": [
+        46.6682626145267,
+        46.99717632881485
+      ],
+      "fraction_above_5mm": [
+        0.2577777777777778,
+        0.2511111111111111
+      ],
+      "liftoffs": [
+        21,
+        28
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 26,
+      "pushes": true,
+      "flex_deg": 28.93623544925917,
+      "watts": 38.86416888683654,
+      "peak_W": 115.38522212796093,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2809562548606248,
+        0.0011501646385663126,
+        -0.015900817800253646
+      ],
+      "swing_fraction": [
+        0.31222222222222223,
+        0.30444444444444446
+      ],
+      "peak_clearance_mm": [
+        47.00969678367788,
+        47.182568781592046
+      ],
+      "fraction_above_5mm": [
+        0.2588888888888889,
+        0.2511111111111111
+      ],
+      "liftoffs": [
+        21,
+        25
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 27,
+      "pushes": false,
+      "flex_deg": 22.391599839562996,
+      "watts": 37.48190940550063,
+      "peak_W": 112.74670336119614,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02,
+      "overspeed": false,
+      "velocity": [
+        0.2933959839400609,
+        -0.016569225385715827,
+        0.005660431608004914
+      ],
+      "swing_fraction": [
+        0.3333333333333333,
+        0.31222222222222223
+      ],
+      "peak_clearance_mm": [
+        39.48461364096046,
+        38.234046533343765
+      ],
+      "fraction_above_5mm": [
+        0.2677777777777778,
+        0.25222222222222224
+      ],
+      "liftoffs": [
+        27,
+        29
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "forward",
+      "seed": 27,
+      "pushes": true,
+      "flex_deg": 30.732433257716885,
+      "watts": 37.73091566208869,
+      "peak_W": 118.14603540216658,
+      "seconds": 20.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 5,
+      "saturation_pct": 0.022000000000000002,
+      "overspeed": false,
+      "velocity": [
+        0.2914700599816209,
+        -0.016634298423472457,
+        -0.00039611730715663176
+      ],
+      "swing_fraction": [
+        0.33666666666666667,
+        0.31222222222222223
+      ],
+      "peak_clearance_mm": [
+        39.445697085154386,
+        38.86918383193234
+      ],
+      "fraction_above_5mm": [
+        0.2688888888888889,
+        0.2544444444444444
+      ],
+      "liftoffs": [
+        26,
+        30
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "slow",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 9.386278947816018,
+      "watts": 32.859017215023265,
+      "peak_W": 93.24550049743688,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.09608648824640326,
+        -0.009172273298405498,
+        0.008936301110661878
+      ],
+      "swing_fraction": [
+        0.2876923076923077,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.54276901333927,
+        31.248629145678215
+      ],
+      "fraction_above_5mm": [
+        0.24923076923076923,
+        0.24461538461538462
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "slow",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 8.97043635849854,
+      "watts": 34.41503755724112,
+      "peak_W": 116.56075119196372,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.08650102597007434,
+        0.003147906872489042,
+        0.006705179724015819
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        47.90966904206694,
+        46.72090330229041
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.24461538461538462
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "slow",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 7.559254807657573,
+      "watts": 34.58132881964963,
+      "peak_W": 107.62613554414621,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.044000000000000004,
+      "overspeed": false,
+      "velocity": [
+        0.09656607082853008,
+        0.0019504200968403272,
+        -0.021305400213191692
+      ],
+      "swing_fraction": [
+        0.3169230769230769,
+        0.3076923076923077
+      ],
+      "peak_clearance_mm": [
+        45.30109616118285,
+        44.34424945628198
+      ],
+      "fraction_above_5mm": [
+        0.28923076923076924,
+        0.27384615384615385
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "slow",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 8.935200948178077,
+      "watts": 34.346272575437766,
+      "peak_W": 114.41256454307828,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.08947606969727562,
+        -0.005252017155974677,
+        0.00392273174827247
+      ],
+      "swing_fraction": [
+        0.2676923076923077,
+        0.26
+      ],
+      "peak_clearance_mm": [
+        45.848088271319575,
+        45.69959758681447
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.22923076923076924
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "side",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 6.642383956073984,
+      "watts": 35.219536550435535,
+      "peak_W": 90.95283383611026,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.014666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.0047958734416828986,
+        0.06427333861186592,
+        0.008455286346186829
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        34.99348093245169,
+        30.97001692655777
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.2353846153846154
+      ],
+      "liftoffs": [
+        18,
+        19
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "side",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 5.140412229936725,
+      "watts": 35.69818938123566,
+      "peak_W": 113.28300932140786,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.009333333333333332,
+      "overspeed": false,
+      "velocity": [
+        -0.006259122246805155,
+        0.07580974043083769,
+        0.008336541248456345
+      ],
+      "swing_fraction": [
+        0.2753846153846154,
+        0.2784615384615385
+      ],
+      "peak_clearance_mm": [
+        48.691755196845385,
+        46.36101037185496
+      ],
+      "fraction_above_5mm": [
+        0.24923076923076923,
+        0.24769230769230768
+      ],
+      "liftoffs": [
+        13,
+        16
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "side",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 7.442570705984354,
+      "watts": 37.332608675706496,
+      "peak_W": 103.2298392965729,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.050666666666666665,
+      "overspeed": false,
+      "velocity": [
+        -0.0003443985698167242,
+        0.08946616603081468,
+        -0.008394683837981535
+      ],
+      "swing_fraction": [
+        0.31846153846153846,
+        0.3030769230769231
+      ],
+      "peak_clearance_mm": [
+        45.7323856147078,
+        45.81186425689714
+      ],
+      "fraction_above_5mm": [
+        0.28307692307692306,
+        0.27076923076923076
+      ],
+      "liftoffs": [
+        16,
+        17
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "side",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 4.649176082103299,
+      "watts": 34.848538142099365,
+      "peak_W": 114.14652634168351,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.0022464247725160103,
+        0.06675492648709963,
+        0.0009332969516235856
+      ],
+      "swing_fraction": [
+        0.2753846153846154,
+        0.26615384615384613
+      ],
+      "peak_clearance_mm": [
+        48.328476684798986,
+        45.70462428761131
+      ],
+      "fraction_above_5mm": [
+        0.25076923076923074,
+        0.24153846153846154
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "reverse",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 3.7713745129337686,
+      "watts": 34.985909740612556,
+      "peak_W": 106.59010592798703,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.03866666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.08077923855525311,
+        -0.016566570811846395,
+        0.010704144634549682
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2876923076923077
+      ],
+      "peak_clearance_mm": [
+        35.009322326850636,
+        32.08850725918253
+      ],
+      "fraction_above_5mm": [
+        0.26153846153846155,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        18,
+        17
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "reverse",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 3.416517882653387,
+      "watts": 36.58156565285042,
+      "peak_W": 120.8213422167406,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04533333333333333,
+      "overspeed": false,
+      "velocity": [
+        -0.07642094031989467,
+        -0.0025650576793400594,
+        -0.002580887406158395
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.2815384615384615
+      ],
+      "peak_clearance_mm": [
+        49.3769616519641,
+        46.4514252682995
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.25384615384615383
+      ],
+      "liftoffs": [
+        13,
+        15
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "reverse",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 7.830839457169506,
+      "watts": 36.91616324559553,
+      "peak_W": 127.61498877507154,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06266666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.08230398502741448,
+        -0.006719083227624007,
+        -0.0197325173139893
+      ],
+      "swing_fraction": [
+        0.3292307692307692,
+        0.31076923076923074
+      ],
+      "peak_clearance_mm": [
+        46.295533982327235,
+        45.67564322339061
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.28
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "reverse",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 3.6131284231117182,
+      "watts": 36.02327822597301,
+      "peak_W": 124.55014130390627,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.0717533823989832,
+        -0.009650927634199216,
+        -0.012435289292257953
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.26404571356809,
+        44.86304507153944
+      ],
+      "fraction_above_5mm": [
+        0.2523076923076923,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "turn",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 8.070618966686652,
+      "watts": 34.334635544207245,
+      "peak_W": 106.75976638011505,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.012643543358811675,
+        -0.020586120074449224,
+        0.5159262101973904
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.86973400614522,
+        33.321833009691396
+      ],
+      "fraction_above_5mm": [
+        0.2630769230769231,
+        0.24769230769230768
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "turn",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 6.861187416228959,
+      "watts": 35.41566449691159,
+      "peak_W": 118.93879817658171,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 66,
+      "saturation_pct": 0.027999999999999997,
+      "overspeed": false,
+      "velocity": [
+        0.01246158173182115,
+        -0.01169714090096727,
+        0.49656614191364246
+      ],
+      "swing_fraction": [
+        0.28615384615384615,
+        0.2753846153846154
+      ],
+      "peak_clearance_mm": [
+        48.13400712329132,
+        47.743531684028326
+      ],
+      "fraction_above_5mm": [
+        0.2630769230769231,
+        0.2523076923076923
+      ],
+      "liftoffs": [
+        13,
+        14
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "turn",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 8.01186298982216,
+      "watts": 35.67251771642579,
+      "peak_W": 119.35389298644486,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.012447847336598991,
+        -0.010618306113406226,
+        0.4806826002591618
+      ],
+      "swing_fraction": [
+        0.3230769230769231,
+        0.30923076923076925
+      ],
+      "peak_clearance_mm": [
+        46.01346796110256,
+        47.257994727234085
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.2784615384615385
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "turn",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 6.265679403488151,
+      "watts": 35.40519947298583,
+      "peak_W": 122.0237118597174,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 7,
+      "saturation_pct": 0.032,
+      "overspeed": false,
+      "velocity": [
+        0.014643302860681846,
+        -0.018722159581281653,
+        0.48715312111119846
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.26461538461538464
+      ],
+      "peak_clearance_mm": [
+        45.88927640678853,
+        47.05593319354392
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.24153846153846154
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "stand",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 5.231602712254235,
+      "watts": 14.575422717352382,
+      "peak_W": 26.167823281561212,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.545576264324108,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.001401986173451296,
+        -0.0002851031340608964,
+        -0.0034148642646357327
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.37599732523007495,
+        -0.49006238958945214
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "stand",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 1.288835682438102,
+      "watts": 14.348449746345635,
+      "peak_W": 17.108005184874703,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.557261023142082,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -1.5918212535582604e-06,
+        4.6928892941990154e-05,
+        0.0005246430575906671
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.41834636791347746,
+        -0.49652987577636454
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "stand",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 6.724099992381556,
+      "watts": 14.756027549202829,
+      "peak_W": 17.338517730913388,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 5.645247762253488,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003611040863763644,
+        0.00022276806330976689,
+        0.0006261401164568798
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3806289140889617,
+        -0.5228549427176041
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.35,
+      "b": 0.025,
+      "task": "stand",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 1.9423927847449909,
+      "watts": 14.502451495121147,
+      "peak_W": 16.897819254419737,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.340940132883103,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003130779669985112,
+        7.13487355398199e-05,
+        0.0013337426332887899
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3722930871086277,
+        -0.45498020837426645
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "slow",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 16.863033620596457,
+      "watts": 32.88558645243866,
+      "peak_W": 93.25498372886821,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.09669907747393061,
+        -0.009158748539221655,
+        0.008854687123752104
+      ],
+      "swing_fraction": [
+        0.2876923076923077,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.49386250328145,
+        31.251114339615437
+      ],
+      "fraction_above_5mm": [
+        0.22923076923076924,
+        0.22153846153846155
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "slow",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 15.571071076064012,
+      "watts": 34.4928558115042,
+      "peak_W": 116.61449777381539,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.08713823717290733,
+        0.0033843844439425457,
+        0.006956682743670297
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        47.88373089799025,
+        46.61937570212767
+      ],
+      "fraction_above_5mm": [
+        0.2276923076923077,
+        0.22923076923076924
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "slow",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 12.984599747660864,
+      "watts": 34.63115886041698,
+      "peak_W": 108.2225976228047,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.044000000000000004,
+      "overspeed": false,
+      "velocity": [
+        0.09717918297569669,
+        0.0019656220813298046,
+        -0.021676202397513597
+      ],
+      "swing_fraction": [
+        0.31846153846153846,
+        0.3076923076923077
+      ],
+      "peak_clearance_mm": [
+        45.18570457857577,
+        44.33558871361677
+      ],
+      "fraction_above_5mm": [
+        0.2692307692307692,
+        0.25846153846153846
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "slow",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 15.157246762606684,
+      "watts": 34.40438922969682,
+      "peak_W": 113.97267280279449,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.09007524546851425,
+        -0.005343039067856298,
+        0.003776223003879655
+      ],
+      "swing_fraction": [
+        0.2676923076923077,
+        0.26
+      ],
+      "peak_clearance_mm": [
+        45.77985865963554,
+        45.62487616204934
+      ],
+      "fraction_above_5mm": [
+        0.2276923076923077,
+        0.2153846153846154
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "side",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 13.956708502899945,
+      "watts": 35.23559900181033,
+      "peak_W": 90.86765504079526,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.014666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.005075510126295537,
+        0.064384085844787,
+        0.008440888023991079
+      ],
+      "swing_fraction": [
+        0.28,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        34.94541001250065,
+        30.904472097992162
+      ],
+      "fraction_above_5mm": [
+        0.2323076923076923,
+        0.22153846153846155
+      ],
+      "liftoffs": [
+        18,
+        18
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "side",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 8.981343977320144,
+      "watts": 35.804323230813125,
+      "peak_W": 113.13428552041545,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.009333333333333332,
+      "overspeed": false,
+      "velocity": [
+        -0.005926608516885812,
+        0.07613146100809595,
+        0.007924227799790491
+      ],
+      "swing_fraction": [
+        0.27076923076923076,
+        0.28
+      ],
+      "peak_clearance_mm": [
+        48.618331702554975,
+        46.36164075081907
+      ],
+      "fraction_above_5mm": [
+        0.23692307692307693,
+        0.24307692307692308
+      ],
+      "liftoffs": [
+        13,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "side",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 12.429738113453512,
+      "watts": 37.40429323949941,
+      "peak_W": 103.38758168577888,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04933333333333333,
+      "overspeed": false,
+      "velocity": [
+        -1.4374724397470585e-05,
+        0.08962304875589593,
+        -0.008524278319589658
+      ],
+      "swing_fraction": [
+        0.3169230769230769,
+        0.3030769230769231
+      ],
+      "peak_clearance_mm": [
+        45.70057875249166,
+        45.811357417965134
+      ],
+      "fraction_above_5mm": [
+        0.2784615384615385,
+        0.2692307692307692
+      ],
+      "liftoffs": [
+        16,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "side",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 8.155177164610874,
+      "watts": 34.88089593823038,
+      "peak_W": 114.13165733628969,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.002017901148319427,
+        0.06687881261394753,
+        0.0006787247230612286
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.26615384615384613
+      ],
+      "peak_clearance_mm": [
+        48.31201078597778,
+        45.71344633671623
+      ],
+      "fraction_above_5mm": [
+        0.24,
+        0.23692307692307693
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "reverse",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 7.9649270982320495,
+      "watts": 34.99576795070138,
+      "peak_W": 106.57456647181857,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.03866666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.08049167420471827,
+        -0.016578618930269892,
+        0.01057605388293434
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2876923076923077
+      ],
+      "peak_clearance_mm": [
+        34.97935590782546,
+        32.119954321317685
+      ],
+      "fraction_above_5mm": [
+        0.26,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        18,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "reverse",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 6.397219721378862,
+      "watts": 36.58813306293866,
+      "peak_W": 120.16864198554052,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.07619757009190871,
+        -0.0024216833006251463,
+        -0.0026795527257288056
+      ],
+      "swing_fraction": [
+        0.2815384615384615,
+        0.2815384615384615
+      ],
+      "peak_clearance_mm": [
+        49.346900326958476,
+        46.45711444303202
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.25384615384615383
+      ],
+      "liftoffs": [
+        13,
+        15
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "reverse",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 13.410732235861596,
+      "watts": 36.91810884187992,
+      "peak_W": 127.64711412172373,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06266666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.08213922068631464,
+        -0.006363298518004113,
+        -0.019912776221711385
+      ],
+      "swing_fraction": [
+        0.3292307692307692,
+        0.30923076923076925
+      ],
+      "peak_clearance_mm": [
+        46.28886249477371,
+        45.71070999826035
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.2815384615384615
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "reverse",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 6.645415293052322,
+      "watts": 36.02666262107515,
+      "peak_W": 124.648537292329,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.0715806343932148,
+        -0.009490947171782773,
+        -0.01255379846750241
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.22652550475455,
+        44.857405310576205
+      ],
+      "fraction_above_5mm": [
+        0.24769230769230768,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "turn",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 14.187245566612331,
+      "watts": 34.3604982951639,
+      "peak_W": 106.71216818467437,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.013230057123223742,
+        -0.020372923235862404,
+        0.516542513138502
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2846153846153846
+      ],
+      "peak_clearance_mm": [
+        33.8994566993216,
+        33.32710157883397
+      ],
+      "fraction_above_5mm": [
+        0.25384615384615383,
+        0.23076923076923078
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "turn",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 12.712635682946217,
+      "watts": 35.46186513935427,
+      "peak_W": 118.89563101275319,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 74,
+      "saturation_pct": 0.027999999999999997,
+      "overspeed": false,
+      "velocity": [
+        0.013167199389493471,
+        -0.011735505663263876,
+        0.4966040634325729
+      ],
+      "swing_fraction": [
+        0.28615384615384615,
+        0.2753846153846154
+      ],
+      "peak_clearance_mm": [
+        48.14652710657415,
+        47.70954216170049
+      ],
+      "fraction_above_5mm": [
+        0.25846153846153846,
+        0.23692307692307693
+      ],
+      "liftoffs": [
+        13,
+        14
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "turn",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 12.819132131392873,
+      "watts": 35.70627861890458,
+      "peak_W": 119.40622251386054,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.013042154683102528,
+        -0.010672841063419381,
+        0.48061264627147526
+      ],
+      "swing_fraction": [
+        0.32461538461538464,
+        0.31076923076923074
+      ],
+      "peak_clearance_mm": [
+        45.99263862218376,
+        47.24359687258243
+      ],
+      "fraction_above_5mm": [
+        0.2907692307692308,
+        0.2676923076923077
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "turn",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 11.566440063082396,
+      "watts": 35.450183146003035,
+      "peak_W": 121.77780401939674,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 8,
+      "saturation_pct": 0.03333333333333333,
+      "overspeed": false,
+      "velocity": [
+        0.015106690236540907,
+        -0.01874246056663132,
+        0.4878299308695375
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.26461538461538464
+      ],
+      "peak_clearance_mm": [
+        45.87973633729966,
+        46.95353510088504
+      ],
+      "fraction_above_5mm": [
+        0.24769230769230768,
+        0.2276923076923077
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "stand",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 9.69714328812801,
+      "watts": 14.57479597991872,
+      "peak_W": 26.04477644782139,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.55384764262392,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.0014778466438751013,
+        -0.0002861316011664203,
+        -0.0035451549712194243
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3794077413051293,
+        -0.4896007127873931
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "stand",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 4.462290826923927,
+      "watts": 14.349915321946149,
+      "peak_W": 17.10971375363519,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.558561487723745,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -1.4320738632072516e-06,
+        4.898466803414982e-05,
+        0.0005194743151764902
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.4167465233177719,
+        -0.4963822537547855
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "stand",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 9.996107073587215,
+      "watts": 14.756696302471884,
+      "peak_W": 17.339844882214877,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 5.624376847845786,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003560625621840989,
+        0.00022506915917927924,
+        0.0006854707718058414
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.38553944687009284,
+        -0.5201233750620464
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.003,
+      "task": "stand",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 4.003021275705663,
+      "watts": 14.502186229550261,
+      "peak_W": 16.895828453309953,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.339105352662689,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.00031268401661442476,
+        7.233218330294851e-05,
+        0.001328721838712047
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3758451558454308,
+        -0.4539400754367262
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "slow",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 15.058577127959053,
+      "watts": 32.87984185290625,
+      "peak_W": 93.25329739784561,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.0965961318829737,
+        -0.009094139068008572,
+        0.008787960270101468
+      ],
+      "swing_fraction": [
+        0.2876923076923077,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.45369202098437,
+        31.242156806244118
+      ],
+      "fraction_above_5mm": [
+        0.24769230769230768,
+        0.24
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "slow",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 12.976347515973115,
+      "watts": 34.479271571341805,
+      "peak_W": 116.60980692890298,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.08696242179401091,
+        0.0032167392605769113,
+        0.0068742063878194795
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.90743364807596,
+        46.651771879845704
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.24461538461538462
+      ],
+      "liftoffs": [
+        13,
+        14
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "slow",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 11.275685153184158,
+      "watts": 34.61202623603989,
+      "peak_W": 108.21058018696831,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.044000000000000004,
+      "overspeed": false,
+      "velocity": [
+        0.0970379578173207,
+        0.001973529873055979,
+        -0.021578384323579176
+      ],
+      "swing_fraction": [
+        0.3169230769230769,
+        0.3076923076923077
+      ],
+      "peak_clearance_mm": [
+        45.192583121168646,
+        44.32995199387728
+      ],
+      "fraction_above_5mm": [
+        0.28923076923076924,
+        0.27384615384615385
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "slow",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 12.62483537039904,
+      "watts": 34.398611034974564,
+      "peak_W": 113.98908957926491,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.08995475918723539,
+        -0.005319619758864009,
+        0.0038479940997531844
+      ],
+      "swing_fraction": [
+        0.2676923076923077,
+        0.26
+      ],
+      "peak_clearance_mm": [
+        45.817514457274825,
+        45.569832807999994
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.2276923076923077
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "side",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 12.689936904773077,
+      "watts": 35.24559271472428,
+      "peak_W": 90.88972318677094,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.014666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.005144702466168761,
+        0.06419580361579734,
+        0.008388912418905176
+      ],
+      "swing_fraction": [
+        0.28,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        34.94477136858682,
+        30.890643702193966
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.23076923076923078
+      ],
+      "liftoffs": [
+        18,
+        18
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "side",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 7.144959063527914,
+      "watts": 35.80052346245976,
+      "peak_W": 113.15534774337459,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.009333333333333332,
+      "overspeed": false,
+      "velocity": [
+        -0.005943102923825938,
+        0.07613251179792158,
+        0.0078611142465935
+      ],
+      "swing_fraction": [
+        0.2753846153846154,
+        0.28
+      ],
+      "peak_clearance_mm": [
+        48.615018042795995,
+        46.352682453307565
+      ],
+      "fraction_above_5mm": [
+        0.24307692307692308,
+        0.24769230769230768
+      ],
+      "liftoffs": [
+        13,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "side",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 11.587844824052498,
+      "watts": 37.41553923863964,
+      "peak_W": 103.39724309024221,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04933333333333333,
+      "overspeed": false,
+      "velocity": [
+        -1.6773137040626016e-05,
+        0.08965638970420449,
+        -0.00846021002606879
+      ],
+      "swing_fraction": [
+        0.31846153846153846,
+        0.3030769230769231
+      ],
+      "peak_clearance_mm": [
+        45.70333260951284,
+        45.80289146505801
+      ],
+      "fraction_above_5mm": [
+        0.28307692307692306,
+        0.27076923076923076
+      ],
+      "liftoffs": [
+        16,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "side",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 6.438776733013639,
+      "watts": 34.897874804664006,
+      "peak_W": 114.13534505058519,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.002212987358111449,
+        0.06712156803294513,
+        0.001141806151898457
+      ],
+      "swing_fraction": [
+        0.2753846153846154,
+        0.26615384615384613
+      ],
+      "peak_clearance_mm": [
+        48.28329797986361,
+        45.70132000790293
+      ],
+      "fraction_above_5mm": [
+        0.24923076923076923,
+        0.24153846153846154
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "reverse",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 7.08337021236399,
+      "watts": 34.994229734068526,
+      "peak_W": 106.56457053737373,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.03866666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.08059099081569956,
+        -0.016573710915925514,
+        0.010659015139935434
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2876923076923077
+      ],
+      "peak_clearance_mm": [
+        34.98012641212972,
+        32.1178492006487
+      ],
+      "fraction_above_5mm": [
+        0.26153846153846155,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        18,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "reverse",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 5.948837285458527,
+      "watts": 36.59122481560293,
+      "peak_W": 120.16930709005395,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.07619383829771265,
+        -0.0023414853297048085,
+        -0.002637927153933184
+      ],
+      "swing_fraction": [
+        0.2815384615384615,
+        0.2815384615384615
+      ],
+      "peak_clearance_mm": [
+        49.342065467131555,
+        46.45160405601773
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.25384615384615383
+      ],
+      "liftoffs": [
+        13,
+        15
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "reverse",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 12.629882051393386,
+      "watts": 36.92279918229452,
+      "peak_W": 127.61918949785745,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06266666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.08209439298852275,
+        -0.006618359915735335,
+        -0.019770119228222967
+      ],
+      "swing_fraction": [
+        0.3292307692307692,
+        0.31076923076923074
+      ],
+      "peak_clearance_mm": [
+        46.30351428384218,
+        45.713320075207385
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.28
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "reverse",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 5.0087716230751,
+      "watts": 36.02621852928539,
+      "peak_W": 124.60187356745655,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.0716565829718318,
+        -0.009562103123032826,
+        -0.012872735458237809
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.224982785909035,
+        44.85717674760943
+      ],
+      "fraction_above_5mm": [
+        0.25076923076923074,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "turn",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 12.542145942993962,
+      "watts": 34.35455893634611,
+      "peak_W": 106.71328652433569,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.013042678504508421,
+        -0.020598607608264173,
+        0.5163934803150682
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.87677253726268,
+        33.33504248870524
+      ],
+      "fraction_above_5mm": [
+        0.26461538461538464,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "turn",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 10.480133324579608,
+      "watts": 35.474958643742085,
+      "peak_W": 117.85462448114366,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 72,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.013059511031166026,
+        -0.011780374139813175,
+        0.4964682902982415
+      ],
+      "swing_fraction": [
+        0.28615384615384615,
+        0.2753846153846154
+      ],
+      "peak_clearance_mm": [
+        48.1261583485476,
+        47.68410409669834
+      ],
+      "fraction_above_5mm": [
+        0.26153846153846155,
+        0.2523076923076923
+      ],
+      "liftoffs": [
+        13,
+        14
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "turn",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 11.998395343003974,
+      "watts": 35.70126332892157,
+      "peak_W": 119.38682298315487,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.012959163920452845,
+        -0.010806826261440595,
+        0.48057775666715613
+      ],
+      "swing_fraction": [
+        0.3230769230769231,
+        0.30923076923076925
+      ],
+      "peak_clearance_mm": [
+        45.99572411211447,
+        47.12426610781581
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.2753846153846154
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "turn",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 9.391403451164392,
+      "watts": 35.43769364603221,
+      "peak_W": 121.86620295269714,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 8,
+      "saturation_pct": 0.03333333333333333,
+      "overspeed": false,
+      "velocity": [
+        0.01498372495097568,
+        -0.018843588171274843,
+        0.48765078653896243
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.26461538461538464
+      ],
+      "peak_clearance_mm": [
+        45.89398996614042,
+        46.99525507398257
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.24153846153846154
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "stand",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 9.313086380035156,
+      "watts": 14.574486151725136,
+      "peak_W": 26.06978166161101,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.5535707123777565,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.0014680069779972433,
+        -0.00028722181481610754,
+        -0.0035368791596570924
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3795629917447904,
+        -0.4896527761804881
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "stand",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 2.046016389677509,
+      "watts": 14.349579606165966,
+      "peak_W": 17.10945885847213,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.55713434077046,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -1.477843644269419e-06,
+        4.8825922795872215e-05,
+        0.0005199579771559826
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.41707186320804995,
+        -0.4963830511367246
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "stand",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 9.14538165683664,
+      "watts": 14.7556766795721,
+      "peak_W": 17.33972276410268,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 5.623797339100207,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.00035854586215722706,
+        0.0002244773784462001,
+        0.0006631408466026321
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.38601088262715366,
+        -0.5203582377960496
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.05,
+      "b": 0.008,
+      "task": "stand",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 2.531729670750106,
+      "watts": 14.502150581454227,
+      "peak_W": 16.896301302772223,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.338816653267479,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003128772357663852,
+        7.232423608827733e-05,
+        0.0013297486081083909
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3768833514181894,
+        -0.4540762700333189
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "slow",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 10.94672035291743,
+      "watts": 32.86596015469186,
+      "peak_W": 93.25505306871919,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.09633705378557614,
+        -0.00918802992936865,
+        0.008938931607484636
+      ],
+      "swing_fraction": [
+        0.2876923076923077,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.52981767420418,
+        31.23936283943778
+      ],
+      "fraction_above_5mm": [
+        0.24923076923076923,
+        0.24153846153846154
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "slow",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 9.446268742022507,
+      "watts": 34.43431442818917,
+      "peak_W": 116.61331666297568,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.08674658041051869,
+        0.003280099957352409,
+        0.0068968623667824925
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        47.9464479483584,
+        46.67568614779056
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.24461538461538462
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "slow",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 8.339550425791224,
+      "watts": 34.595686975660726,
+      "peak_W": 107.86697308610513,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.044000000000000004,
+      "overspeed": false,
+      "velocity": [
+        0.09681654471584424,
+        0.001903865640311924,
+        -0.021548076495482585
+      ],
+      "swing_fraction": [
+        0.3169230769230769,
+        0.3076923076923077
+      ],
+      "peak_clearance_mm": [
+        45.20939700896004,
+        44.33169471663351
+      ],
+      "fraction_above_5mm": [
+        0.28923076923076924,
+        0.27384615384615385
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "slow",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 9.18785890283461,
+      "watts": 34.38713146560337,
+      "peak_W": 114.23200220776842,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.08977266570457615,
+        -0.005063438766400372,
+        0.003919148669014627
+      ],
+      "swing_fraction": [
+        0.2676923076923077,
+        0.25846153846153846
+      ],
+      "peak_clearance_mm": [
+        45.873085402061655,
+        45.69484894326529
+      ],
+      "fraction_above_5mm": [
+        0.24461538461538462,
+        0.2276923076923077
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "side",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 9.342786347624093,
+      "watts": 35.24415419726447,
+      "peak_W": 90.91421032850555,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.014666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.005017858467096472,
+        0.0640945109305345,
+        0.008408283904039342
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        34.949453900492436,
+        30.962901971333142
+      ],
+      "fraction_above_5mm": [
+        0.24307692307692308,
+        0.2353846153846154
+      ],
+      "liftoffs": [
+        18,
+        18
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "side",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 5.13762592211593,
+      "watts": 35.72197823859522,
+      "peak_W": 113.21203568101659,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.009333333333333332,
+      "overspeed": false,
+      "velocity": [
+        -0.006087412432305681,
+        0.07592376149780047,
+        0.00823457615606401
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2784615384615385
+      ],
+      "peak_clearance_mm": [
+        48.66015370382574,
+        46.367112855316094
+      ],
+      "fraction_above_5mm": [
+        0.24615384615384617,
+        0.24769230769230768
+      ],
+      "liftoffs": [
+        13,
+        16
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "side",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 9.229459233190102,
+      "watts": 37.41554197704023,
+      "peak_W": 103.38360330217942,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04933333333333333,
+      "overspeed": false,
+      "velocity": [
+        -0.0001642077672714349,
+        0.08967966147361602,
+        -0.007981303642920498
+      ],
+      "swing_fraction": [
+        0.31846153846153846,
+        0.30153846153846153
+      ],
+      "peak_clearance_mm": [
+        45.712241663940524,
+        45.849474507056776
+      ],
+      "fraction_above_5mm": [
+        0.28307692307692306,
+        0.27076923076923076
+      ],
+      "liftoffs": [
+        16,
+        17
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "side",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 4.65211512822134,
+      "watts": 34.893645243625194,
+      "peak_W": 114.14158343114664,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.0022603431149875227,
+        0.06687737526002585,
+        0.0016032088122637917
+      ],
+      "swing_fraction": [
+        0.2753846153846154,
+        0.26615384615384613
+      ],
+      "peak_clearance_mm": [
+        48.16175145820297,
+        45.702080813318055
+      ],
+      "fraction_above_5mm": [
+        0.25076923076923074,
+        0.24153846153846154
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "reverse",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 5.2324719997083005,
+      "watts": 34.99179550404126,
+      "peak_W": 106.57374656632037,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.03866666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.0806869904502312,
+        -0.016584695980142956,
+        0.010675334852586059
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2876923076923077
+      ],
+      "peak_clearance_mm": [
+        34.98417685295599,
+        32.11032039705699
+      ],
+      "fraction_above_5mm": [
+        0.26153846153846155,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        18,
+        17
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "reverse",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 4.429137159766066,
+      "watts": 36.59124822292314,
+      "peak_W": 120.84976725064881,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.0763440337887983,
+        -0.0024616808310836905,
+        -0.0026518595700872893
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.2815384615384615
+      ],
+      "peak_clearance_mm": [
+        49.353947841547175,
+        46.44991231938823
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.25384615384615383
+      ],
+      "liftoffs": [
+        13,
+        15
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "reverse",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 9.8227890421853,
+      "watts": 36.918879031348716,
+      "peak_W": 127.60521260628164,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06266666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.08219805507815094,
+        -0.006618439056691239,
+        -0.019751951442473874
+      ],
+      "swing_fraction": [
+        0.3292307692307692,
+        0.31076923076923074
+      ],
+      "peak_clearance_mm": [
+        46.29764602301517,
+        45.71568331895826
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.28
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "reverse",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 4.165457599635813,
+      "watts": 36.026599533833675,
+      "peak_W": 124.60099888687029,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.07166380005296166,
+        -0.00952007052648737,
+        -0.012531505475012344
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.23553416126137,
+        44.86496506406772
+      ],
+      "fraction_above_5mm": [
+        0.25076923076923074,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "turn",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 9.707322265234993,
+      "watts": 34.35632468793711,
+      "peak_W": 106.71996867499902,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.01291236177117942,
+        -0.020490286955653882,
+        0.5162285671318785
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.85995980554923,
+        33.25294464360456
+      ],
+      "fraction_above_5mm": [
+        0.2630769230769231,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "turn",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 7.710601155721727,
+      "watts": 35.471309744896196,
+      "peak_W": 118.43923952849042,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 69,
+      "saturation_pct": 0.029333333333333333,
+      "overspeed": false,
+      "velocity": [
+        0.012805299637129862,
+        -0.011770761954594125,
+        0.4966222360247693
+      ],
+      "swing_fraction": [
+        0.2846153846153846,
+        0.27384615384615385
+      ],
+      "peak_clearance_mm": [
+        48.1007637737657,
+        47.7291842521424
+      ],
+      "fraction_above_5mm": [
+        0.26153846153846155,
+        0.2523076923076923
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "turn",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 9.030964794948385,
+      "watts": 35.68516520644702,
+      "peak_W": 119.35705533573167,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.01267546336427384,
+        -0.010753983118382372,
+        0.4806532404573006
+      ],
+      "swing_fraction": [
+        0.3230769230769231,
+        0.30923076923076925
+      ],
+      "peak_clearance_mm": [
+        45.99797264157162,
+        47.238713314448944
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.2784615384615385
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "turn",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 6.765326503828946,
+      "watts": 35.442106441190134,
+      "peak_W": 121.79852696303836,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 8,
+      "saturation_pct": 0.03333333333333333,
+      "overspeed": false,
+      "velocity": [
+        0.01494293793592259,
+        -0.018729398816099398,
+        0.48754678924056805
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.26461538461538464
+      ],
+      "peak_clearance_mm": [
+        45.9406957209215,
+        47.04802265516707
+      ],
+      "fraction_above_5mm": [
+        0.2569230769230769,
+        0.24307692307692308
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "stand",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 6.880046153479896,
+      "watts": 14.574462964937297,
+      "peak_W": 26.11677310848974,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.554306214603166,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.0014354050549890561,
+        -0.00028481999049489385,
+        -0.0034871923230976876
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3771142559096507,
+        -0.48996865100270004
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "stand",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 1.454032977642409,
+      "watts": 14.34905834151596,
+      "peak_W": 17.10881763427444,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.55712968673074,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -1.5803250741397666e-06,
+        4.795744119320064e-05,
+        0.0005178559619092987
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.41781234825230895,
+        -0.49645842595054995
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "stand",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 7.586770315526294,
+      "watts": 14.755485158087117,
+      "peak_W": 17.339067485373164,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 5.630233267168599,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.000360278319328623,
+        0.00022379132021479905,
+        0.00064435150399769
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.38335913294113705,
+        -0.5209387451652762
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.15,
+      "b": 0.015,
+      "task": "stand",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 2.2098973639118213,
+      "watts": 14.502180788430891,
+      "peak_W": 16.896851888075574,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.339563788717784,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003128743074732021,
+        7.195222569985403e-05,
+        0.0013344228786246791
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.37432461750160767,
+        -0.4543493038666885
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "slow",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 18.557107543909595,
+      "watts": 32.88384466816632,
+      "peak_W": 93.25600656828288,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.09673757721701515,
+        -0.009177284338276843,
+        0.008849654096341334
+      ],
+      "swing_fraction": [
+        0.2876923076923077,
+        0.28615384615384615
+      ],
+      "peak_clearance_mm": [
+        33.497253122360654,
+        31.26216656059161
+      ],
+      "fraction_above_5mm": [
+        0.2276923076923077,
+        0.22153846153846155
+      ],
+      "liftoffs": [
+        17,
+        17
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "slow",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 17.50894885035383,
+      "watts": 34.50046092327616,
+      "peak_W": 116.70458576699332,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.004,
+      "overspeed": false,
+      "velocity": [
+        0.08721906540610988,
+        0.0034054377148127033,
+        0.0070124830638180246
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.88125560911446,
+        46.65720672553106
+      ],
+      "fraction_above_5mm": [
+        0.2246153846153846,
+        0.22615384615384615
+      ],
+      "liftoffs": [
+        13,
+        14
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "slow",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 14.768790632833056,
+      "watts": 34.64256814656564,
+      "peak_W": 108.14346889129942,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.044000000000000004,
+      "overspeed": false,
+      "velocity": [
+        0.09724987246857873,
+        0.0019356566849316503,
+        -0.021834993086547367
+      ],
+      "swing_fraction": [
+        0.3169230769230769,
+        0.3076923076923077
+      ],
+      "peak_clearance_mm": [
+        45.14060964061617,
+        44.354990816036114
+      ],
+      "fraction_above_5mm": [
+        0.2676923076923077,
+        0.2523076923076923
+      ],
+      "liftoffs": [
+        17,
+        16
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "slow",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 17.32173505184382,
+      "watts": 34.404966501360555,
+      "peak_W": 114.11901936610468,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.09012907341408945,
+        -0.005283803983407733,
+        0.0036690695023727706
+      ],
+      "swing_fraction": [
+        0.2676923076923077,
+        0.25846153846153846
+      ],
+      "peak_clearance_mm": [
+        45.76605498226507,
+        45.53447279101088
+      ],
+      "fraction_above_5mm": [
+        0.2246153846153846,
+        0.2123076923076923
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "side",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 15.266869700561559,
+      "watts": 35.22795601706921,
+      "peak_W": 90.85348689808326,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.014666666666666666,
+      "overspeed": false,
+      "velocity": [
+        0.005049378238101147,
+        0.06427693791857735,
+        0.008279932605075278
+      ],
+      "swing_fraction": [
+        0.27692307692307694,
+        0.27076923076923076
+      ],
+      "peak_clearance_mm": [
+        34.94141413506096,
+        30.953896874304547
+      ],
+      "fraction_above_5mm": [
+        0.22923076923076924,
+        0.22
+      ],
+      "liftoffs": [
+        18,
+        18
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "side",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 10.213962522607597,
+      "watts": 35.79938761969883,
+      "peak_W": 113.11562880009285,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.009333333333333332,
+      "overspeed": false,
+      "velocity": [
+        -0.005930771667131889,
+        0.07612788697963487,
+        0.007733550081843143
+      ],
+      "swing_fraction": [
+        0.2692307692307692,
+        0.28
+      ],
+      "peak_clearance_mm": [
+        48.61655232996347,
+        46.3650127498457
+      ],
+      "fraction_above_5mm": [
+        0.2353846153846154,
+        0.23846153846153847
+      ],
+      "liftoffs": [
+        13,
+        17
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "side",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 13.78195560918392,
+      "watts": 37.39101977083862,
+      "peak_W": 103.44913387043182,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04933333333333333,
+      "overspeed": false,
+      "velocity": [
+        4.4640406974797205e-05,
+        0.08970710528038299,
+        -0.009158904382182543
+      ],
+      "swing_fraction": [
+        0.3169230769230769,
+        0.30153846153846153
+      ],
+      "peak_clearance_mm": [
+        45.69614009125271,
+        45.75220457867504
+      ],
+      "fraction_above_5mm": [
+        0.2723076923076923,
+        0.2676923076923077
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "side",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 9.603587541439504,
+      "watts": 34.88782894254631,
+      "peak_W": 114.1238860532838,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0026666666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.0020031938722099027,
+        0.06691836713896451,
+        0.0006114959072449461
+      ],
+      "swing_fraction": [
+        0.27076923076923076,
+        0.26615384615384613
+      ],
+      "peak_clearance_mm": [
+        48.29180754300665,
+        45.71026597214571
+      ],
+      "fraction_above_5mm": [
+        0.23846153846153847,
+        0.2323076923076923
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "reverse",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 9.064707676659085,
+      "watts": 34.995047367434275,
+      "peak_W": 106.58939899634834,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.03866666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.08043570132696597,
+        -0.016575228779043077,
+        0.010572611338180838
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2876923076923077
+      ],
+      "peak_clearance_mm": [
+        34.97835731131495,
+        32.12520305776226
+      ],
+      "fraction_above_5mm": [
+        0.26,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        18,
+        17
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "reverse",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 7.476174508552697,
+      "watts": 36.59177100471344,
+      "peak_W": 120.17885174268835,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.07620327612043395,
+        -0.0023637335513155356,
+        -0.002686380055603416
+      ],
+      "swing_fraction": [
+        0.2815384615384615,
+        0.2815384615384615
+      ],
+      "peak_clearance_mm": [
+        49.33510917365627,
+        46.45971007622814
+      ],
+      "fraction_above_5mm": [
+        0.2553846153846154,
+        0.25384615384615383
+      ],
+      "liftoffs": [
+        13,
+        15
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "reverse",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 14.576867392694716,
+      "watts": 36.915441265426416,
+      "peak_W": 127.65462154575584,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06266666666666666,
+      "overspeed": false,
+      "velocity": [
+        -0.08208350362642688,
+        -0.0062713418084923605,
+        -0.01994309242349859
+      ],
+      "swing_fraction": [
+        0.3292307692307692,
+        0.30923076923076925
+      ],
+      "peak_clearance_mm": [
+        46.2903894891748,
+        45.70621231369267
+      ],
+      "fraction_above_5mm": [
+        0.2923076923076923,
+        0.2815384615384615
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "reverse",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 8.093930714056716,
+      "watts": 36.027487260420024,
+      "peak_W": 124.6530750321841,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.04666666666666667,
+      "overspeed": false,
+      "velocity": [
+        -0.0715414916273949,
+        -0.00948850373495212,
+        -0.012434079056147514
+      ],
+      "swing_fraction": [
+        0.27384615384615385,
+        0.2723076923076923
+      ],
+      "peak_clearance_mm": [
+        47.226672384322534,
+        44.85183403398615
+      ],
+      "fraction_above_5mm": [
+        0.24769230769230768,
+        0.24615384615384617
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "turn",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 15.237061632151503,
+      "watts": 34.36047259367471,
+      "peak_W": 106.81511737928665,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.02666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.013253724626374615,
+        -0.020317887382575932,
+        0.5166754922943297
+      ],
+      "swing_fraction": [
+        0.29846153846153844,
+        0.2815384615384615
+      ],
+      "peak_clearance_mm": [
+        33.86406213495233,
+        33.31926561676579
+      ],
+      "fraction_above_5mm": [
+        0.25076923076923074,
+        0.2276923076923077
+      ],
+      "liftoffs": [
+        17,
+        18
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "turn",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 14.496058399511531,
+      "watts": 35.469180240220865,
+      "peak_W": 118.90103721953862,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 75,
+      "saturation_pct": 0.029333333333333333,
+      "overspeed": false,
+      "velocity": [
+        0.013263766246158893,
+        -0.011694200398380402,
+        0.4968034071064004
+      ],
+      "swing_fraction": [
+        0.2876923076923077,
+        0.2753846153846154
+      ],
+      "peak_clearance_mm": [
+        48.16059827794103,
+        47.70463291991088
+      ],
+      "fraction_above_5mm": [
+        0.2523076923076923,
+        0.23384615384615384
+      ],
+      "liftoffs": [
+        13,
+        14
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "turn",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 14.064287525042692,
+      "watts": 35.705361010234164,
+      "peak_W": 119.4027505340114,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.06666666666666667,
+      "overspeed": false,
+      "velocity": [
+        0.013078958096593506,
+        -0.010732868021986143,
+        0.4805456290271299
+      ],
+      "swing_fraction": [
+        0.32153846153846155,
+        0.31076923076923074
+      ],
+      "peak_clearance_mm": [
+        45.994545063220265,
+        47.24203293673825
+      ],
+      "fraction_above_5mm": [
+        0.2876923076923077,
+        0.2630769230769231
+      ],
+      "liftoffs": [
+        16,
+        16
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "turn",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 13.006339091027995,
+      "watts": 35.456969505243954,
+      "peak_W": 121.81236753971969,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 10.0,
+      "interleg_proxy_ticks": 9,
+      "saturation_pct": 0.03333333333333333,
+      "overspeed": false,
+      "velocity": [
+        0.015162525080346509,
+        -0.01887025207555631,
+        0.48783370520996044
+      ],
+      "swing_fraction": [
+        0.2784615384615385,
+        0.26461538461538464
+      ],
+      "peak_clearance_mm": [
+        45.88482305248971,
+        46.929784257317266
+      ],
+      "fraction_above_5mm": [
+        0.24615384615384617,
+        0.22615384615384615
+      ],
+      "liftoffs": [
+        13,
+        13
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "stand",
+      "seed": 28,
+      "pushes": true,
+      "flex_deg": 10.615724708491502,
+      "watts": 14.57497799357219,
+      "peak_W": 26.02536789273462,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.554045422446555,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        0.0014916923752158818,
+        -0.0002870886238575784,
+        -0.0035639046056823954
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3801685384164878,
+        -0.4894123871746715
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "stand",
+      "seed": 29,
+      "pushes": true,
+      "flex_deg": 7.808822051944476,
+      "watts": 14.350139359135042,
+      "peak_W": 17.110085676858656,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.560041033629053,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -1.5384292361284595e-06,
+        4.925565158619641e-05,
+        0.000521818536924559
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.41642573950776296,
+        -0.4963748992334741
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "stand",
+      "seed": 30,
+      "pushes": true,
+      "flex_deg": 10.598141567078024,
+      "watts": 14.756405825510043,
+      "peak_W": 17.339986049047035,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 5.623635294619649,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003546032908016636,
+        0.00022595444814758854,
+        0.0006912258067462557
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3864572976345999,
+        -0.518843370930359
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    },
+    {
+      "k": 0.025,
+      "b": 0.0015,
+      "task": "stand",
+      "seed": 31,
+      "pushes": true,
+      "flex_deg": 6.83917110325317,
+      "watts": 14.502314912267956,
+      "peak_W": 16.895581390977704,
+      "seconds": 15.0,
+      "failure": null,
+      "peak_Nm": 4.3393037355903274,
+      "interleg_proxy_ticks": 0,
+      "saturation_pct": 0.0,
+      "overspeed": false,
+      "velocity": [
+        -0.0003126419878493697,
+        7.246036037184018e-05,
+        0.0013289755772248123
+      ],
+      "swing_fraction": [
+        0.0,
+        0.0
+      ],
+      "peak_clearance_mm": [
+        -0.3766138929206034,
+        -0.45370992256974896
+      ],
+      "fraction_above_5mm": [
+        0.0,
+        0.0
+      ],
+      "liftoffs": [
+        0,
+        0
+      ]
+    }
+  ]
+}

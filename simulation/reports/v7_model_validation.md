@@ -50,7 +50,8 @@ Each component has uniform effective density over its full CAD mesh
 shifts before simplifying visuals. The manifest uses local centers and
 inertias about those centers in rest-aligned link axes. Motor housings
 represent complete motors; only relative rotor spin is reflected through
-the rigid ratio as armature. No separate input drum spin inertia yet.
+the rigid ratio as armature in Phase 1. [Phase 2](v7_drive.md) adds input
+drum and screw spin and updates the integration settings.
 
 Driver mass is volume-weighted over board, sink, chip and terminals.
 Split brace hardware 84/16 between bolt and nut, motor hardware 86/14

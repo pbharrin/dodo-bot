@@ -2,6 +2,23 @@
   "source": "DB-BOT-001_A.sc",
   "profile": "target",
   "battery_g": 825,
+  "drive": {
+    "ratio": 8.4375,
+    "rotor_kg_m2": 0.00026,
+    "input_kg_m2": 1.8882833740908043e-06,
+    "input_mass_kg": 0.02412499346268501,
+    "armature_kg_m2": 0.01864419517380002,
+    "kt_Nm_per_A": 0.0919,
+    "phase_ohm": 0.08,
+    "current_A": 22,
+    "bus_V": 22.2,
+    "efficiency": 0.85,
+    "torque_Nm": 10.0,
+    "damping": 0.05,
+    "friction": 0.05,
+    "toe_stiffness": 0.35,
+    "toe_damping": 0.025
+  },
   "links": {
     "torso": {
       "mass_kg": 2.843131159668489,

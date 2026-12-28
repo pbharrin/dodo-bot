@@ -191,6 +191,71 @@ class EnvTest(unittest.TestCase):
 
 
 
+class V7Test(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.env = dodo_env.DodoStepInPlace(config_overrides={
+            'impl': IMPL, 'model': 'v7', 'naconmax': 64, 'noise_config.level': 0.,
+            'push_config.enable': False, **dodo_env.WALK_OVERRIDES, **dodo_env.SMOOTH_OVERRIDES})
+        cls.initial = jax.jit(cls.env.reset)(jax.random.PRNGKey(7))
+
+    def test_policy_and_replay_mapping(self):
+        import replay_mujoco
+        env, s = self.env, self.initial
+        self.assertEqual((env.action_size, env.n_substeps), (10, 10))
+        self.assertEqual((s.obs['state'].shape, s.obs['privileged_state'].shape), ((46,), (77,)))
+        np.testing.assert_array_equal(env.qpos_index, [7,8,9,10,11,13,14,15,16,17])
+        np.testing.assert_array_equal(s.data.qpos[jp.array([12, 18])], 0.)
+        np.testing.assert_allclose(s.data.ctrl, s.data.qpos[env.qpos_index])
+        replay = replay_mujoco.Replay(env, lambda obs, key: (jp.zeros(10), {}))
+        m = mujoco.MjModel.from_xml_path(env.xml_path)
+        d = mujoco.MjData(m)
+        d.qpos[:], d.qvel[:] = s.data.qpos, s.data.qvel
+        # Passive toe signals are deliberately absent from the actor.
+        d.qpos[[12, 18]], d.qvel[[11, 17]] = -.3, 3.
+        mujoco.mj_forward(m, d)
+        info = {k: np.asarray(v) for k, v in s.info.items()}
+        np.testing.assert_allclose(replay.obs(d, info, np.random.default_rng(3)),
+                                   s.obs['state'], atol=1e-4)
+
+    def test_contact_clearance_and_passive_dynamics(self):
+        env, s = self.env, self.initial
+        sensors = jp.zeros_like(s.data.sensordata).at[env._toe_adr[1]].set(1.)
+        np.testing.assert_array_equal(env._contact(s.data.replace(sensordata=sensors)), [False, True])
+        m = env.mj_model
+        self.assertAlmostEqual(m.body_mass.sum(), 8.86687, places=4)
+        self.assertAlmostEqual(env._config.base_height_target, float(env._init_q[2]), places=6)
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        data = s.data.replace(qpos=env._init_q, qvel=jp.zeros(m.nv), ctrl=jp.zeros(m.nu))
+        data, _ = jax.jit(env._substeps)(data, jp.zeros(m.nu))
+        mujoco.mj_step(m, d, nstep=env.n_substeps)
+        np.testing.assert_allclose(data.qpos, d.qpos, atol=.003)
+        np.testing.assert_array_equal(env._contact(data), [True, True])
+        np.testing.assert_allclose(env._foot_height(data), 0., atol=.003)
+
+    def test_randomization_and_voltage_limits(self):
+        env = self.env
+        batch, axes = dodo_env.domain_randomize(env.mjx_model, jax.random.split(jax.random.PRNGKey(5), 8))
+        self.assertEqual(axes.body_inertia, 0)
+        np.testing.assert_array_equal(batch.dof_armature[:, [11, 17]], 0.)
+        np.testing.assert_allclose(batch.dof_damping[:, [11, 17]], .025)
+        self.assertTrue(np.all(np.std(batch.dof_armature[:, env.qvel_index], axis=0) > 0))
+        speed = jp.array([0., 24., -24., 25.])
+        bounds = jax.jit(lambda v: dodo_env.torque_bounds(v, env.drive, jp))(speed)
+        np.testing.assert_allclose(bounds[:, 1], [14.5, 3.38343, 20.071, 0.], atol=.002)
+
+    def test_step(self):
+        s = self.initial
+        step = jax.jit(self.env.step)
+        for _ in range(5):
+            s = step(s, jp.linspace(-.1, .1, 10))
+        self.assertTrue(np.isfinite(float(s.reward)))
+        self.assertTrue(np.isfinite(s.obs['privileged_state']).all())
+        self.assertEqual(s.info['q_hist'].shape, (32, 10))
+        self.assertLessEqual(float(jp.max(s.info['peak_tau'])), 10.001)
+
+
 class ReplayTest(unittest.TestCase):
     def test_replay_obs_matches_env(self):
         """replay_mujoco rebuilds the actor observation exactly as the env does."""

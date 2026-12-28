@@ -7,7 +7,10 @@ Store MuJoCo XML files and Python model-generation scripts here. Record which mo
 | `dodo_floating.xml`, `dodo_fixed.xml` (v4) | `build_model_v4.py` | Classical experiments in `experiments/` and `controllers/`. Unchanged; archived results reference its SHA-256. |
 | `dodo_v5.xml` | `build_model_v5.py` | Learned-policy training, stages 1–2b. The archived `stage2_smooth` policy was trained on it. Unchanged. |
 | `dodo_v6.xml` | `build_model_v6.py` | Learned-policy training, default from 2026-11-04 (`model='v6'` in the env config). |
-| `dodo_v7.xml` | `build_model_v7.py` | [CAD-derived mechanical model](../reports/v7_model_validation.md), two passive toes; training integration pending. |
+| `dodo_v7.xml` | `build_model_v7.py` | [CAD-derived mechanical model](../reports/v7_model_validation.md), two passive toes. [Drive](../reports/v7_drive.md) and [PPO training](../training/README.md#v7-training-preflight) share electrical limits. Select `--model v7`. |
+
+For v7 battery accounting and loaded double-support trials, see the
+[Phase 3 energy budget](../reports/v7_energy_budget.md).
 
 ## v6 changes from v5
 

@@ -1,0 +1,526 @@
+{
+  "all": {
+    "velocity_tracking": {
+      "moving": {
+        "control_steps": 37080,
+        "lin_vel_error_mps": 0.07049223780632019,
+        "yaw_rate_error_radps": 0.0617111399769783,
+        "mean_cmd_speed_mps": 0.14611326158046722,
+        "mean_speed_mps": 0.16095411777496338
+      },
+      "zero_command": {
+        "control_steps": 25614,
+        "lin_vel_error_mps": 0.03846948221325874,
+        "yaw_rate_error_radps": 0.0323767326772213,
+        "mean_cmd_speed_mps": 0.0,
+        "mean_speed_mps": 0.03846948221325874
+      }
+    },
+    "episodes": 64,
+    "survival_rate": 0.953125,
+    "mean_time_alive_s": 19.591875,
+    "contact_match": 0.8558394908905029,
+    "mean_peak_foot_height_m": 0.020232129842042923,
+    "base_drift_m": 1.0423109531402588,
+    "peak_joint_torque_Nm": 10.0
+  },
+  "stepping": {
+    "velocity_tracking": {
+      "moving": {
+        "control_steps": 37080,
+        "lin_vel_error_mps": 0.07049223780632019,
+        "yaw_rate_error_radps": 0.0617111399769783,
+        "mean_cmd_speed_mps": 0.14611326158046722,
+        "mean_speed_mps": 0.16095411777496338
+      },
+      "zero_command": {
+        "control_steps": 14347,
+        "lin_vel_error_mps": 0.05640019476413727,
+        "yaw_rate_error_radps": 0.047235824167728424,
+        "mean_cmd_speed_mps": 0.0,
+        "mean_speed_mps": 0.05640019476413727
+      }
+    },
+    "episodes": 52,
+    "survival_rate": 0.9615384615384616,
+    "mean_time_alive_s": 19.779615384615386,
+    "contact_match": 0.8246057629585266,
+    "mean_peak_foot_height_m": 0.023519759997725487,
+    "base_drift_m": 1.2732670307159424,
+    "peak_joint_torque_Nm": 10.0
+  },
+  "standing": {
+    "velocity_tracking": {
+      "zero_command": {
+        "control_steps": 11267,
+        "lin_vel_error_mps": 0.015637148171663284,
+        "yaw_rate_error_radps": 0.013455687090754509,
+        "mean_cmd_speed_mps": 0.0,
+        "mean_speed_mps": 0.015637148171663284
+      }
+    },
+    "episodes": 12,
+    "survival_rate": 0.9166666666666666,
+    "mean_time_alive_s": 18.778333333333332,
+    "contact_match": 0.9984024167060852,
+    "mean_peak_foot_height_m": 0.005288353189826012,
+    "base_drift_m": 0.041502226144075394,
+    "peak_joint_torque_Nm": 5.514008045196533
+  },
+  "episode_length_s": 20.0,
+  "torque": {
+    "limit_Nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "saturation_threshold": 0.98,
+    "push_recovery_window_s": 1.0,
+    "stepping": {
+      "steady": {
+        "control_steps": 42849,
+        "joints": {
+          "left_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.62,
+            "p95_Nm": 2.12,
+            "p99_Nm": 3.28,
+            "max_Nm": 5.75,
+            "p99_end_of_step_Nm": 1.95,
+            "rms_Nm": 0.69
+          },
+          "left_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 2.06,
+            "p95_Nm": 5.73,
+            "p99_Nm": 6.64,
+            "max_Nm": 8.78,
+            "p99_end_of_step_Nm": 6.56,
+            "rms_Nm": 2.77
+          },
+          "left_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.05,
+            "p95_Nm": 3.04,
+            "p99_Nm": 4.54,
+            "max_Nm": 7.1,
+            "p99_end_of_step_Nm": 2.8,
+            "rms_Nm": 1.09
+          },
+          "left_knee_pitch": {
+            "saturated_frac": 0.0019,
+            "p50_Nm": 3.27,
+            "p95_Nm": 7.49,
+            "p99_Nm": 9.0,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 6.7,
+            "rms_Nm": 3.16
+          },
+          "left_ankle_pitch": {
+            "saturated_frac": 0.0003,
+            "p50_Nm": 1.26,
+            "p95_Nm": 4.6,
+            "p99_Nm": 7.15,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 5.0,
+            "rms_Nm": 1.59
+          },
+          "right_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.52,
+            "p95_Nm": 1.76,
+            "p99_Nm": 2.53,
+            "max_Nm": 3.86,
+            "p99_end_of_step_Nm": 1.77,
+            "rms_Nm": 0.61
+          },
+          "right_hip_roll": {
+            "saturated_frac": 0.0001,
+            "p50_Nm": 1.78,
+            "p95_Nm": 6.1,
+            "p99_Nm": 7.06,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 6.88,
+            "rms_Nm": 2.83
+          },
+          "right_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.04,
+            "p95_Nm": 2.54,
+            "p99_Nm": 3.5,
+            "max_Nm": 5.48,
+            "p99_end_of_step_Nm": 2.75,
+            "rms_Nm": 1.09
+          },
+          "right_knee_pitch": {
+            "saturated_frac": 0.0037,
+            "p50_Nm": 3.21,
+            "p95_Nm": 7.25,
+            "p99_Nm": 8.98,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 6.9,
+            "rms_Nm": 3.04
+          },
+          "right_ankle_pitch": {
+            "saturated_frac": 0.0022,
+            "p50_Nm": 1.17,
+            "p95_Nm": 5.37,
+            "p99_Nm": 8.22,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 4.66,
+            "rms_Nm": 1.39
+          }
+        }
+      },
+      "push_recovery": {
+        "control_steps": 8578,
+        "joints": {
+          "left_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.61,
+            "p95_Nm": 2.06,
+            "p99_Nm": 3.04,
+            "max_Nm": 5.17,
+            "p99_end_of_step_Nm": 1.91,
+            "rms_Nm": 0.67
+          },
+          "left_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 2.14,
+            "p95_Nm": 5.64,
+            "p99_Nm": 6.61,
+            "max_Nm": 7.92,
+            "p99_end_of_step_Nm": 6.52,
+            "rms_Nm": 2.79
+          },
+          "left_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.08,
+            "p95_Nm": 3.04,
+            "p99_Nm": 4.5,
+            "max_Nm": 6.79,
+            "p99_end_of_step_Nm": 3.08,
+            "rms_Nm": 1.13
+          },
+          "left_knee_pitch": {
+            "saturated_frac": 0.0017,
+            "p50_Nm": 3.31,
+            "p95_Nm": 7.42,
+            "p99_Nm": 8.89,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 6.85,
+            "rms_Nm": 3.15
+          },
+          "left_ankle_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.44,
+            "p95_Nm": 4.65,
+            "p99_Nm": 7.03,
+            "max_Nm": 9.72,
+            "p99_end_of_step_Nm": 5.12,
+            "rms_Nm": 1.74
+          },
+          "right_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.53,
+            "p95_Nm": 1.75,
+            "p99_Nm": 2.54,
+            "max_Nm": 3.88,
+            "p99_end_of_step_Nm": 1.8,
+            "rms_Nm": 0.61
+          },
+          "right_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.83,
+            "p95_Nm": 6.07,
+            "p99_Nm": 7.11,
+            "max_Nm": 8.66,
+            "p99_end_of_step_Nm": 6.87,
+            "rms_Nm": 2.83
+          },
+          "right_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.07,
+            "p95_Nm": 2.71,
+            "p99_Nm": 3.76,
+            "max_Nm": 6.17,
+            "p99_end_of_step_Nm": 2.91,
+            "rms_Nm": 1.13
+          },
+          "right_knee_pitch": {
+            "saturated_frac": 0.0055,
+            "p50_Nm": 3.24,
+            "p95_Nm": 7.43,
+            "p99_Nm": 9.27,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 7.27,
+            "rms_Nm": 3.07
+          },
+          "right_ankle_pitch": {
+            "saturated_frac": 0.002,
+            "p50_Nm": 1.36,
+            "p95_Nm": 5.43,
+            "p99_Nm": 8.23,
+            "max_Nm": 10.0,
+            "p99_end_of_step_Nm": 4.79,
+            "rms_Nm": 1.55
+          }
+        }
+      }
+    },
+    "standing": {
+      "steady": {
+        "control_steps": 9232,
+        "joints": {
+          "left_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.07,
+            "p95_Nm": 0.27,
+            "p99_Nm": 0.76,
+            "max_Nm": 4.87,
+            "p99_end_of_step_Nm": 0.56,
+            "rms_Nm": 0.16
+          },
+          "left_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.32,
+            "p95_Nm": 0.76,
+            "p99_Nm": 0.91,
+            "max_Nm": 4.64,
+            "p99_end_of_step_Nm": 0.88,
+            "rms_Nm": 0.42
+          },
+          "left_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.3,
+            "p95_Nm": 0.71,
+            "p99_Nm": 1.02,
+            "max_Nm": 3.53,
+            "p99_end_of_step_Nm": 0.97,
+            "rms_Nm": 0.38
+          },
+          "left_knee_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 2.35,
+            "p95_Nm": 2.73,
+            "p99_Nm": 2.91,
+            "max_Nm": 4.12,
+            "p99_end_of_step_Nm": 2.82,
+            "rms_Nm": 2.35
+          },
+          "left_ankle_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.61,
+            "p95_Nm": 1.08,
+            "p99_Nm": 1.49,
+            "max_Nm": 3.55,
+            "p99_end_of_step_Nm": 1.42,
+            "rms_Nm": 0.68
+          },
+          "right_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.06,
+            "p95_Nm": 0.22,
+            "p99_Nm": 0.57,
+            "max_Nm": 1.89,
+            "p99_end_of_step_Nm": 0.47,
+            "rms_Nm": 0.12
+          },
+          "right_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.21,
+            "p95_Nm": 0.48,
+            "p99_Nm": 0.79,
+            "max_Nm": 2.6,
+            "p99_end_of_step_Nm": 0.77,
+            "rms_Nm": 0.28
+          },
+          "right_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.3,
+            "p95_Nm": 0.56,
+            "p99_Nm": 0.71,
+            "max_Nm": 2.58,
+            "p99_end_of_step_Nm": 0.62,
+            "rms_Nm": 0.33
+          },
+          "right_knee_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.66,
+            "p95_Nm": 2.12,
+            "p99_Nm": 2.47,
+            "max_Nm": 5.51,
+            "p99_end_of_step_Nm": 2.29,
+            "rms_Nm": 1.68
+          },
+          "right_ankle_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.18,
+            "p95_Nm": 0.61,
+            "p99_Nm": 0.91,
+            "max_Nm": 2.07,
+            "p99_end_of_step_Nm": 0.86,
+            "rms_Nm": 0.29
+          }
+        }
+      },
+      "push_recovery": {
+        "control_steps": 2035,
+        "joints": {
+          "left_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.09,
+            "p95_Nm": 0.26,
+            "p99_Nm": 0.38,
+            "max_Nm": 0.84,
+            "p99_end_of_step_Nm": 0.33,
+            "rms_Nm": 0.12
+          },
+          "left_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.42,
+            "p95_Nm": 1.14,
+            "p99_Nm": 1.84,
+            "max_Nm": 3.6,
+            "p99_end_of_step_Nm": 1.78,
+            "rms_Nm": 0.59
+          },
+          "left_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.32,
+            "p95_Nm": 0.77,
+            "p99_Nm": 1.14,
+            "max_Nm": 1.55,
+            "p99_end_of_step_Nm": 1.02,
+            "rms_Nm": 0.39
+          },
+          "left_knee_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 2.37,
+            "p95_Nm": 3.23,
+            "p99_Nm": 3.64,
+            "max_Nm": 5.34,
+            "p99_end_of_step_Nm": 3.59,
+            "rms_Nm": 2.39
+          },
+          "left_ankle_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.67,
+            "p95_Nm": 2.15,
+            "p99_Nm": 2.62,
+            "max_Nm": 3.33,
+            "p99_end_of_step_Nm": 2.59,
+            "rms_Nm": 0.98
+          },
+          "right_hip_yaw": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.06,
+            "p95_Nm": 0.2,
+            "p99_Nm": 0.3,
+            "max_Nm": 0.73,
+            "p99_end_of_step_Nm": 0.26,
+            "rms_Nm": 0.09
+          },
+          "right_hip_roll": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.22,
+            "p95_Nm": 0.58,
+            "p99_Nm": 0.83,
+            "max_Nm": 1.12,
+            "p99_end_of_step_Nm": 0.83,
+            "rms_Nm": 0.29
+          },
+          "right_hip_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.32,
+            "p95_Nm": 0.72,
+            "p99_Nm": 0.97,
+            "max_Nm": 1.53,
+            "p99_end_of_step_Nm": 0.83,
+            "rms_Nm": 0.37
+          },
+          "right_knee_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 1.62,
+            "p95_Nm": 2.4,
+            "p99_Nm": 2.87,
+            "max_Nm": 4.24,
+            "p99_end_of_step_Nm": 2.76,
+            "rms_Nm": 1.67
+          },
+          "right_ankle_pitch": {
+            "saturated_frac": 0.0,
+            "p50_Nm": 0.39,
+            "p95_Nm": 1.85,
+            "p99_Nm": 2.18,
+            "max_Nm": 2.82,
+            "p99_end_of_step_Nm": 2.15,
+            "rms_Nm": 0.81
+          }
+        }
+      }
+    }
+  },
+  "symmetry": {
+    "joints": {
+      "hip_yaw": {
+        "rom_left_rad": 0.1932,
+        "rom_right_rad": 0.1414,
+        "rom_ratio_left_over_right": 1.366,
+        "torque_p95_left_Nm": 2.11,
+        "torque_p95_right_Nm": 1.76
+      },
+      "hip_roll": {
+        "rom_left_rad": 0.1537,
+        "rom_right_rad": 0.1454,
+        "rom_ratio_left_over_right": 1.057,
+        "torque_p95_left_Nm": 5.72,
+        "torque_p95_right_Nm": 6.09
+      },
+      "hip_pitch": {
+        "rom_left_rad": 0.2231,
+        "rom_right_rad": 0.2156,
+        "rom_ratio_left_over_right": 1.035,
+        "torque_p95_left_Nm": 3.04,
+        "torque_p95_right_Nm": 2.56
+      },
+      "knee_pitch": {
+        "rom_left_rad": 0.3455,
+        "rom_right_rad": 0.3459,
+        "rom_ratio_left_over_right": 0.999,
+        "torque_p95_left_Nm": 7.48,
+        "torque_p95_right_Nm": 7.29
+      },
+      "ankle_pitch": {
+        "rom_left_rad": 0.3985,
+        "rom_right_rad": 0.4006,
+        "rom_ratio_left_over_right": 0.995,
+        "torque_p95_left_Nm": 4.61,
+        "torque_p95_right_Nm": 5.38
+      }
+    },
+    "mirror_error_rms_rad": {
+      "all_stepping": {
+        "hip_yaw": 0.0969,
+        "hip_roll": 0.0424,
+        "hip_pitch": 0.0369,
+        "knee_pitch": 0.0466,
+        "ankle_pitch": 0.0537
+      },
+      "straight": {
+        "hip_yaw": 0.0388,
+        "hip_roll": 0.0251,
+        "hip_pitch": 0.0298,
+        "knee_pitch": 0.0478,
+        "ankle_pitch": 0.0481
+      }
+    }
+  }
+}

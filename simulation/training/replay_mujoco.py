@@ -63,6 +63,10 @@ class Replay:
         m = self.base_model
         self.default_pose = np.asarray(env._default_pose)
         self.init_q = np.asarray(env._init_q)
+        # A replay adapter can select only the powered hinges on a model
+        # with passive joints interleaved in the state vector.
+        self.qpos_index = env.qpos_index
+        self.qvel_index = env.qvel_index
         self.imu = m.site('imu').id
         self.feet_site = [m.site(f).id for f in dodo_env.FEET]
         self.contact_adr = [m.sensor_adr[m.sensor(f'{f}_floor_found').id] for f in dodo_env.FEET]
@@ -80,8 +84,8 @@ class Replay:
 
         gyro = d.sensordata[self.gyro_adr:self.gyro_adr + 3].copy()
         gravity = d.site_xmat[self.imu].reshape(3, 3).T @ np.array([0.0, 0.0, -1.0])
-        q = d.qpos[7:] - self.default_pose
-        dq = d.qvel[6:]
+        q = d.qpos[self.qpos_index] - self.default_pose
+        dq = d.qvel[self.qvel_index]
         clock = 2 * np.pi * ep['phase']
         clock = np.concatenate([np.cos(clock), np.sin(clock)]) if ep['stepping'] else np.zeros(4)
         task = np.array([ep['stepping'], ep['gait_freq'], ep['swing_height'] * 10.0])
@@ -151,11 +155,11 @@ class Replay:
         quat = np.zeros(4)
         mujoco.mju_mulQuat(quat, qpos[3:7], np.array([np.cos(ep['yaw'] / 2), 0, 0, np.sin(ep['yaw'] / 2)]))
         qpos[3:7] = quat
-        qpos[7:] += ep['joint_noise']
+        qpos[self.qpos_index] += ep['joint_noise']
         qpos[2] += 0.01
         d.qpos[:] = qpos
         d.qvel[:6] = ep['base_vel']
-        d.ctrl[:] = qpos[7:]
+        d.ctrl[:] = qpos[self.qpos_index]
         mujoco.mj_forward(m, d)
 
         noise_rng = np.random.default_rng(ep['noise_seed'])
@@ -172,6 +176,8 @@ class Replay:
         frames = []
         renderer = mujoco.Renderer(m, 480, 640) if record_frames else None
         alive = True
+        if self.env.v7:
+            sole = [m.geom(f'{side}_{part}').id for side in ('left', 'right') for part in ('foot', 'toe')]
         for t in range(cfg.episode_length):
             a = self.act(state)
             d.qvel[:2] += ep['pushes'][t]
@@ -183,6 +189,9 @@ class Replay:
             for _ in range(n_sub):
                 while pending and pending[0][0] <= sub:
                     d.ctrl[:] = pending.pop(0)[1]
+                if self.env.v7:
+                    bounds = dodo_env.torque_bounds(d.qvel[self.qvel_index], self.env.drive)
+                    m.actuator_forcerange[:] = np.clip(bounds, -torque, torque)
                 mujoco.mj_step(m, d)
                 peak_tau = np.maximum(peak_tau, np.abs(d.actuator_force))
                 sub += 1
@@ -196,12 +205,17 @@ class Replay:
             swing = st['phase'] >= cfg.duty_factor
             stance = ~swing if st['stepping'] else np.ones(2, bool)
             contact = np.array([d.sensordata[i] > 0 for i in self.contact_adr])
+            foot_z = d.site_xpos[self.feet_site, 2].copy()
+            if self.env.v7:
+                contact |= d.sensordata[self.env._toe_adr] > 0
+                bottom = d.geom_xpos[sole, 2] - (abs(d.geom_xmat[sole, 6:])*m.geom_size[sole]).sum(axis=1)
+                foot_z = bottom.reshape(2, 2).min(axis=1)
             v = d.sensordata[self.linvel_adr:self.linvel_adr + 3]
             w = d.sensordata[self.gyro_adr + 2]
             cmd = st['command']
             rec['alive'].append(alive)
             rec['match'].append(np.mean(stance == contact))
-            rec['foot_z'].append(d.site_xpos[self.feet_site, 2].copy())
+            rec['foot_z'].append(foot_z)
             rec['tau'].append(peak_tau)
             rec['lin_err'].append(np.linalg.norm(cmd[:2] - v[:2]))
             rec['yaw_err'].append(abs(cmd[2] - w))
@@ -282,6 +296,9 @@ def main():
           f'{"match":>7}{"v err":>7}{"w err":>7}{"peak":>6}{"p99":>6}{"sat %":>7}{"wall s":>7}')
     for name in args.conditions:
         c = CONDITIONS[name]
+        if env.v7 and name == 'as_trained':
+            c = (env.mj_model.opt.iterations, env.mj_model.opt.ls_iterations,
+                 env.sim_dt, 0, env.drive['torque_Nm'])
         t0 = time.monotonic()
         results = []
         for i, ep in enumerate(episodes):

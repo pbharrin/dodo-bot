@@ -1,4 +1,4 @@
-"""Dodo stand / step-in-place / walk environment (robot model v5 or v6) for MuJoCo Playground (MJX or MJX-Warp).
+"""Dodo stand / step-in-place / walk environment (v5–v7) for MuJoCo Playground (MJX or MJX-Warp).
 
 Task: on each episode the robot is either told to STAND (both feet planted) or to
 STEP IN PLACE following a two-foot gait clock. The base-velocity command is zero
@@ -23,7 +23,10 @@ Policy interface (keep identical on hardware, see docs/project-plan.md section 7
   * Critic observation, "privileged_state": actor obs without noise plus base
     velocity, height, contact, foot heights/velocities, torques and pushes.
 """
+import json
 from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
 from typing import Any, Dict, Optional, Union
 
 import jax
@@ -39,8 +42,29 @@ from mujoco_playground._src import mjx_env
 MODELS_DIR = Path(__file__).resolve().parents[1] / 'models'
 # Robot model versions (simulation/models/README.md). A policy is tied to the
 # model it was trained on; runs saved before the 'model' key existed used v5.
-MODELS = {'v5': 'dodo_v5.xml', 'v6': 'dodo_v6.xml'}
+MODELS = {'v5': 'dodo_v5.xml', 'v6': 'dodo_v6.xml', 'v7': 'dodo_v7.xml'}
 DEFAULT_MODEL = 'v6'
+sys.path.insert(0, str(MODELS_DIR))
+from v7_drive import torque_bounds
+
+
+def training_model(path, impl):
+    """Leave visual STLs out of MJX. Only CPU JAX needs alternate collisions."""
+    root = ET.parse(path).getroot()
+    for node in root.iter():
+        for child in list(node):
+            if child.tag == 'mesh' or child.get('type') == 'mesh':
+                node.remove(child)
+    if impl == 'jax':
+        # MJX-JAX 3.17 lacks box/cylinder pairs. Keep the local z axis
+        # and length, enclosing each cylinder by a square prism.
+        for geom in root.findall(".//geom[@type='cylinder']"):
+            radius, half = geom.get('size').split()
+            geom.attrib.update(type='box', size=f'{radius} {radius} {half}')
+        # Avoid allocating constraints for every possible box pair.
+        ET.SubElement(ET.SubElement(root, 'custom'), 'numeric',
+                      name='max_contact_points', data='32')
+    return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding='unicode'))
 
 
 def model_path(version: str) -> Path:
@@ -93,19 +117,20 @@ def filter_alpha(cutoff_hz: float, dt: float) -> float:
     return float(1.0 - np.exp(-2.0 * np.pi * cutoff_hz * dt))
 
 
-def default_config() -> config_dict.ConfigDict:
+def default_config(model=DEFAULT_MODEL) -> config_dict.ConfigDict:
+    v7 = model == 'v7'
     return config_dict.create(
-        model=DEFAULT_MODEL,          # robot model version, see MODELS
+        model=model,
         ctrl_dt=0.02,
-        sim_dt=0.004,
+        sim_dt=0.002 if v7 else 0.004,
         episode_length=1000,          # 20 s
         action_repeat=1,
         action_scale=0.5,             # rad per unit action (policy output is tanh-bounded to [-1, 1])
         action_filter_hz=0.0,         # first-order low-pass on actions; 0 = off (stages 1, 2)
         soft_joint_pos_limit_factor=0.9,
         impl='warp',                  # 'warp' on the GPU box, 'jax' for CPU smoke tests
-        naconmax=16 * 8192,           # contact buffer across all worlds (<= 8 used per world)
-        njmax=96,                     # constraint rows per world
+        naconmax=(32 if v7 else 16) * 8192,
+        njmax=192 if v7 else 96,
         solver_iterations=None,       # None = model XML value (2); raise to 3-4 if Warp
         ls_iterations=None,           #   warns 'solver iterations limit reached' often
         # --- task ---
@@ -118,7 +143,7 @@ def default_config() -> config_dict.ConfigDict:
         ang_vel_yaw=[0.0, 0.0],
         zero_command_probability=0.0, # stepping episodes/segments told to step in place (stage 2)
         command_resample_steps=500,
-        base_height_target=0.40,      # torso origin height at home
+        base_height_target=0.4589185462 if v7 else 0.40,
         min_feet_distance=0.12,       # m between foot centres, lateral
         # --- sim-to-real ---
         action_delay_probability=0.5, # chance an episode uses one control-step delay
@@ -178,9 +203,20 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         # Fresh config per instance: overrides are applied in place, so a shared
         # default would leak one env's overrides into the next.
         config = default_config() if config is None else config.copy_and_resolve_references()
-        super().__init__(config, config_overrides)
+        overrides = dict(config_overrides or {})
+        self.v7 = overrides.get('model', config.model) == 'v7'
+        if config.model != overrides.get('model', config.model):
+            defaults = default_config(overrides['model'])
+            for key in ('sim_dt', 'base_height_target', 'njmax', 'naconmax'):
+                config[key] = defaults[key]
+        super().__init__(config, overrides)
         self._xml_path = str(xml_path if xml_path is not None else model_path(self._config.model))
-        self._mj_model = mujoco.MjModel.from_xml_path(self._xml_path)
+        if self.v7:
+            self.drive = json.loads(Path(self._xml_path).with_name('dodo_v7_manifest.json').read_text())['drive']
+            self._mj_model = training_model(self._xml_path, self._config.impl)
+        else:
+            self.drive = None
+            self._mj_model = mujoco.MjModel.from_xml_path(self._xml_path)
         self._mj_model.opt.timestep = self.sim_dt
         if self._config.solver_iterations is not None:
             self._mj_model.opt.iterations = int(self._config.solver_iterations)
@@ -193,13 +229,16 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         m = self._mj_model
         self._init_q = jp.array(m.keyframe('home').qpos)
         self._filter_alpha = filter_alpha(self._config.action_filter_hz, self._config.ctrl_dt)
-        self._default_pose = jp.array(m.keyframe('home').qpos[7:])
-        lowers, uppers = m.jnt_range[1:].T
+        joints = m.actuator_trnid[:, 0]
+        self.qpos_index = m.jnt_qposadr[joints]
+        self.qvel_index = m.jnt_dofadr[joints]
+        self._default_pose = self._init_q[self.qpos_index]
+        lowers, uppers = m.jnt_range[joints].T
         c, r = (lowers + uppers) / 2, uppers - lowers
         f = self._config.soft_joint_pos_limit_factor
         self._soft_lowers = jp.array(c - 0.5 * r * f)
         self._soft_uppers = jp.array(c + 0.5 * r * f)
-        names = [m.joint(i).name for i in range(1, m.njnt)]
+        names = [m.joint(i).name for i in joints]
         # Pose weights while stepping: hip yaw/roll held near home, sagittal joints free.
         self._step_pose_weights = jp.array(
             [1.0 if ('yaw' in n or 'roll' in n) else 0.05 for n in names])
@@ -209,6 +248,12 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         self._feet_body = np.array([m.body(f).id for f in FEET])
         self._contact_adr = np.array(
             [m.sensor_adr[m.sensor(f'{f}_floor_found').id] for f in FEET])
+        if self.v7:
+            self._toe_adr = np.array([m.sensor(f'{side}_toe_floor_found').adr[0]
+                                      for side in ('left', 'right')])
+            self._sole = np.array([m.geom(f'{side}_{part}').id
+                                   for side in ('left', 'right') for part in ('foot', 'toe')])
+            self._sole_size = jp.array(m.geom_size[self._sole])
         adr = []
         for f in FEET:
             s = m.sensor(f'{f}_global_linvel').id
@@ -223,7 +268,16 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         return data.site_xmat[self._imu_site].T @ jp.array([0.0, 0.0, -1.0])
 
     def _contact(self, data):
-        return data.sensordata[self._contact_adr] > 0
+        contact = data.sensordata[self._contact_adr] > 0
+        if self.v7:
+            contact |= data.sensordata[self._toe_adr] > 0
+        return contact
+
+    def _foot_height(self, data):
+        if not self.v7:
+            return data.site_xpos[self._feet_site, 2]
+        extent = jp.sum(jp.abs(data.geom_xmat[self._sole, 2, :]) * self._sole_size, axis=1)
+        return (data.geom_xpos[self._sole, 2] - extent).reshape(2, 2).min(axis=1)
 
     # ------------------------------------------------------------------ gait
     def _gait(self, info):
@@ -246,12 +300,12 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         yaw = jax.random.uniform(k1, (1,), minval=-jp.pi, maxval=jp.pi)
         qpos = qpos.at[3:7].set(math.quat_mul(
             qpos[3:7], math.axis_angle_to_quat(jp.array([0.0, 0.0, 1.0]), yaw)))
-        qpos = qpos.at[7:].add(jax.random.uniform(k2, (NUM_JOINTS,), minval=-0.05, maxval=0.05))
+        qpos = qpos.at[self.qpos_index].add(jax.random.uniform(k2, (NUM_JOINTS,), minval=-0.05, maxval=0.05))
         qpos = qpos.at[2].add(0.01)                     # drop from 1 cm to avoid penetration
         qvel = jp.zeros(self._mjx_model.nv).at[0:6].set(
             jax.random.uniform(k3, (6,), minval=-0.1, maxval=0.1))
         data = mjx_env.make_data(
-            self._mj_model, qpos=qpos, qvel=qvel, ctrl=qpos[7:],
+            self._mj_model, qpos=qpos, qvel=qvel, ctrl=qpos[self.qpos_index],
             impl=self._mjx_model.impl.value,
             naconmax=cfg.naconmax, njmax=cfg.njmax)
         data = mjx.forward(self._mjx_model, data)
@@ -325,7 +379,7 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         info['push_step'] += 1
         info['step'] += 1
         info['last_act'] = action
-        q_now = data.qpos[7:] - self._default_pose
+        q_now = data.qpos[self.qpos_index] - self._default_pose
         info['q_hist'] = jp.roll(info['q_hist'], 1, axis=0).at[0].set(q_now)
         info['hist_len'] = jp.minimum(info['hist_len'] + 1, HIST_LEN)
         info['rng'], kc = jax.random.split(info['rng'])
@@ -337,7 +391,7 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         for k, v in rewards.items():
             state.metrics[f'reward/{k}'] = v
         state.metrics['contact_match_frac'] = jp.mean(stance == contact)
-        state.metrics['max_swing_height'] = jp.max(data.site_xpos[self._feet_site, 2])
+        state.metrics['max_swing_height'] = jp.max(self._foot_height(data))
 
         obs = self._get_obs(data, info)
         return state.replace(data=data, obs=obs, reward=reward, done=done.astype(reward.dtype))
@@ -350,7 +404,12 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         """
         def single(carry, _):
             d, peak = carry
-            d = mjx.step(self._mjx_model, d.replace(ctrl=ctrl))
+            model = self._mjx_model
+            if self.v7:
+                limits = torque_bounds(d.qvel[self.qvel_index], self.drive, jp)
+                cap = model.actuator_forcerange[:, 1:2]
+                model = model.replace(actuator_forcerange=jp.clip(limits, -cap, cap))
+            d = mjx.step(model, d.replace(ctrl=ctrl))
             return (d, jp.maximum(peak, jp.abs(d.actuator_force))), None
         (data, peak), _ = jax.lax.scan(single, (data, jp.zeros(NUM_JOINTS)), (), self.n_substeps)
         return data, peak
@@ -370,8 +429,8 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         sc = self._config.noise_config.scales
         gyro = self._sensor(data, 'gyro')
         gravity = self._gravity(data)
-        q = data.qpos[7:] - self._default_pose
-        dq = data.qvel[6:]
+        q = data.qpos[self.qpos_index] - self._default_pose
+        dq = data.qvel[self.qvel_index]
         clock = 2 * jp.pi * info['phase']
         clock = jp.where(info['stepping'] > 0.5,
                          jp.concatenate([jp.cos(clock), jp.sin(clock)]), jp.zeros(4))
@@ -393,7 +452,7 @@ class DodoStepInPlace(mjx_env.MjxEnv):
             data.qpos[2],
             self._contact(data),
             stance,
-            data.site_xpos[self._feet_site, 2],
+            self._foot_height(data),
             target_h,
             data.sensordata[self._foot_linvel_adr].ravel(),
             data.actuator_force * 0.1,
@@ -436,11 +495,11 @@ class DodoStepInPlace(mjx_env.MjxEnv):
         linvel = self._sensor(data, 'local_linvel')
         gyro = self._sensor(data, 'gyro')
         gravity = self._gravity(data)
-        q = data.qpos[7:]
-        dq = data.qvel[6:]
+        q = data.qpos[self.qpos_index]
+        dq = data.qvel[self.qvel_index]
         tau = data.actuator_force
         stance, target_h = self._gait(info)
-        foot_z = data.site_xpos[self._feet_site, 2]
+        foot_z = self._foot_height(data)
         foot_v = data.sensordata[self._foot_linvel_adr]
         foot_zaxis = data.xmat[self._feet_body][:, :, 2]   # (2, 3)
 
@@ -516,6 +575,8 @@ def domain_randomize(model: mjx.Model, rng: jax.Array, torso_com_range=None):
     """
     FLOOR = 0
     TORSO = 1
+    v7 = model.nv == 18
+    powered = model.jnt_dofadr[model.actuator_trnid[:, 0]]
     com = jp.array(default_config().torso_com_range if torso_com_range is None else torso_com_range,
                    dtype=jp.float32)
 
@@ -527,19 +588,27 @@ def domain_randomize(model: mjx.Model, rng: jax.Array, torso_com_range=None):
         mass = model.body_mass * u(ks[1], 0.9, 1.1, (model.nbody,))
         mass = mass.at[TORSO].add(u(ks[2], -0.3, 0.8))            # battery / shell uncertainty
         ipos = model.body_ipos.at[TORSO].add(u(ks[3], com[:, 0], com[:, 1], (3,)))
-        armature = model.dof_armature.at[6:].multiply(u(ks[4], 0.7, 1.3, (NUM_JOINTS,)))
-        damping = model.dof_damping.at[6:].multiply(u(ks[5], 0.5, 2.0, (NUM_JOINTS,)))
-        frictionloss = model.dof_frictionloss.at[6:].multiply(u(ks[6], 0.5, 2.0, (NUM_JOINTS,)))
+        spread = 0.115 if v7 else 0.3
+        armature = model.dof_armature.at[powered].multiply(u(ks[4], 1-spread, 1+spread, (NUM_JOINTS,)))
+        damping = model.dof_damping.at[powered].multiply(u(ks[5], 0.5, 2.0, (NUM_JOINTS,)))
+        frictionloss = model.dof_frictionloss.at[powered].multiply(u(ks[6], 0.5, 2.0, (NUM_JOINTS,)))
         kp = model.actuator_gainprm[:, 0] * u(ks[7], 0.8, 1.2, (model.nu,))
         kd = -model.actuator_biasprm[:, 2] * u(ks[8], 0.7, 1.3, (model.nu,))
         gainprm = model.actuator_gainprm.at[:, 0].set(kp)
         biasprm = model.actuator_biasprm.at[:, 1].set(-kp).at[:, 2].set(-kd)
         forcerange = model.actuator_forcerange * u(ks[9], 0.8, 1.1, (model.nu, 1))
-        return friction, mass, ipos, armature, damping, frictionloss, gainprm, biasprm, forcerange
+        values = friction, mass, ipos, armature, damping, frictionloss, gainprm, biasprm, forcerange
+        if v7:
+            # Scale each link tensor by its own mass ratio, keeping the world massless.
+            inertia = model.body_inertia * (mass / jp.maximum(model.body_mass, 1e-8))[:, None]
+            return (*values, inertia)
+        return values
 
     out = rand(rng)
     fields = ('geom_friction', 'body_mass', 'body_ipos', 'dof_armature', 'dof_damping',
               'dof_frictionloss', 'actuator_gainprm', 'actuator_biasprm', 'actuator_forcerange')
+    if v7:
+        fields += ('body_inertia',)
     in_axes = jax.tree_util.tree_map(lambda x: None, model)
     in_axes = in_axes.tree_replace({f: 0 for f in fields})
     model = model.tree_replace(dict(zip(fields, out)))

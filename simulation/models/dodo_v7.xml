@@ -1,11 +1,10 @@
 <mujoco model="dodo_v7">
   <compiler angle="degree" autolimits="true" meshdir="meshes/v7" />
-  <option timestep="0.004" iterations="2" ls_iterations="8">
-    <flag eulerdamp="disable" />
-  </option>
+  <option timestep=".002" iterations="50" ls_iterations="20" integrator="implicitfast">
+    </option>
   <default>
-    <joint type="hinge" armature="0.018509765624999997" damping="0.05" frictionloss="0.05" />
-    <position kp="30.0" kv="1.0" forcerange="-10.0 10.0" inheritrange="1" />
+    <joint type="hinge" armature="0.01864419517380002" damping="0.05" frictionloss="0.05" />
+    <position kp="30.0" kv="1.0" forcerange="-10 10" inheritrange="1" />
     <default class="visual">
       <geom contype="0" conaffinity="0" group="2" />
     </default>
@@ -99,7 +98,7 @@
                 <joint name="left_ankle_pitch" axis="0 1 0" range="-60 60" />
                 <body name="left_toe" pos="0.06 0 -0.064">
                   <inertial mass="0.03361827310287119" pos="0.026757304082 -5.5965477062e-08 -0.0020078805014" fullinertia="1.75062633e-05 6.4575723972e-06 2.3167193319e-05 -7.4043051708e-11 8.3910068682e-08 -5.8754332265e-12" />
-                  <joint name="left_toe_pitch" axis="0 1 0" range="-35 0" armature="0" damping=".025" stiffness=".35" frictionloss="0" />
+                  <joint name="left_toe_pitch" axis="0 1 0" range="-35 0" armature="0" damping="0.025" stiffness="0.35" frictionloss="0" />
                   <geom name="left_toe" type="box" size="0.022 0.04 0.006" pos="0.028 0 -1.1368683772e-16" friction="1 .02 .01" margin="1e-7" contype="2" conaffinity="5" group="3" rgba="0 0 0 0" />
                   <site name="left_toe" size=".003" pos="0.028 0 -0.006" />
                   <geom class="visual" type="mesh" mesh="left_toe_structure" rgba=".18 .46 .60 1" />
@@ -164,7 +163,7 @@
                 <joint name="right_ankle_pitch" axis="0 1 0" range="-60 60" />
                 <body name="right_toe" pos="0.06 0 -0.064">
                   <inertial mass="0.03361827310287119" pos="0.026757246826 2.4970571241e-07 -0.0020078644046" fullinertia="1.750613649e-05 6.4575908634e-06 2.3167082072e-05 -2.5633674659e-11 8.3903357668e-08 8.5087946746e-12" />
-                  <joint name="right_toe_pitch" axis="0 1 0" range="-35 0" armature="0" damping=".025" stiffness=".35" frictionloss="0" />
+                  <joint name="right_toe_pitch" axis="0 1 0" range="-35 0" armature="0" damping="0.025" stiffness="0.35" frictionloss="0" />
                   <geom name="right_toe" type="box" size="0.022 0.04 0.006" pos="0.028 0 -1.1368683772e-16" friction="1 .02 .01" margin="1e-7" contype="4" conaffinity="3" group="3" rgba="0 0 0 0" />
                   <site name="right_toe" size=".003" pos="0.028 0 -0.006" />
                   <geom class="visual" type="mesh" mesh="right_toe_structure" rgba=".18 .46 .60 1" />

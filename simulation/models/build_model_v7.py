@@ -153,6 +153,26 @@ def inertial(group, origin):
                 components_g={n: round(g, 5) for n, _, g, _ in group})
 
 
+def drive_parameters(parts, meshes, inputs):
+    """Spin about the yaw input shaft; all ten cartridges share this hardware."""
+    spinning = [row for row in parts["torso"] if row[0] == "Input" or
+                row[0].startswith(("Drum M3", "Rotor CS")) and not row[0].endswith(" (2)")]
+    assert len(spinning) == 9
+    props = inertial(spinning, meshes["Input bearing"].center_mass)
+    x, y, _ = props["com_local_m"]
+    drum = props["inertia_com_kg_m2"][2][2] + props["mass_kg"] * (x*x + y*y)
+    motor = inputs["motor"]["v7_dynamics"]
+    ratio = inputs["capstan"]["ratio"]["rope_centreline_estimate"]
+    rotor = motor["bare_rotor_inertia_kg_m2"]
+    return dict(ratio=ratio, rotor_kg_m2=rotor, input_kg_m2=drum,
+                input_mass_kg=props["mass_kg"], armature_kg_m2=(rotor+drum)*ratio**2,
+                kt_Nm_per_A=motor["kt_odrive_q_axis_Nm_per_A"],
+                phase_ohm=motor["winding_resistance"]["line_to_line_ohm"]/2,
+                current_A=motor["reported_continuous"]["current_A"],
+                bus_V=22.2, efficiency=.85, torque_Nm=10., damping=.05, friction=.05,
+                toe_stiffness=.35, toe_damping=.025)
+
+
 def vec(values):
     return " ".join(f"{v:.11g}" for v in values)
 
@@ -229,9 +249,14 @@ def build(out, profile, battery):
     root.set("model", "dodo_v7")
     root.find("compiler").set("meshdir", "meshes/v7")
     a = json.loads((CAD / "actuator_assumptions.json").read_text())
-    ratio = a["capstan"]["ratio"]["rope_centreline_estimate"]
-    armature = a["motor"]["v7_dynamics"]["bare_rotor_inertia_kg_m2"] * ratio**2
-    root.find("default/joint").set("armature", str(armature))
+    drive = drive_parameters(parts, meshes, a)
+    # Implicit damping is important for the low-inertia passive toes.
+    option = root.find("option")
+    option.remove(option.find("flag"))
+    option.attrib.update(timestep=".002", integrator="implicitfast", iterations="50", ls_iterations="20")
+    root.find("default/joint").attrib.update(armature=str(drive["armature_kg_m2"]),
+        damping=str(drive["damping"]), frictionloss=str(drive["friction"]))
+    root.find("default/position").set("forcerange", vec([-drive["torque_Nm"], drive["torque_Nm"]]))
     torso = root.find("worldbody/body")
     for child in torso.findall("geom") + torso.findall("body"):
         torso.remove(child)
@@ -249,14 +274,15 @@ def build(out, profile, battery):
             name = side+"_"+label
             node = ET.SubElement(parent, "body", name=name, pos=vec((origin-previous)/1000))
             limits = [-50, 35] if joint == "Hip pitch" else angle["limits"]
-            passive = dict(armature="0", damping=".025", stiffness=".35", frictionloss="0") if label == "toe" else {}
+            passive = dict(armature="0", damping=str(drive["toe_damping"]),
+                           stiffness=str(drive["toe_stiffness"]), frictionloss="0") if label == "toe" else {}
             ET.SubElement(node, "joint", name=side+"_"+joint.lower().replace(" ", "_"),
                           axis=vec(data["frame_a"]["z"]), range=vec(limits), **passive)
             frames[name] = node, origin
             parent, previous = node, origin
         ET.SubElement(root.find("sensor"), "contact", name=side+"_toe_floor_found",
                       geom1=side+"_toe", geom2="floor", num="1", reduce="mindist", data="found")
-    manifest = dict(source=DESIGN.name, profile=profile, battery_g=battery, links={})
+    manifest = dict(source=DESIGN.name, profile=profile, battery_g=battery, drive=drive, links={})
     for name, (node, origin) in frames.items():
         rec = inertial(parts[name], origin)
         rec["cad_origin_mm"] = origin.tolist()

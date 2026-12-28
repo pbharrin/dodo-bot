@@ -16,7 +16,36 @@ Each directory holds:
 
 `evaluate.py` and `replay_mujoco.py` accept a policy directory in place of a run directory, but they write their results into it. Running them on an archived policy overwrites its `eval.json` / `replay_mujoco.json`. Copy the directory to `simulation/results/local/train/` first, or use `--env-override`, which writes `*_override.json` instead.
 
-## `stage2_com` (current best, 2026-11-04)
+## `v7_warp_150m`
+
+[Continuation of the 10M policy](../training/README.md#v7-150m-continuation)
+with 151,388,160 additional steps. Warp survival at 20 s: 52/52 stepping,
+10/12 standing. Native replay: 24/24 per condition, including 8 Nm with
+10 ms latency. The 8 Nm saturation fraction rose from 1.01% to 1.28%.
+
+All 18 fixed-command trials finished without inter-leg proxy contacts.
+At a 0.30 m/s command, forward speed averaged 0.282 m/s, estimated battery
+power 37.4 W and peak sole clearances 36–41 mm. At 0.10 m/s all five
+20 s trials finished, averaging 0.093 m/s. [Walking GIF](../reports/v7_150m_forward.gif).
+
+`params.pkl` SHA-256: `aa8d42d3be69928e658b87986e9c9a9838e3297f4340089a1e16bf2ed70b748b`.
+
+## `v7_warp_10m`
+
+First v7 reference, warm-started from `stage2_com` with `walk_smooth`,
+domain randomization and 8,192 worlds on an L40S. [Training command](../training/README.md#v7-full-batch-trial).
+Warp evaluation: 61/64 survived 20 s. Native replay: 24/24 survived in
+each of three conditions (`as_trained`, `full_solver_dt2ms`, `realistic`),
+using the same seeds across conditions.
+
+`v7_replay.json` records 18 ten-second command trials without pushes at
+nominal mass and zero latency. All finished without inter-leg proxy contacts.
+Forward averaged 0.309 m/s at a 0.30 m/s command and an estimated 42 W;
+sideways averaged only 0.055 m/s at a 0.10 m/s command. `slow.json`
+records five 20 s forward trials at 0.10 m/s, all completed.
+[Forward walking GIF](../reports/v7_10m_forward.gif).
+
+## `stage2_com` (v6 reference, 2026-11-04)
 
 `stage2_smooth` fine-tuned on model v6 with the torso CoM randomized ±5 cm fore/aft, so it tolerates whole-body CoM errors of 12 mm back to 20 mm forward with 100% survival (`stage2_smooth`: 75% at 12 mm back). Nominal walking is unchanged, and it survives all replay conditions including 40 ms latency. Results: `simulation/training/README.md`, "Stage 2c result".
 

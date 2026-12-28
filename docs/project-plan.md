@@ -122,7 +122,7 @@ Quantities refer to the full robot; acquire one axis for the first bench milesto
 | IMU | 1 | Rigid pelvis mounting, calibrated frame and timestamped readings |
 | Foot contact sensing | 2 assemblies | At least touchdown detection; heel/toe sensing useful |
 | Battery | 1, deferred | Voltage/capacity from motor testing and measured duty-cycle energy |
-| Logic DC/DC supply | 1 | Regulated supply sized for UNO Q and sensors |
+| Logic DC/DC supply | 1 | 6S buck: [budget 2.2 W input](../simulation/reports/v7_energy_budget.md#what-drives-uncertainty) for the controller alone (assumed 2 W board plus conversion). Verify inference load and size for peaks plus sensors. |
 | Power distribution and protection | 1 assembly | Branch protection, main disconnect/E-stop, inrush management, adequate conductors |
 | Regeneration handling | As required | Battery charge acceptance and/or suitable dump/clamp hardware |
 | Bearings, shafts, fasteners, cable, connectors | Per final CAD/BOM | Locking connectors and strain relief on moving harnesses |

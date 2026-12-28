@@ -30,7 +30,6 @@ def evaluate(env, policy, episode_length, num_episodes, num_videos, outdir, seed
     reset = jax.jit(jax.vmap(env.reset))
     step = jax.vmap(env.step)
     act = jax.vmap(policy)
-    feet = env._feet_site
 
     @jax.jit
     def rollout(state, key):
@@ -44,7 +43,7 @@ def evaluate(env, policy, episode_length, num_episodes, num_videos, outdir, seed
             contact = jax.vmap(env._contact)(s.data)
             rec = dict(qpos=s.data.qpos, alive=alive, stepping=s.info['stepping'],
                        match=jp.mean(stance == contact, axis=-1),
-                       foot_z=s.data.site_xpos[:, feet, 2],
+                       foot_z=jax.vmap(env._foot_height)(s.data),
                        tau=s.info['peak_tau'],                         # (N, nu), peak over substeps
                        tau_end=jp.abs(s.data.actuator_force),          # (N, nu), end of control step
                        pushed=jp.linalg.norm(s.info['push'], axis=-1) > 0,
@@ -182,7 +181,7 @@ def symmetry_stats(env, traj, alive, stepping):
     yaw commands, where a symmetric gait is expected.
     """
     import dodo_env
-    q = traj['qpos'][..., 7:] - np.asarray(env._default_pose)        # (T, N, 10)
+    q = traj['qpos'][..., env.qpos_index] - np.asarray(env._default_pose)
     tau = traj['tau']
     T = q.shape[0]
     eps = np.where(stepping)[0]
@@ -270,7 +269,7 @@ def print_torque_table(ts):
 def _render(env, traj, stepping, episode_length, num_videos, outdir):
     import mediapy
     import mujoco
-    m = env.mj_model
+    m = mujoco.MjModel.from_xml_path(env.xml_path) if env.v7 else env.mj_model
     d = mujoco.MjData(m)
     with mujoco.Renderer(m, height=480, width=640) as r:
         for i in range(num_videos):
@@ -303,7 +302,7 @@ def load_policy(run_dir: Path, env):
 
 def saved_env_config(saved: dict):
     """Current defaults overlaid with a run's saved env config (older runs lack newer keys)."""
-    cfg = dodo_env.default_config()
+    cfg = dodo_env.default_config(saved.get('model', 'v5'))
 
     def flat(d, prefix=''):
         for k, v in d.items():

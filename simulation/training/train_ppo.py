@@ -90,6 +90,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--run-name', default=None)
     ap.add_argument('--impl', choices=['warp', 'jax'], default='warp')
+    ap.add_argument('--model', choices=sorted(dodo_env.MODELS), default=dodo_env.DEFAULT_MODEL)
     ap.add_argument('--num-timesteps', type=int)
     ap.add_argument('--num-envs', type=int)
     ap.add_argument('--num-evals', type=int)
@@ -121,7 +122,7 @@ def main():
 
     if args.restore and args.warm_start:
         ap.error('use either --restore or --warm-start, not both')
-    overrides = {'impl': args.impl}
+    overrides = {'impl': args.impl, 'model': args.model}
     if args.task in ('walk', 'walk_smooth', 'walk_com'):
         overrides.update(dodo_env.WALK_OVERRIDES)
     if args.task in ('walk_smooth', 'walk_com'):
@@ -137,7 +138,7 @@ def main():
         rl.update(num_timesteps=40_000, num_envs=64, batch_size=64, num_minibatches=4,
                   num_evals=2, num_eval_envs=8, episode_length=100, unroll_length=10,
                   num_updates_per_batch=1)
-        overrides.setdefault('naconmax', 16 * 64)
+        overrides.setdefault('naconmax', (32 if overrides['model'] == 'v7' else 16) * 64)
     for name in ('num_timesteps', 'num_envs', 'num_evals'):
         if getattr(args, name) is not None:
             rl[name] = getattr(args, name)

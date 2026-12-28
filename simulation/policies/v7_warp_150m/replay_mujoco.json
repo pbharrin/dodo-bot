@@ -1,0 +1,64 @@
+{
+  "episodes": 24,
+  "seed": 0,
+  "env_override": [],
+  "results": {
+    "as_trained": {
+      "episodes": 24,
+      "survival_rate": 1.0,
+      "falls": 0,
+      "mean_time_alive_s": 20.0,
+      "stepping_contact_match": 0.89725,
+      "moving_lin_vel_error_mps": 0.06798183184566343,
+      "moving_yaw_rate_error_radps": 0.04363043871746251,
+      "peak_torque_Nm": 10.0,
+      "torque_p99_Nm": 9.851990681558703,
+      "saturated_frac": 0.001075,
+      "condition": {
+        "solver_iterations": 50,
+        "ls_iterations": 50,
+        "sim_dt": 0.002,
+        "latency_ms": 0,
+        "torque_limit_Nm": 10.0
+      }
+    },
+    "full_solver_dt2ms": {
+      "episodes": 24,
+      "survival_rate": 1.0,
+      "falls": 0,
+      "mean_time_alive_s": 20.0,
+      "stepping_contact_match": 0.89725,
+      "moving_lin_vel_error_mps": 0.06798183184566343,
+      "moving_yaw_rate_error_radps": 0.04363043871746251,
+      "peak_torque_Nm": 10.0,
+      "torque_p99_Nm": 9.851990681558703,
+      "saturated_frac": 0.001075,
+      "condition": {
+        "solver_iterations": 100,
+        "ls_iterations": 50,
+        "sim_dt": 0.002,
+        "latency_ms": 0,
+        "torque_limit_Nm": 10.0
+      }
+    },
+    "realistic": {
+      "episodes": 24,
+      "survival_rate": 1.0,
+      "falls": 0,
+      "mean_time_alive_s": 20.0,
+      "stepping_contact_match": 0.8880416666666666,
+      "moving_lin_vel_error_mps": 0.06899521840388884,
+      "moving_yaw_rate_error_radps": 0.04340436386336198,
+      "peak_torque_Nm": 8.0,
+      "torque_p99_Nm": 8.0,
+      "saturated_frac": 0.0128,
+      "condition": {
+        "solver_iterations": 100,
+        "ls_iterations": 50,
+        "sim_dt": 0.002,
+        "latency_ms": 10,
+        "torque_limit_Nm": 8.0
+      }
+    }
+  }
+}
